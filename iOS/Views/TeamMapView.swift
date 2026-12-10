@@ -14,6 +14,10 @@ struct TeamMapView: View {
     @State private var seen: Set<String> = []
     @State private var banner: TeamShare.Ping?
     @State private var showInfo = false
+    /// (1.34.3) when the map was last moved away from me (by hand, or to a teammate or a call);
+    /// after `backToMe` seconds it follows me again
+    @State private var lookedAway: Date?
+    private static let backToMe: TimeInterval = 20
 
     var body: some View {
         NavigationStack {
@@ -47,6 +51,18 @@ struct TeamMapView: View {
                         }
                     }
                     .mapStyle(.hybrid(elevation: .flat, pointsOfInterest: .excludingAll))
+                    .onMapCameraChange(frequency: .onEnd) { ctx in
+                        // moved by hand: away from me (only zoomed in or out = still on me)
+                        guard position.positionedByUser else { return }
+                        let c = ctx.region.center
+                        if let me = team.myLocation,
+                           CLLocation(latitude: c.latitude, longitude: c.longitude)
+                               .distance(from: CLLocation(latitude: me.latitude, longitude: me.longitude)) < 60 {
+                            lookedAway = nil
+                        } else {
+                            lookedAway = Date()
+                        }
+                    }
                     .mapControls {
                         MapUserLocationButton()
                         MapCompass()
@@ -82,6 +98,16 @@ struct TeamMapView: View {
             UIApplication.shared.isIdleTimerDisabled = true
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .task {
+            // (1.34.3) back to following me 20 s after the map was moved away – not while marking a spot
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
+                if let t = lookedAway, spot == nil, Date().timeIntervalSince(t) > Self.backToMe {
+                    lookedAway = nil
+                    withAnimation(.easeInOut(duration: 0.8)) { position = .userLocation(followsHeading: false, fallback: .automatic) }
+                }
+            }
+        }
         .onChange(of: team.pings.map(\.id)) { _, ids in
             // a teammate's new call: buzz and show it for a moment
             if let p = team.pings.first(where: { !seen.contains($0.id) }) {
@@ -94,9 +120,7 @@ struct TeamMapView: View {
 
     /// Teammates' calls and my own, newest first.
     private func calls(_ now: Date) -> [TeamShare.Ping] {
-        var list = team.pings
-        if let mine = team.sentPing, now.timeIntervalSince(mine.at) < TeamShare.pingFresh { list.insert(mine, at: 0) }
-        return list
+        team.sentPings.filter { now.timeIntervalSince($0.at) < TeamShare.pingFresh } + team.pings
     }
 
     // MARK: top: status, the team, the newest call
@@ -136,6 +160,7 @@ struct TeamMapView: View {
         let stale = now.timeIntervalSince(m.at) > 30
         return Button {
             withAnimation { position = .camera(MapCamera(centerCoordinate: c, distance: 500)) }
+            lookedAway = Date()
         } label: {
             HStack(spacing: 5) {
                 Text(String(m.name.prefix(1)).uppercased())
@@ -180,6 +205,7 @@ struct TeamMapView: View {
             withAnimation {
                 position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: p.lat, longitude: p.lon), distance: 600))
                 banner = nil
+                lookedAway = Date()
             }
         }
         .task(id: p.id) {
@@ -232,15 +258,17 @@ struct TeamMapView: View {
                             .buttonStyle(PressStyle())
                     }
                 }
-                if let mine = team.sentPing, now.timeIntervalSince(mine.at) < TeamShare.pingFresh, let k = PingKind(rawValue: mine.kind) {
+                ForEach(team.sentPings.filter { now.timeIntervalSince($0.at) < TeamShare.pingFresh }) { mine in
+                  if let k = PingKind(rawValue: mine.kind) {
                     HStack(spacing: 8) {
                         Image(systemName: k.symbol).foregroundStyle(.white)
                             .frame(width: 26, height: 26).background(k.color, in: Circle())
                         (Text("You sent: ") + Text(k.title) + Text(" · \(Self.ago(now.timeIntervalSince(mine.at)))"))
                             .font(.footnote.weight(.semibold))
                         Spacer()
-                        Button("Remove", role: .destructive) { team.clearPing() }.font(.footnote.weight(.semibold))
+                        Button("Remove", role: .destructive) { team.clearPing(mine.id) }.font(.footnote.weight(.semibold))
                     }
+                  }
                 }
             }
         }

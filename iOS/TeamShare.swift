@@ -43,16 +43,19 @@ final class TeamShare: ObservableObject {
         let lat: Double
         let lon: Double
         let at: Date
+        /// (1.34.3) my own call: marked on the map (true) or sent where I am (false)
+        var placed = false
     }
     /// (1.34.0) + "enemy" and "move" (Go here), usually marked on the iPhone's team map at any spot
     static let pingKinds = ["contact", "help", "regroup", "enemy", "move"]
     /// Pings are shown for 2 minutes.
     static let pingFresh: TimeInterval = 120
     @Published private(set) var pings: [Ping] = []
-    private var myPing: (kind: String, at: Date, lat: Double, lon: Double)?
     private var clearPingNext = false
-    /// (1.34.0) my latest call, for the iPhone team map
-    @Published private(set) var sentPing: Ping?
+    /// (1.34.0) my calls, for the iPhone team map. (1.34.3) Two at a time: one marked on the map
+    /// (Enemy, Go here…) and one where I am (Contact, Need help, Regroup) – a Contact no longer takes
+    /// my Go here off the map. A new call replaces only the one of its own kind of place.
+    @Published private(set) var sentPings: [Ping] = []
     /// (1.34.0) where I am, for the iPhone team map
     @Published private(set) var myLocation: CLLocationCoordinate2D?
     @Published private(set) var status = "Off"
@@ -119,8 +122,7 @@ final class TeamShare: ObservableObject {
             self.running = false
             self.mates = []
             self.pings = []
-            self.myPing = nil
-            self.sentPing = nil
+            self.sentPings = []
             self.status = self.isOn ? "Waiting for a game" : "Off"
             self.sendToWatch(off: true)
             // take my position off the map
@@ -146,13 +148,12 @@ final class TeamShare: ObservableObject {
         DispatchQueue.main.async { self.last = l; self.myLocation = l.coordinate }
     }
     func update(heading h: Double) { DispatchQueue.main.async { self.heading = h } }
-    /// (1.34.0) take my call off the map
-    func clearPing() {
+    /// (1.34.0) take my call off the map. (1.34.3) one of them, by id
+    func clearPing(_ id: String) {
         DispatchQueue.main.async {
-            guard self.myPing != nil else { return }
-            self.myPing = nil
-            self.sentPing = nil
-            self.clearPingNext = true
+            guard self.sentPings.contains(where: { $0.id == id }) else { return }
+            self.sentPings.removeAll { $0.id == id }
+            if self.freshSent.isEmpty { self.clearPingNext = true }
             self.saving = false
             self.save()
         }
@@ -161,6 +162,9 @@ final class TeamShare: ObservableObject {
 
     // MARK: Pings (1.33.0)
 
+    /// (1.34.3) my calls that are still on the map, newest first
+    var freshSent: [Ping] { sentPings.filter { Date().timeIntervalSince($0.at) < Self.pingFresh } }
+
     /// Sends a call to the team: "contact", "help" or "regroup", at my position now. From the watch or the iPhone game.
     /// (1.34.0) `at`: a spot marked on the iPhone's team map ("enemy here", "go here") instead of my position.
     func ping(_ kind: String, at spot: CLLocationCoordinate2D? = nil) {
@@ -168,9 +172,10 @@ final class TeamShare: ObservableObject {
             guard Self.pingKinds.contains(kind), self.timer != nil else { return }
             guard let c = spot ?? self.last?.coordinate else { return }
             let now = Date()
-            self.myPing = (kind, now, c.latitude, c.longitude)
-            self.sentPing = Ping(id: "me@\(Int(now.timeIntervalSince1970))", name: self.myName, side: self.side,
-                                 kind: kind, lat: c.latitude, lon: c.longitude, at: now)
+            let placed = spot != nil
+            self.sentPings.removeAll { $0.placed == placed || now.timeIntervalSince($0.at) >= Self.pingFresh }
+            self.sentPings.insert(Ping(id: "me@\(Int(now.timeIntervalSince1970))@\(kind)", name: self.myName, side: self.side,
+                                       kind: kind, lat: c.latitude, lon: c.longitude, at: now, placed: placed), at: 0)
             self.saving = false          // don't wait for the next 4-second turn
             self.save()
         }
@@ -216,8 +221,13 @@ final class TeamShare: ObservableObject {
         }   // (off: the extra fields are left out altogether, so Team map works even where iCloud does not know them yet)
         // (1.33.0) my ping, sent with every save for 2 minutes so teammates who look a bit later still get it
         let noPingUntil = UserDefaults.standard.double(forKey: "teamNoPingUntil")
-        if let p = myPing, Date().timeIntervalSince(p.at) < Self.pingFresh, Date().timeIntervalSince1970 > noPingUntil {
-            r["ping"] = p.kind as CKRecordValue
+        let mine = freshSent
+        if let p = mine.first, Date().timeIntervalSince1970 > noPingUntil {
+            // (1.34.3) the newest call in the ping fields; the other one on a second line of "ping":
+            // "kind,time,lat,lon" (no new iCloud fields needed)
+            r["ping"] = ([p.kind] + mine.dropFirst().map {
+                "\($0.kind),\($0.at.timeIntervalSince1970),\(String(format: "%.6f", $0.lat)),\(String(format: "%.6f", $0.lon))"
+            }).joined(separator: "\n") as CKRecordValue
             r["pingAt"] = p.at as CKRecordValue
             r["pingLat"] = p.lat as CKRecordValue
             r["pingLon"] = p.lon as CKRecordValue
@@ -276,13 +286,28 @@ final class TeamShare: ObservableObject {
                     self.mates = list.sorted { $0.name < $1.name }
                     // (1.33.0) teammates' pings from the last 2 minutes
                     let now = Date()
-                    self.pings = page.matchResults.compactMap { id, r -> Ping? in
+                    self.pings = page.matchResults.flatMap { id, r -> [Ping] in
                         guard !id.recordName.hasSuffix("_\(me)"), let rec = try? r.get(),
-                              let kind = rec["ping"] as? String, Self.pingKinds.contains(kind),
-                              let at = rec["pingAt"] as? Date, now.timeIntervalSince(at) < Self.pingFresh,
-                              let lat = rec["pingLat"] as? Double, let lon = rec["pingLon"] as? Double else { return nil }
-                        return Ping(id: "\(id.recordName)@\(Int(at.timeIntervalSince1970))", name: (rec["name"] as? String) ?? "?",
-                                    side: (rec["side"] as? String) ?? "none", kind: kind, lat: lat, lon: lon, at: at)
+                              let text = rec["ping"] as? String else { return [] }
+                        let name = (rec["name"] as? String) ?? "?", side = (rec["side"] as? String) ?? "none"
+                        var out: [Ping] = []
+                        let lines = text.split(separator: "\n").map(String.init)
+                        // first line: the kind, with pingAt / pingLat / pingLon
+                        if let kind = lines.first, Self.pingKinds.contains(kind),
+                           let at = rec["pingAt"] as? Date, let lat = rec["pingLat"] as? Double, let lon = rec["pingLon"] as? Double {
+                            out.append(Ping(id: "\(id.recordName)@\(Int(at.timeIntervalSince1970))@\(kind)", name: name, side: side,
+                                            kind: kind, lat: lat, lon: lon, at: at))
+                        }
+                        // (1.34.3) a second call: "kind,time,lat,lon"
+                        for l in lines.dropFirst() {
+                            let f = l.split(separator: ",").map(String.init)
+                            guard f.count == 4, Self.pingKinds.contains(f[0]), let t = Double(f[1]),
+                                  let lat = Double(f[2]), let lon = Double(f[3]) else { continue }
+                            let at = Date(timeIntervalSince1970: t)
+                            out.append(Ping(id: "\(id.recordName)@\(Int(t))@\(f[0])", name: name, side: side,
+                                            kind: f[0], lat: lat, lon: lon, at: at))
+                        }
+                        return out.filter { now.timeIntervalSince($0.at) < Self.pingFresh }
                     }.sorted { $0.at > $1.at }
                     // (1.22.0) teammates' paths go into this game's log for the video editor
                     for m in list where (self.logged[m.id] ?? .distantPast) < m.at {

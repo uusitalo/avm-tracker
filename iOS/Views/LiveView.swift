@@ -150,9 +150,24 @@ struct LiveView: View {
     @State private var mapPosition: MapCameraPosition = .automatic
     @State private var following = true
 
+    @State private var followedAt: CLLocationCoordinate2D?
+
+    /// (1.34.4) Where I am now: the watch's newest fix, or the iPhone's own GPS when the watch's is older than 10 s
+    /// (the watch's points stop coming when the phone app is in the background or the message is lost).
+    private var hereNow: CLLocationCoordinate2D? {
+        let watchFresh = live.lastFix.map { Date().timeIntervalSince($0) < 10 } ?? false
+        if watchFresh, let w = live.route.last { return w }
+        return team.myLocation ?? live.route.last
+    }
+
     private func followLast(animated: Bool = true) {
-        guard following, let last = live.route.last else { return }
-        let cam = MapCameraPosition.camera(MapCamera(centerCoordinate: last, distance: 700))
+        guard following, let here = hereNow else { return }
+        // only when I have moved a bit – no camera jumps every second
+        if let f = followedAt, animated,
+           CLLocation(latitude: f.latitude, longitude: f.longitude)
+               .distance(from: CLLocation(latitude: here.latitude, longitude: here.longitude)) < 8 { return }
+        followedAt = here
+        let cam = MapCameraPosition.camera(MapCamera(centerCoordinate: here, distance: 700))
         if animated { withAnimation(.easeInOut(duration: 0.8)) { mapPosition = cam } } else { mapPosition = cam }
     }
 
@@ -167,6 +182,7 @@ struct LiveView: View {
                     Circle().fill(.white).frame(width: 14, height: 14).overlay(Circle().stroke(.blue, lineWidth: 4))
                 }
             }
+            UserAnnotation()          // (1.34.4) the iPhone's own position, live even when the watch's points pause
         }
         .mapStyle(.hybrid(elevation: .flat, pointsOfInterest: .excludingAll))
         .onMapCameraChange(frequency: .onEnd) { _ in
@@ -174,6 +190,26 @@ struct LiveView: View {
         }
         .onChange(of: live.route.count) { _, _ in followLast() }
         .onAppear { followLast(animated: false) }
+        .task {
+            // (1.34.4) keep following every few seconds, also on the iPhone's own GPS
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                followLast()
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            // (1.34.4) say when the watch's route has not come for a while
+            if let f = live.lastFix, !live.ended {
+                let age = Date().timeIntervalSince(f)
+                if age > 20 {
+                    Text("Watch route \(Int(age / 60) > 0 ? "\(Int(age / 60)) min" : "\(Int(age)) s") old")
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .padding(8)
+                }
+            }
+        }
         .overlay(alignment: .topTrailing) {
             if !following {
                 Button {

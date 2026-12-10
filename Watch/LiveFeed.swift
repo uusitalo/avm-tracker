@@ -43,19 +43,24 @@ final class LiveFeed {
 
     /// Called every second by the workout timer.
     func tick(_ m: WorkoutManager, force: Bool = false) {
-        guard WatchSettings.liveFeed, WCSession.isSupported() else { return }      // (1.17.0) Settings › Power
+        // (1.17.0) Settings › Power. (1.34.5) Battery saver no longer turns it off: it sends every 30 s instead of 2 s,
+        // so the iPhone still sees the game (before, it went on showing the last game it had heard of, as ended)
+        guard UserDefaults.standard.bool(forKey: WatchSettings.Keys.liveFeed), WCSession.isSupported() else { return }
+        let saver = WatchSettings.batterySaver
         let s = WCSession.default
         guard s.activationState == .activated else { return }
         let reachable = s.isReachable
         defer { wasReachable = reachable }
         guard reachable else { return }
         let now = Date().timeIntervalSince1970
-        guard force || now - lastSend >= 2 else { return }
-        // everything again every 15 s, and as soon as the phone app opens
-        let full = force || !wasReachable || now - lastFull >= 15
+        guard force || now - lastSend >= (saver ? 30 : 2) else { return }
+        // everything again every 15 s (battery saver: 5 min), and as soon as the phone app opens
+        let full = force || !wasReachable || now - lastFull >= (saver ? 300 : 15)
+        // the part updates carry what came since the last send (at least the last 20 s)
+        let window = max(20, now - lastSend + 5)
         lastSend = now
         if full { lastFull = now }
-        s.sendMessage(["live": payload(m, full: full, now: now)], replyHandler: nil, errorHandler: nil)
+        s.sendMessage(["live": payload(m, full: full, now: now, window: window)], replyHandler: nil, errorHandler: nil)
     }
 
     func sendEnded(id: String?) {
@@ -65,7 +70,7 @@ final class LiveFeed {
         WCSession.default.sendMessage(["live": p], replyHandler: nil, errorHandler: nil)
     }
 
-    private func payload(_ m: WorkoutManager, full: Bool, now: Double) -> [String: Any] {
+    private func payload(_ m: WorkoutManager, full: Bool, now: Double, window: Double = 20) -> [String: Any] {
         var p: [String: Any] = [
             "t": now,
             "name": m.sessionName,
@@ -84,6 +89,7 @@ final class LiveFeed {
             "batt": Double(WKInterfaceDevice.current().batteryLevel),   // (1.28.0) 0…1, -1 unknown
             "charging": WKInterfaceDevice.current().batteryState == .charging || WKInterfaceDevice.current().batteryState == .full,
             "full": full,
+            "every": WatchSettings.batterySaver ? 30.0 : 2.0,     // (1.34.5) how often it comes
         ]
         if let id = m.sessionID { p["id"] = id }
         if let d = m.startDate { p["start"] = d.timeIntervalSince1970 }
@@ -93,10 +99,18 @@ final class LiveFeed {
         if let d = m.lastFixDate { p["fixT"] = d.timeIntervalSince1970 }
         if let marker = m.lastMarkerText { p["lastMarker"] = marker }
         // heart rate: all of the last 15 min now and then, otherwise the last 20 s
-        let hrPart = full ? hr : hr.filter { $0.t >= now - 20 }
+        let hrPart = full ? hr : hr.filter { $0.t >= now - window }
         p["hrT"] = hrPart.map { ($0.t * 10).rounded() / 10 }
         p["hrV"] = hrPart.map { $0.bpm.rounded() }
-        let fixPart = full ? fixes : fixes.filter { $0.t >= now - 20 }
+        // (1.34.4) a full update thinned to at most ~1000 points (+ the last 20 s whole): a long game's
+        // whole route made the message too big for the watch connection, and it was dropped
+        var fixPart = full ? fixes : fixes.filter { $0.t >= now - window }
+        if full, fixPart.count > 1000 {
+            let step = Int((Double(fixPart.count) / 1000).rounded(.up))
+            let recent = fixPart.filter { $0.t >= now - 20 }
+            let older = fixPart.filter { $0.t < now - 20 }
+            fixPart = older.enumerated().filter { $0.offset % step == 0 }.map(\.element) + recent
+        }
         p["fixLat"] = fixPart.map(\.lat)
         p["fixLon"] = fixPart.map(\.lon)
         p["fixTs"] = fixPart.map(\.t)

@@ -207,6 +207,7 @@ struct GunSettingsSection: View {
             Toggle(isOn: $micShots) {
                 Label { Text("Hear shots") } icon: { Image(systemName: "mic.fill").foregroundStyle(.orange) }
             }
+            .techRow(.orange)
             if micShots {
                 Button { activeGun = "" } label: {
                     HStack {
@@ -243,7 +244,7 @@ struct GunSettingsSection: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         } header: {
-            Text("Guns")
+            TechHeader("Guns")
         }
         .onAppear { guns = WatchSettings.guns }
     }

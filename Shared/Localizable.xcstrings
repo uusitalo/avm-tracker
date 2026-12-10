@@ -1,18 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
-    " · %@" : {
-
-    },
-    "--" : {
-
-    },
-    "–" : {
-
-    },
+    "" : {},
+    " · %@" : {},
+    "--" : {},
+    "–" : {},
     "“%@” is already on the iPhone" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -24,9 +16,7 @@
         }
       }
     },
-    "%@" : {
-
-    },
+    "%@" : {},
     "%@ · %@" : {
       "localizations" : {
         "en" : {
@@ -149,9 +139,7 @@
         }
       }
     },
-    "%lld" : {
-
-    },
+    "%lld" : {},
     "%lld %@" : {
       "localizations" : {
         "en" : {
@@ -162,9 +150,7 @@
         }
       }
     },
-    "%lld min" : {
-
-    },
+    "%lld min" : {},
     "%lld min left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -198,15 +184,9 @@
         }
       }
     },
-    "%lld s" : {
-
-    },
-    "%lld s ago" : {
-
-    },
-    "%lld sending" : {
-
-    },
+    "%lld s" : {},
+    "%lld s ago" : {},
+    "%lld sending" : {},
     "%lld shots, %lld dB at the wrist. Kicked in %lld %%." : {
       "localizations" : {
         "en" : {
@@ -227,9 +207,7 @@
         }
       }
     },
-    "%lld%%" : {
-
-    },
+    "%lld%%" : {},
     "%lldh%@" : {
       "localizations" : {
         "en" : {
@@ -250,12 +228,8 @@
         }
       }
     },
-    "=" : {
-
-    },
-    "● AVM " : {
-
-    },
+    "=" : {},
+    "● AVM " : {},
     "5 minutes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -553,9 +527,7 @@
         }
       }
     },
-    "Airsoft Video Machine" : {
-
-    },
+    "Airsoft Video Machine" : {},
     "All time" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -633,9 +605,7 @@
         }
       }
     },
-    "Apple Health style export.zip" : {
-
-    },
+    "Apple Health style export.zip" : {},
     "Average" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -735,21 +705,11 @@
         }
       }
     },
-    "AVM" : {
-
-    },
-    "AVM package (.zip)" : {
-
-    },
-    "AVM session" : {
-
-    },
-    "AVM Swift on the Mac" : {
-
-    },
-    "AVM Tracker" : {
-
-    },
+    "AVM" : {},
+    "AVM package (.zip)" : {},
+    "AVM session" : {},
+    "AVM Swift on the Mac" : {},
+    "AVM Tracker" : {},
     "Battery empty?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -838,9 +798,7 @@
         }
       }
     },
-    "Bluetooth" : {
-
-    },
+    "Bluetooth" : {},
     "Bluetooth is off" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -874,12 +832,8 @@
         }
       }
     },
-    "bpm" : {
-
-    },
-    "BPM" : {
-
-    },
+    "bpm" : {},
+    "BPM" : {},
     "Building %@…" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1265,9 +1219,7 @@
         }
       }
     },
-    "connected" : {
-
-    },
+    "connected" : {},
     "Connected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1761,12 +1713,8 @@
         }
       }
     },
-    "Export ${session} as ${type}" : {
-
-    },
-    "Export AVM Session" : {
-
-    },
+    "Export ${session} as ${type}" : {},
+    "Export AVM Session" : {},
     "Export failed: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2128,9 +2076,7 @@
         }
       }
     },
-    "GAME %@" : {
-
-    },
+    "GAME %@" : {},
     "GAME ON" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2295,9 +2241,7 @@
         }
       }
     },
-    "GPS" : {
-
-    },
+    "GPS" : {},
     "GPS ±%.0f m" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2463,9 +2407,7 @@
         }
       }
     },
-    "heard" : {
-
-    },
+    "heard" : {},
     "Heart rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2598,9 +2540,7 @@
         }
       }
     },
-    "HiLight" : {
-
-    },
+    "HiLight" : {},
     "Hit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2798,9 +2738,7 @@
         }
       }
     },
-    "Include motion.csv" : {
-
-    },
+    "Include motion.csv" : {},
     "Indoor" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2845,15 +2783,9 @@
         }
       }
     },
-    "iPhone compass" : {
-
-    },
-    "iPhone compass: keep the phone upright in a chest pouch; it records which way you face. Wrist shots work best with gas blowback guns (recoil). Settings apply from the next session." : {
-
-    },
-    "iPhone not reachable." : {
-
-    },
+    "iPhone compass" : {},
+    "iPhone compass: keep the phone upright in a chest pouch; it records which way you face. Wrist shots work best with gas blowback guns (recoil). Settings apply from the next session." : {},
+    "iPhone not reachable." : {},
     "It hardly kicks, so shots are counted from the sound. Quieter shots (other players) are left out." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2964,9 +2896,7 @@
         }
       }
     },
-    "kuulaportti.fi" : {
-
-    },
+    "kuulaportti.fi" : {},
     "kuulaportti.fi not reachable – trying again later" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2989,9 +2919,7 @@
         }
       }
     },
-    "L" : {
-
-    },
+    "L" : {},
     "Language" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3003,9 +2931,7 @@
         }
       }
     },
-    "last 15 min" : {
-
-    },
+    "last 15 min" : {},
     "Last game" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3270,9 +3196,7 @@
         }
       }
     },
-    "low" : {
-
-    },
+    "low" : {},
     "Low" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3415,9 +3339,7 @@
         }
       }
     },
-    "minutes" : {
-
-    },
+    "minutes" : {},
     "Mixed Cardio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3440,9 +3362,7 @@
         }
       }
     },
-    "N" : {
-
-    },
+    "N" : {},
     "Name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4015,17 +3935,6 @@
         }
       }
     },
-    "On: the heartbeat line stands still, nothing is sent live to the iPhone, the wrist sensor reads 100 times a second instead of 800, and GPS saves battery. Heart rate, rounds, markers and the route are recorded as always." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päällä: sykekäyrä pysyy paikallaan, mitään ei lähetetä livenä iPhoneen, ranneanturi lukee 100 kertaa sekunnissa 800:n sijaan ja GPS säästää akkua. Syke, erät, merkit ja reitti tallentuvat kuten aina."
-          }
-        }
-      }
-    },
     "One picture with the route on the map, time, distance, heart rate, kills, hits and shots – for Instagram, WhatsApp or the team chat." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4213,12 +4122,8 @@
         }
       }
     },
-    "R%lld" : {
-
-    },
-    "Raw log (.avmlog)" : {
-
-    },
+    "R%lld" : {},
+    "Raw log (.avmlog)" : {},
     "Read %lld heart-rate values from Health." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4526,9 +4431,7 @@
         }
       }
     },
-    "Round %lld · " : {
-
-    },
+    "Round %lld · " : {},
     "Round %lld · %@" : {
       "localizations" : {
         "en" : {
@@ -5779,9 +5682,7 @@
         }
       }
     },
-    "TEAM" : {
-
-    },
+    "TEAM" : {},
     "Team %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5934,9 +5835,7 @@
         }
       }
     },
-    "The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports." : {
-
-    },
+    "The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports." : {},
     "The picture could not be made." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6211,9 +6110,7 @@
         }
       }
     },
-    "W" : {
-
-    },
+    "W" : {},
     "W %lld · L %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6681,8 +6578,217 @@
         }
       }
     },
-    "Zones from max HR %lld" : {
-
+    "Zones from max HR %lld" : {},
+    "Watch route %@ old" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellon reitti %@ vanha"
+          }
+        }
+      }
+    },
+    "On: the heartbeat line stands still, live data goes to the iPhone only every 30 seconds, the wrist sensor reads 100 times a second instead of 800, and GPS saves battery. Heart rate, rounds, markers and the route are recorded as always." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päällä: sykekäyrä pysyy paikallaan, live-tiedot menevät iPhoneen vain 30 sekunnin välein, ranneanturi lukee 100 kertaa sekunnissa 800:n sijaan ja GPS säästää akkua. Syke, erät, merkit ja reitti tallentuvat kuten aina."
+          }
+        }
+      }
+    },
+    "// CONTROL" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "// OHJAUS"
+          }
+        }
+      }
+    },
+    "MENU" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VALIKKO"
+          }
+        }
+      }
+    },
+    "MODE // NO WATCH" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TILA // ILMAN KELLOA"
+          }
+        }
+      }
+    },
+    "START ON iPHONE" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALOITA iPHONELLA"
+          }
+        }
+      }
+    },
+    "OPEN" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVAA"
+          }
+        }
+      }
+    },
+    "%lld LIVE" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld LIVENÄ"
+          }
+        }
+      }
+    },
+    "SHARED" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JAETUT"
+          }
+        }
+      }
+    },
+    "GOPRO" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GOPRO"
+          }
+        }
+      }
+    },
+    "REC" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TALLENTAA"
+          }
+        }
+      }
+    },
+    "NO GAME" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EI PELIÄ"
+          }
+        }
+      }
+    },
+    "%lld GAMES" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld PELIÄ"
+          }
+        }
+      }
+    },
+    "FROM HEALTH" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TERVEYDESTÄ"
+          }
+        }
+      }
+    },
+    "SETTINGS" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ASETUKSET"
+          }
+        }
+      }
+    },
+    "CONFIG ›" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ASETUS ›"
+          }
+        }
+      }
+    },
+    "Stats" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilastot"
+          }
+        }
+      }
+    },
+    "Import" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuo"
+          }
+        }
+      }
+    },
+    "Unit" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yksikkö"
+          }
+        }
+      }
+    },
+    "Sensors" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anturit"
+          }
+        }
+      }
+    },
+    "Menu" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valikko"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

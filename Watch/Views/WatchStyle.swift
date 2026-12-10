@@ -464,3 +464,85 @@ struct DoubleTapHighlight: ViewModifier {
 extension View {
     func doubleTapHighlight() -> some View { modifier(DoubleTapHighlight()) }
 }
+
+// MARK: - (1.35.0) the technical look: angled plates, monospace readouts, AVM orange
+
+enum Tech {
+    static let orange = Color(red: 1, green: 0.54, blue: 0)
+    static let plateTop = Color(red: 0.115, green: 0.125, blue: 0.14)
+    static let plateBottom = Color(red: 0.08, green: 0.085, blue: 0.1)
+    static let dim = Color(red: 0.42, green: 0.44, blue: 0.48)
+    static func mono(_ size: CGFloat, _ weight: Font.Weight = .medium) -> Font { .system(size: size, weight: weight, design: .monospaced) }
+}
+
+/// A plate with two cut corners (top left, bottom right).
+struct ChamferShape: Shape {
+    var cut: CGFloat = 8
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX + cut, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - cut))
+        p.addLine(to: CGPoint(x: r.maxX - cut, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY + cut))
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// Graphite plate, a colour stripe on the left edge, a thin light line on top.
+struct TechPlate: View {
+    var accent: Color = Tech.dim
+    var cut: CGFloat = 8
+    var flash: Double = 0
+    var body: some View {
+        ChamferShape(cut: cut)
+            .fill(LinearGradient(colors: [Tech.plateTop, Tech.plateBottom], startPoint: .top, endPoint: .bottom))
+            .overlay(alignment: .leading) { Rectangle().fill(accent).frame(width: 3) }
+            .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.16)).frame(height: 1) }
+            .overlay { ChamferShape(cut: cut).fill(accent.opacity(flash)) }
+            .clipShape(ChamferShape(cut: cut))
+    }
+}
+
+/// A solid colour plate with fine vertical lines: the main button of a page.
+struct TechHero: View {
+    var color: Color = Tech.orange
+    var cut: CGFloat = 12
+    var body: some View {
+        ChamferShape(cut: cut)
+            .fill(color)
+            .overlay {
+                Canvas { ctx, size in
+                    var x: CGFloat = 0
+                    while x < size.width {
+                        ctx.fill(Path(CGRect(x: x, y: 0, width: 1, height: size.height)), with: .color(.black.opacity(0.09)))
+                        x += 7
+                    }
+                }
+            }
+            .overlay { LinearGradient(colors: [.white.opacity(0.22), .clear, .black.opacity(0.1)], startPoint: .top, endPoint: .bottom) }
+            .clipShape(ChamferShape(cut: cut))
+    }
+}
+
+extension View {
+    /// A settings row on its own plate.
+    func techRow(_ accent: Color = Tech.dim) -> some View {
+        listRowBackground(TechPlate(accent: accent, cut: 7).padding(.vertical, 1))
+    }
+}
+
+/// "// UNIT" style section header.
+struct TechHeader: View {
+    let text: LocalizedStringKey
+    init(_ text: LocalizedStringKey) { self.text = text }
+    var body: some View {
+        HStack(spacing: 3) {
+            Text("//")
+            Text(text).textCase(.uppercase)
+        }
+        .font(Tech.mono(10)).foregroundStyle(Tech.dim)
+    }
+}

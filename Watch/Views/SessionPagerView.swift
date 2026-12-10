@@ -318,31 +318,17 @@ struct RoundToggleButton: View {
     @EnvironmentObject private var manager: WorkoutManager
 
     var body: some View {
-        if #available(watchOS 26.0, *) {
-            Button {
-                manager.toggleRound()
-            } label: {
-                label.foregroundStyle(.primary)
-            }
-            .buttonStyle(.glassProminent)
-            .buttonBorderShape(.roundedRectangle(radius: 16))
-            .tint(manager.inRound ? Color.red : Color.green)
-        } else {
-            Button {
-                manager.toggleRound()
-            } label: {
-                label
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 10)
-                    .background {
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(LinearGradient(colors: manager.inRound ? [.red, .red.opacity(0.6)] : [.green, .green.opacity(0.6)],
-                                                 startPoint: .topLeading, endPoint: .bottomTrailing))
-                    }
-                    .foregroundStyle(.black)
-            }
-            .buttonStyle(.plain)
+        // (1.35.0) the technical look: a solid green (start) or red (end) plate with fine lines
+        Button {
+            manager.toggleRound()
+        } label: {
+            label
+                .padding(.vertical, 7)
+                .padding(.horizontal, 10)
+                .foregroundStyle(.black)
+                .background { TechHero(color: manager.inRound ? Color.red : Color.green, cut: 10) }
         }
+        .buttonStyle(.plain)
     }
 
     private var label: some View {
@@ -351,7 +337,7 @@ struct RoundToggleButton: View {
                 .font(.system(size: 18, weight: .bold))
             VStack(alignment: .leading, spacing: 0) {
                 Text(manager.inRound ? "GAME OVER" : "GAME ON")
-                    .font(.system(size: 17, weight: .heavy, design: .rounded))
+                    .font(.system(size: 17, weight: .heavy))
                 Text(manager.inRound ? "End round \(manager.roundNumber)" : "Start round \(manager.roundNumber + 1)" + (manager.team == Team.none ? "" : " · \(manager.team.title)"))
                     .font(.caption2)
             }
@@ -374,34 +360,23 @@ struct MarkerTile: View {
             withAnimation(.easeOut(duration: 0.08)) { flash = true }
             withAnimation(.easeOut(duration: 0.35).delay(0.12)) { flash = false }
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline) {
-                    Image(systemName: type.symbol)
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(type.color)
+            // (1.35.0) the technical look: a graphite plate with the marker's colour stripe and a digital count
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text(tr(type.title)).textCase(.uppercase)
+                        .font(Tech.mono(10, .semibold)).foregroundStyle(Tech.dim)
+                        .lineLimit(1).minimumScaleFactor(0.6)
                     Spacer(minLength: 2)
-                    Text("\(count)")
-                        .font(.system(size: 24, weight: .heavy, design: .rounded)).monospacedDigit()
-                        .foregroundStyle(count > 0 ? Color.white : Color.white.opacity(0.35))
-                        .contentTransition(.numericText())
+                    Image(systemName: type.symbol).font(.system(size: 13, weight: .bold)).foregroundStyle(type.color)
                 }
-                Text(tr(type.title))
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
-                    .foregroundStyle(type.color)
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text(String(format: "%02d", count))
+                    .font(Tech.mono(28, .heavy))
+                    .foregroundStyle(count > 0 ? type.color : Color.white.opacity(0.3))
+                    .contentTransition(.numericText())
             }
-            .padding(.horizontal, 9).padding(.vertical, 7)
-            .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
-            .glassTile(RoundedRectangle(cornerRadius: 16, style: .continuous), fallback: type.color.opacity(0.2))
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(type.color.opacity(flash ? 0.55 : 0))
-                    .allowsHitTesting(false)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(type.color.opacity(0.45), lineWidth: 1)
-            }
+            .padding(.leading, 11).padding(.trailing, 7).padding(.vertical, 6)
+            .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
+            .background { TechPlate(accent: type.color, flash: flash ? 0.45 : 0) }
             .scaleEffect(flash ? 0.93 : 1)
         }
         .buttonStyle(.plain)

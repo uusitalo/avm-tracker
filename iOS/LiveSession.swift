@@ -38,11 +38,13 @@ final class LiveSession: ObservableObject {
     @Published private(set) var watchCharging = false
     @Published private(set) var route: [CLLocationCoordinate2D] = []
     private var routeTimes: [Double] = []
+    /// (1.34.5) how often the watch sends: 2 s, or 30 s with the watch's battery saver
+    @Published private(set) var every: Double = 2
 
     /// Something came from the watch in the last 20 s.
     func isLive(at now: Date = Date()) -> Bool {
         guard let u = updated, !ended else { return false }
-        return now.timeIntervalSince(u) < 20
+        return now.timeIntervalSince(u) < max(20, every + 15)
     }
 
     /// A game has been seen (also after the watch stopped sending), and it isn't over.
@@ -71,6 +73,7 @@ final class LiveSession: ObservableObject {
         name = (p["name"] as? String) ?? name
         activity = (p["activity"] as? String) ?? activity
         paused = (p["paused"] as? Bool) ?? false
+        every = (p["every"] as? Double) ?? 2
         if let s = p["start"] as? Double { start = Date(timeIntervalSince1970: s) }
         bpm = (p["bpm"] as? Double) ?? bpm
         if let b = p["bpmT"] as? Double { bpmTime = Date(timeIntervalSince1970: b) }

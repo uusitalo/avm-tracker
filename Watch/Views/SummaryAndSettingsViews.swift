@@ -242,11 +242,13 @@ struct WatchSettingsView: View {
 
     var body: some View {
         List {
+          Section {
             Picker(selection: $team) {
                 ForEach(Team.allCases) { t in Text(tr(t.title)).tag(t.rawValue) }
             } label: {
                 Label { Text("Team") } icon: { Image(systemName: "flag.fill").foregroundStyle((Team(rawValue: team) ?? Team.none).color) }
             }
+            .techRow((Team(rawValue: team) ?? Team.none).color)
 
             // (1.20.0) the look of the first game page – also from the iPhone
             Picker(selection: $theme) {
@@ -255,8 +257,13 @@ struct WatchSettingsView: View {
                 Label { Text("Theme") } icon: { Image(systemName: (WatchTheme(rawValue: theme) ?? .glass).icon).foregroundStyle(.purple) }
             }
             .onChange(of: theme) { _, t in PhoneLink.shared.sendTheme(t) }
+            .techRow(.purple)
 
             CompactStepper(title: "Max HR", icon: "heart.fill", color: .red, value: $maxHR, range: 140...220)
+                .techRow(.red)
+          } header: { TechHeader("Unit") }
+
+          Section {
 
             Picker(selection: $gpsMode) {
                 Text("Every second").tag("best")
@@ -264,14 +271,17 @@ struct WatchSettingsView: View {
             } label: {
                 Label { Text("GPS") } icon: { Image(systemName: "location.fill").foregroundStyle(.green) }
             }
+            .techRow(.green)
 
             Toggle(isOn: $phoneCompass) {
                 Label { Text("iPhone compass") } icon: { Image(systemName: "location.north.line.fill").foregroundStyle(.blue) }
             }
+            .techRow(.blue)
 
             Toggle(isOn: $wristShots) {
                 Label { Text("Wrist shots") } icon: { Image(systemName: "burst.fill").foregroundStyle(.orange) }
             }
+            .techRow(.orange)
 
             if wristShots {
                 Picker(selection: $sensitivity) {
@@ -281,10 +291,14 @@ struct WatchSettingsView: View {
                 } label: {
                     Label { Text("Shot sens.") } icon: { Image(systemName: "dial.medium.fill").foregroundStyle(.orange) }
                 }
+                .techRow(.orange)
             }
+
+          } header: { TechHeader("Sensors") }
 
             GunSettingsSection()            // (1.19.0) hear shots with the microphone, learned guns
 
+          Section {
             // (1.19.0) every GAME ON starts a timer of this length
             Picker(selection: $roundMinutes) {
                 Text("Off").tag(0)
@@ -292,6 +306,7 @@ struct WatchSettingsView: View {
             } label: {
                 Label { Text("Round timer") } icon: { Image(systemName: "timer").foregroundStyle(.yellow) }
             }
+            .techRow(.yellow)
 
             // (1.31.0) what a double tap on the screen does (was on/off for Highlight)
             Picker(selection: $screenTapAction) {
@@ -302,41 +317,49 @@ struct WatchSettingsView: View {
                 Label { Text("Double-tap screen") } icon: { Image(systemName: "hand.tap.fill").foregroundStyle(.yellow) }
             }
             .onChange(of: screenTapAction) { _, a in screenDoubleTap = a != "off" }
+            .techRow(.yellow)
 
             // (1.19.0) Highlight on the watch = HiLight on the GoPro (through the iPhone)
             Toggle(isOn: $cameraHighlight) {
                 Label { Text("Highlight → cameras") } icon: { Image(systemName: "camera.fill").foregroundStyle(.yellow) }
             }
+            .techRow(.yellow)
 
             Picker(selection: $quick) {
                 ForEach(MarkerType.list(for: .airsoft)) { t in Text(tr(t.title)).tag(t.rawValue) }
             } label: {
                 Label { Text("Quick button") } icon: { Image(systemName: "star.fill").foregroundStyle(.yellow) }
             }
+            .techRow(.yellow)
+          } header: { TechHeader("Game") }
 
             // (1.17.0) what uses the battery
             Section {
                 Toggle(isOn: $batterySaver) {
                     Label { Text("Battery saver") } icon: { Image(systemName: "battery.50percent").foregroundStyle(.yellow) }
                 }
+                .techRow(batterySaver ? Tech.orange : Tech.dim)
                 if !batterySaver {
                     Toggle(isOn: $liveHeartbeat) {
                         Label { Text("Heartbeat line") } icon: { Image(systemName: "waveform.path.ecg").foregroundStyle(.red) }
                     }
+                    .techRow(.red)
                     Toggle(isOn: $liveFeed) {
                         Label { Text("Live to iPhone") } icon: { Image(systemName: "iphone.radiowaves.left.and.right").foregroundStyle(.blue) }
                     }
+                    .techRow(.blue)
                     Toggle(isOn: $fastMotion) {
                         Label { Text("Fast sensor") } icon: { Image(systemName: "bolt.fill").foregroundStyle(.orange) }
                     }
+                    .techRow(.orange)
                 }
                 Text(batterySaver
-                     ? "On: the heartbeat line stands still, nothing is sent live to the iPhone, the wrist sensor reads 100 times a second instead of 800, and GPS saves battery. Heart rate, rounds, markers and the route are recorded as always."
+                     ? "On: the heartbeat line stands still, live data goes to the iPhone only every 30 seconds, the wrist sensor reads 100 times a second instead of 800, and GPS saves battery. Heart rate, rounds, markers and the route are recorded as always."
                      : "Fast wrist sensor off: wrist shots are found less sharply (100 readings a second). GPS and the iPhone compass have their own switches above. The summary shows how much battery a recording used.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             } header: {
-                Text("Power")
+                TechHeader("Power")
             }
 
             // (1.15.0) how you fish – (1.34.2) hidden along with the Fishing activity
@@ -373,6 +396,7 @@ struct WatchSettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .tint(Tech.orange)
         .dynamicTypeSize(...DynamicTypeSize.large)          // (1.17.1) the rows fit with large text sizes too
     }
 }

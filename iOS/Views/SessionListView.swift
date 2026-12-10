@@ -78,6 +78,21 @@ struct SessionListView: View {
                     StatsView()
                 case .live:
                     LiveView()
+                case .menu:
+                    MenuPage { action in
+                        switch action {
+                        case .phoneGame: showPhoneGame = true
+                        case .teamMap: showTeamMap = true
+                        case .teamGames: showTeamGames = true
+                        case .importHealth: showImport = true
+                        case .settings: showSettings = true
+                        case .cameras: path.append(.cameras)
+                        case .live: path.append(.live)
+                        case .stats: path.append(.stats)
+                        }
+                    }
+                case .cameras:
+                    CamerasView()
                 }
             }
             .toolbar {
@@ -98,25 +113,11 @@ struct SessionListView: View {
                     .disabled(store.items.isEmpty)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button { showPhoneGame = true } label: {          // (1.24.0)
-                            Label("Game on iPhone only (Garmin / no watch)", systemImage: "iphone.radiowaves.left.and.right")
-                        }
-                        Button { showTeamMap = true } label: {            // (1.34.0)
-                            Label("Team map", systemImage: "map.fill")
-                        }
-                        Button { showTeamGames = true } label: {          // (1.27.0)
-                            Label("Team games", systemImage: "person.3.fill")
-                        }
-                        Button { showImport = true } label: {
-                            Label("Import from Health", systemImage: "heart.text.square")
-                        }
-                        Button { showSettings = true } label: {
-                            Label("Settings", systemImage: "gearshape")
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
+                    // (1.35.0) the menu is its own page now
+                    Button { path.append(.menu) } label: {
+                        Image(systemName: "square.grid.2x2.fill")
                     }
+                    .accessibilityLabel("Menu")
                 }
             }
             .refreshable { store.reload() }
@@ -170,6 +171,8 @@ enum Route: Hashable {
     case session(String)
     case stats
     case live
+    case menu       // (1.35.0)
+    case cameras    // (1.35.0)
 }
 
 struct SessionRow: View {

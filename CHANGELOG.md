@@ -4,6 +4,28 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.0 – 2026-12-10
+
+- **New, harder technical look for the menus.** Buttons are now angled dark metal plates with a colour stripe, instrument-style numbers and the AVM orange as the main colour.
+- **iPhone: the menu is its own page.** The square button at the top right opens it (the ⋯ drop-down is gone). Big orange *Start on iPhone* plate, then numbered plates for Team map (shows how many teammates are live), Team games, Cameras, Live (shows when a game is recording), Stats (how many games), Import from Health and Settings.
+- **Watch start screen:** Airsoft is a big orange plate (your team's colour when you have chosen a team); Indoor and Walk are dark plates below it.
+- **Watch game controls:** GAME ON / GAME OVER is a solid green / red plate; Kill, Hit, Highlight and Note show their counts as big digital numbers (05, 02…) and flash when pressed.
+- **Watch settings** are grouped: Unit, Sensors, Guns, Game and Power, each setting on its own plate.
+
+## 1.34.5 – 2026-12-10
+
+- **Live view with the watch's battery saver on.** Before, battery saver sent nothing live to the iPhone, so the Live view went on showing the previous game as *Ended* while a new one was running. Now the watch still sends every 30 seconds with battery saver on (every 2 seconds without), and the Live view shows the game that is running.
+
+## 1.34.4 – 2026-12-10
+
+- **Live view's map keeps up.** It follows you every few seconds and also shows the iPhone's own position (the blue dot), so it moves even when the watch's route pauses. When the watch's route hasn't arrived for a while, the map says how old it is.
+- **Long games:** the watch no longer sends the whole route at once to the iPhone – after about an hour it became too big and was dropped, and the Live map stopped updating.
+
+## 1.34.3 – 2026-12-10
+
+- **Team map: two calls at once.** A call you put on the map (*Enemy*, *Go here*…) now stays when you send *Contact*, *Need help* or *Regroup* where you are – your team sees both, so they still know where you were heading. A new call replaces only the one of the same kind (on the map, or where you are). Each has its own *Remove*. Teammates need this version to see the second call.
+- **Team map comes back to you.** After you move the map away by hand (or tap a teammate or a call), it follows you again after 20 seconds – not while you are marking a spot. Only zooming keeps it where it is.
+
 ## 1.34.2 – 2026-12-09
 
 - **Fishing is hidden.** The watch's start screen no longer offers *Fishing*, and its settings section is gone from the watch's Settings. Fishing recordings you already have still open as before.
