@@ -4,6 +4,11 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.1 – 2026-12-10
+
+- **Watch start screen on small watches:** long names such as *Airsoft indoor* now shrink to fit instead of being cut off. The small heading above the buttons reads *// MODE*.
+- **Web page:** new pictures of the iPhone menu page, the watch start screen and the watch markers page in the new look.
+
 ## 1.35.0 – 2026-12-10
 
 - **New, harder technical look for the menus.** Buttons are now angled dark metal plates with a colour stripe, instrument-style numbers and the AVM orange as the main colour.

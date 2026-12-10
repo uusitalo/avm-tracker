@@ -67,7 +67,7 @@ struct StartView: View {
             Image(systemName: kind.symbol).font(.system(size: 16, weight: .bold)).foregroundStyle(accent(kind))
             VStack(alignment: .leading, spacing: 0) {
                 Text(tr(kind.title)).textCase(.uppercase)
-                    .font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                    .font(.system(size: 14, weight: .bold)).lineLimit(1).minimumScaleFactor(0.5)
                 if let sub = subtitle(kind) {
                     Text(tr(sub)).font(Tech.mono(9)).foregroundStyle(Tech.dim).lineLimit(1)
                 }
@@ -96,7 +96,7 @@ struct StartView: View {
                     }
                 } header: {
                     HStack {
-                        Text(verbatim: "AVM").font(Tech.mono(12, .heavy)).tracking(2).foregroundStyle(Tech.orange)
+                        Text("// MODE").font(Tech.mono(10)).foregroundStyle(Tech.dim)
                         Spacer()
                         if teamValue != Team.none {
                             HStack(spacing: 3) {

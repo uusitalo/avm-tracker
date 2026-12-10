@@ -6789,6 +6789,16 @@
           }
         }
       }
+    },
+    "// MODE" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "// TILA"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
