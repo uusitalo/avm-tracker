@@ -4,6 +4,10 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.2 – 2026-12-10
+
+- **Watch game page in the new look:** in the Tactical and Tiles themes the heart rate, distance and shot cards are now angled dark plates with a colour stripe and instrument-style numbers. The big button (GAME ON, Highlight…) is a hard angled plate instead of a glass bubble. The Glass theme keeps its glass look.
+
 ## 1.35.1 – 2026-12-10
 
 - **Watch start screen on small watches:** long names such as *Airsoft indoor* now shrink to fit instead of being cut off. The small heading above the buttons reads *// MODE*.

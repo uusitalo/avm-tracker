@@ -35,7 +35,7 @@ games, for the Automatic Airsoft Video Machine HUD.
 | **Video editor** | AVM Swift 1.7.146 or newer (Mac, Apple silicon, macOS 14+), or AVM Windows / Linux 1.7.146 or newer. |
 
 ## Share with friends (TestFlight)
-With a paid Apple Developer membership: see **[TESTFLIGHT.md](TESTFLIGHT.md)** – double-click *Prepare for TestFlight.command* once, then **Upload to TestFlight.command** for every new version (builds and uploads by itself), send your friends the public link.
+With a paid Apple Developer membership: see **[TESTFLIGHT.md](TESTFLIGHT.md)** – double-click *Prepare for TestFlight.command* once, then **Upload to TestFlight.command** for every new version (builds and uploads by itself), send your friends the public link: **https://testflight.apple.com/join/HrXmQtbV** (every upload is added to the Friends group and sent to Apple's beta review by itself).
 
 ## Build and install (Xcode 26, Mac)
 

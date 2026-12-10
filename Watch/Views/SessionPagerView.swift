@@ -239,6 +239,9 @@ struct MainActionButton: View {
     @State private var count: Int?          // 5…1 while held
 
     private var startsRound: Bool { manager.activity.isAirsoft && !manager.inRound }
+    @AppStorage(WatchTheme.key) private var themeRaw = WatchTheme.glass.rawValue
+    /// (1.35.2) every theme but Glass gets the hard, chamfered button
+    private var techLook: Bool { (WatchTheme(rawValue: themeRaw) ?? .glass) != .glass }
 
     var body: some View {
         Button {
@@ -246,12 +249,13 @@ struct MainActionButton: View {
             if startsRound { manager.toggleRound() } else { manager.mark(quick, by: "quick") }
         } label: {
             label
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(techLook ? Tech.mono(15, .heavy) : .system(size: 15, weight: .semibold, design: .rounded))
                 .frame(maxWidth: .infinity)
         }
         // (1.28.3) no extra gesture on the button any more: the hold is read from the button's own pressed state,
         // which the system lets go of as soon as the finger starts a swipe – so the page always scrolls from here
-        .buttonStyle(HoldReportingStyle(tint: count != nil ? Color.red : (startsRound ? Color.green : teamColor), pressed: $held))
+        .buttonStyle(HoldReportingStyle(tint: count != nil ? Color.red : (startsRound ? Color.green : teamColor), pressed: $held,
+                                        tech: techLook, accent: quick.color))
         .modifier(PrimaryActionShortcut())
         .onChange(of: held) { _, down in
             if down {
@@ -1317,16 +1321,12 @@ extension MetricsPage {
         if isVisible { CameraStatusPill(date: date, isVisible: isVisible) }
     }
 
-    /// A rounded glass card (content layer: material, not glass – glass stays on the buttons).
+    /// (1.35.2) A chamfered tech plate with the tint as its edge stripe.
     private func card<C: View>(_ tint: Color, @ViewBuilder _ c: () -> C) -> some View {
         c()
-            .padding(.horizontal, 8).padding(.vertical, 5)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0.08)], startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5))
-            }
+            .padding(.leading, 10).padding(.trailing, 8).padding(.vertical, 5)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background { TechPlate(accent: tint, cut: 8) }
     }
 
     // TACTICAL: green-tinted, the round clock big in a soft glow, heart rate and distance on cards underneath
@@ -1341,32 +1341,33 @@ extension MetricsPage {
                 topBar(date, tint: g)
                 Spacer(minLength: 0)
                 Text(bigClock(date))
-                    .font(.system(size: 42, weight: .bold, design: .rounded)).monospacedDigit()
+                    .font(Tech.mono(40, .heavy)).monospacedDigit()
                     .minimumScaleFactor(0.6).lineLimit(1)
                     .foregroundStyle(manager.inRound && timerColor(date) != .green ? timerColor(date) : g)
                     .shadow(color: g.opacity(0.5), radius: 8)
                     .contentTransition(.numericText())
                 Text(manager.inRound ? "GAME \(elapsedText(date))" : "GAME TIME")
-                    .font(.system(size: 10, weight: .semibold, design: .rounded)).foregroundStyle(g.opacity(0.7))
+                    .font(Tech.mono(10, .semibold)).foregroundStyle(g.opacity(0.7))
                 cameraPill(date)
                 Spacer(minLength: 0)
                 HStack(spacing: 5) {
                     card(hrColor == .gray ? g : hrColor) {
                         VStack(alignment: .leading, spacing: -2) {
                             Label(zoneText.isEmpty ? "HR" : zoneText, systemImage: "heart.fill")
-                                .font(.system(size: 9, weight: .bold)).foregroundStyle(hrColor == .gray ? g : hrColor)
-                            Text(hrText).font(.system(size: 24, weight: .bold, design: .rounded)).monospacedDigit()
+                                .font(Tech.mono(9, .bold)).foregroundStyle(hrColor == .gray ? g : hrColor)
+                            Text(hrText).font(Tech.mono(24, .heavy)).monospacedDigit()
                         }
                     }
                     card(g) {
                         VStack(alignment: .leading, spacing: -2) {
                             Label(WatchSettings.wristShots ? shotsText : "km", systemImage: WatchSettings.wristShots ? "burst.fill" : "figure.walk")
-                                .font(.system(size: 9, weight: .bold)).foregroundStyle(g)
-                            Text(Fmt.km(manager.healthDistance)).font(.system(size: 17, weight: .bold, design: .rounded)).monospacedDigit()
+                                .font(Tech.mono(9, .bold)).foregroundStyle(g)
+                            Text(Fmt.km(manager.healthDistance)).font(Tech.mono(17, .heavy)).monospacedDigit()
                                 .minimumScaleFactor(0.7).lineLimit(1)
                         }
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 if !dimmed {
                     MainActionButton(quick: quick, teamColor: hasTeam ? teamColor : nil)
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -1415,20 +1416,16 @@ extension MetricsPage {
                 Image(systemName: icon)
                 Text(tr(label)).lineLimit(1).minimumScaleFactor(0.7)
             }
-            .font(.system(size: 9, weight: .heavy)).foregroundStyle(color)
+            .font(Tech.mono(9, .heavy)).foregroundStyle(color)
             Spacer(minLength: 0)
             Text(tr(value))
-                .font(.system(size: 24, weight: .bold, design: .rounded)).monospacedDigit()
+                .font(Tech.mono(24, .heavy)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.5)
                 .contentTransition(.numericText())
         }
-        .padding(7)
+        .padding(7).padding(.leading, 2)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(LinearGradient(colors: [color.opacity(0.32), color.opacity(0.1)], startPoint: .top, endPoint: .bottom))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color.opacity(0.35), lineWidth: 0.6))
-        }
+        .background { TechPlate(accent: color, cut: 9) }
     }
 
     // NIGHT RING: a thick gradient ring that fills up to your max heart rate, dim and red for night games
@@ -1499,13 +1496,15 @@ struct HUDFrame: Shape {
 struct HoldReportingStyle: ButtonStyle {
     let tint: Color?
     @Binding var pressed: Bool
+    var tech = false
+    var accent: Color = Tech.orange
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding(.vertical, 12)
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity)
-            .modifier(HoldGlass(tint: tint))
+            .modifier(HoldGlass(tint: tint, tech: tech, accent: accent))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
             .contentShape(Capsule())
@@ -1515,8 +1514,19 @@ struct HoldReportingStyle: ButtonStyle {
 
 private struct HoldGlass: ViewModifier {
     let tint: Color?
+    var tech = false
+    var accent: Color = Tech.orange
     func body(content: Content) -> some View {
-        if #available(watchOS 26.0, *) {
+        if tech {
+            // (1.35.2) solid hero plate when coloured (GAME ON, countdown, team), graphite plate otherwise
+            if let tint {
+                content.font(Tech.mono(15, .heavy)).textCase(.uppercase).foregroundStyle(.black)
+                    .background { TechHero(color: tint, cut: 10) }
+            } else {
+                content.font(Tech.mono(15, .heavy)).textCase(.uppercase)
+                    .background { TechPlate(accent: accent, cut: 10) }
+            }
+        } else if #available(watchOS 26.0, *) {
             let glass: Glass = tint.map { Glass.regular.tint($0.opacity(0.8)) } ?? Glass.regular
             content.glassEffect(glass, in: Capsule())
         } else {
