@@ -1,0 +1,515 @@
+import Foundation
+import Combine
+import CoreBluetooth
+import CoreLocation
+
+/// (1.18.0) Action cameras as Bluetooth remotes: DJI Osmo Action (4 / 5 Pro / 6, Osmo 360) and GoPro (HERO9+).
+/// Finds them, connects, starts / stops recording, adds GoPro HiLights, and sends the phone's GPS to DJI cameras
+/// (10 times a second, as DJI's GPS remote does – the camera puts it in the video). Every byte in and out is logged.
+final class CameraLink: NSObject, ObservableObject {
+    static let shared = CameraLink()
+
+    enum Brand: String, Codable { case dji, gopro }
+
+    final class Camera: ObservableObject, Identifiable {
+        let id: UUID
+        let brand: Brand
+        @Published var name: String
+        @Published var rssi: Int = 0
+        @Published var state = "found"              // found, connecting, pairing, ready, failed, disconnected
+        @Published var model = ""
+        @Published var recording = false
+        @Published var recordSeconds = 0
+        @Published var battery: Int?
+        @Published var mode = ""
+        @Published var lastReply = ""
+        // (1.19.3) what the camera says about itself
+        @Published var remainingSeconds: Int?        // video time left on the card
+        @Published var remainingMB: Int?             // card space left
+        @Published var video = ""                     // "4K 60 · RockSteady"
+        @Published var hot = false
+        var query: CBCharacteristic?                  // GoPro status query
+        var qBuffer: [UInt8] = []
+        var qExpect = 0
+        @Published var pairingCode: String?         // DJI: the number the camera shows when it asks to allow the remote
+        var peripheral: CBPeripheral?
+        var write: CBCharacteristic?                // DJI FFF5 / GoPro command
+        var notify: CBCharacteristic?               // DJI FFF4
+        var settings: CBCharacteristic?             // GoPro settings
+        var buffer: [UInt8] = []
+        var deviceID: UInt32 = 0
+        var waitingConnectReply = false
+        var wantRecording: Bool?                    // (1.19.2) what the last Record / Stop asked for
+
+        init(id: UUID, brand: Brand, name: String) { self.id = id; self.brand = brand; self.name = name }
+        var isReady: Bool { state == "ready" }
+    }
+
+    @Published private(set) var cameras: [Camera] = []
+    @Published private(set) var scanning = false
+    @Published private(set) var bluetooth = "starting"
+    @Published private(set) var log: [String] = []
+    @Published var sendGPS = UserDefaults.standard.object(forKey: "camGPS") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(sendGPS, forKey: "camGPS"); updateGPS() }
+    }
+    /// Start / stop recording on the connected cameras when the watch starts / ends a recording.
+    @Published var followWatch = UserDefaults.standard.bool(forKey: "camFollowWatch") {
+        didSet { UserDefaults.standard.set(followWatch, forKey: "camFollowWatch") }
+    }
+
+    private var central: CBCentralManager?
+    private var seq: UInt16 = UInt16.random(in: 1...30000)
+    private let location = CLLocationManager()
+    private var lastFix: CLLocation?
+    private var gpsTimer: Timer?
+    private var keepAliveTimer: Timer?
+    private let knownKey = "camKnown"                 // [peripheral uuid: brand] connected before (DJI: no pairing pop-up)
+    /// A made-up "MAC address" this phone gives itself towards DJI cameras (kept, so the camera remembers the pairing).
+    private lazy var myMAC: [UInt8] = {
+        if let d = UserDefaults.standard.data(forKey: "camMAC"), d.count == 6 { return [UInt8](d) }
+        var m = (0..<6).map { _ in UInt8.random(in: 0...255) }
+        m[0] = (m[0] & 0xFE) | 0x02                   // a locally administered address
+        UserDefaults.standard.set(Data(m), forKey: "camMAC")
+        return m
+    }()
+    private let myDeviceID: UInt32 = 0x1234_5678       // (DJI's demo remote uses this)
+
+    override init() {
+        super.init()
+        location.delegate = self
+        location.desiredAccuracy = kCLLocationAccuracyBest
+        location.distanceFilter = kCLDistanceFilterNone
+    }
+
+    // MARK: log
+
+    private func say(_ s: String) {
+        let f = DateFormatter(); f.dateFormat = "HH:mm:ss.SSS"
+        let line = "\(f.string(from: Date()))  \(s)"
+        DispatchQueue.main.async {
+            self.log.append(line)
+            if self.log.count > 600 { self.log.removeFirst(self.log.count - 600) }
+        }
+    }
+    private func hex(_ b: [UInt8]) -> String { b.map { String(format: "%02X", $0) }.joined(separator: " ") }
+    var logText: String { log.joined(separator: "\n") }
+    func clearLog() { log.removeAll() }
+
+    // MARK: scanning
+
+    func start() {
+        if central == nil {
+            central = CBCentralManager(delegate: self, queue: nil, options: [CBCentralManagerOptionShowPowerAlertKey: true])
+        } else if central?.state == .poweredOn {
+            scan()
+        }
+    }
+
+    func scan() {
+        guard let c = central, c.state == .poweredOn else { return }
+        scanning = true
+        say("Scanning for DJI and GoPro cameras…")
+        c.scanForPeripherals(withServices: nil, options: [CBCentralManagerScanOptionAllowDuplicatesKey: false])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.stopScan() }
+    }
+
+    func stopScan() {
+        guard scanning else { return }
+        central?.stopScan()
+        scanning = false
+        say("Scan stopped")
+    }
+
+    private func camera(_ p: CBPeripheral) -> Camera? { cameras.first { $0.id == p.identifier } }
+
+    // MARK: connecting
+
+    func connect(_ cam: Camera) {
+        guard let p = cam.peripheral, let c = central else { return }
+        cam.state = "connecting"
+        say("\(cam.name): connecting…")
+        c.connect(p, options: nil)
+    }
+
+    func disconnect(_ cam: Camera) {
+        guard let p = cam.peripheral else { return }
+        central?.cancelPeripheralConnection(p)
+    }
+
+    private func nextSeq() -> UInt16 { seq = seq &+ 1; if seq == 0 { seq = 1 }; return seq }
+
+    private func sendDJI(_ cam: Camera, cmdType: UInt8, cmdSet: UInt8, cmdID: UInt8, payload: [UInt8], seq: UInt16? = nil, quiet: Bool = false) {
+        guard let p = cam.peripheral, let w = cam.write else { say("\(cam.name): not ready to send"); return }
+        let f = DJIRSDK.frame(cmdType: cmdType, seq: seq ?? nextSeq(), cmdSet: cmdSet, cmdID: cmdID, payload: payload)
+        if !quiet { say("→ \(cam.name) \(String(format: "%02X%02X", cmdSet, cmdID)): \(hex(f))") }
+        let type: CBCharacteristicWriteType = w.properties.contains(.writeWithoutResponse) ? .withoutResponse : .withResponse
+        let max = p.maximumWriteValueLength(for: type)
+        var i = 0
+        while i < f.count {
+            p.writeValue(Data(f[i..<min(f.count, i + max)]), for: w, type: type)
+            i += max
+        }
+    }
+
+    private func sendGoPro(_ cam: Camera, _ bytes: [UInt8], toSettings: Bool = false, quiet: Bool = false) {
+        guard let p = cam.peripheral, let w = toSettings ? cam.settings : cam.write else { say("\(cam.name): not ready to send"); return }
+        if !quiet { say("→ \(cam.name): \(hex(bytes))") }
+        p.writeValue(Data(bytes), for: w, type: .withResponse)
+    }
+
+    /// DJI: the four-step connection (DJI's docs): our request → camera's reply → camera's own request → our answer.
+    private func djiHandshake(_ cam: Camera) {
+        let known = (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String])?[cam.id.uuidString] != nil
+        let code = UInt16.random(in: 0...9999)
+        cam.pairingCode = known ? nil : String(format: "%04d", code)
+        cam.state = "pairing"
+        cam.waitingConnectReply = true
+        say("\(cam.name): asking to connect" + (known ? " (paired before)" : " – allow it on the camera, code \(cam.pairingCode ?? "")"))
+        sendDJI(cam, cmdType: DJIRSDK.cmdWaitResult, cmdSet: 0x00, cmdID: 0x19,
+                payload: DJIRSDK.connectionRequest(deviceID: myDeviceID, mac: myMAC, verifyMode: known ? 0 : 1, verifyData: code))
+    }
+
+    private func handleDJI(_ cam: Camera, _ f: DJIRSDK.Frame) {
+        let key = String(format: "%02X%02X", f.cmdSet, f.cmdID)
+        switch (f.cmdSet, f.cmdID) {
+        case (0x00, 0x19):
+            if f.isResponse {
+                // step 2: the camera got our request
+                let ret = f.payload.count > 4 ? f.payload[4] : 0xFF
+                say("← \(cam.name) connection reply: \(ret == 0 ? "ok, waiting for the camera to allow" : "code \(ret)")")
+            } else {
+                // step 3: the camera's own request; verify_data 0 = allowed
+                guard f.payload.count >= 29 else { return }
+                let did = UInt32(f.payload[0]) | UInt32(f.payload[1]) << 8 | UInt32(f.payload[2]) << 16 | UInt32(f.payload[3]) << 24
+                let allowed = f.payload[27] == 0 && f.payload[28] == 0
+                cam.deviceID = did
+                cam.model = DJIRSDK.model(did)
+                if allowed {
+                    sendDJI(cam, cmdType: DJIRSDK.ackNoResponse, cmdSet: 0x00, cmdID: 0x19,
+                            payload: DJIRSDK.connectionResponse(deviceID: myDeviceID), seq: f.seq)
+                    cam.state = "ready"
+                    cam.pairingCode = nil
+                    cam.waitingConnectReply = false
+                    remember(cam)
+                    say("✓ \(cam.name): connected – \(cam.model)")
+                    sendDJI(cam, cmdType: DJIRSDK.cmdNoResponse, cmdSet: 0x1D, cmdID: 0x05, payload: DJIRSDK.statusSubscription())
+                    updateGPS()
+                } else {
+                    cam.state = "failed"
+                    say("✗ \(cam.name): the camera said no")
+                    disconnect(cam)
+                }
+            }
+        case (0x1D, 0x02):
+            if let s = DJIRSDK.status(f.payload) {
+                cam.recording = s.isRecording
+                cam.recordSeconds = s.recordSeconds
+                cam.battery = s.battery
+                cam.mode = s.modeName
+                cam.remainingSeconds = s.remainingSeconds
+                cam.remainingMB = s.remainingMB
+                cam.video = s.videoText
+                cam.hot = s.hot
+            }
+        case (0x1D, 0x03):
+            // (1.19.2) a refused record command: the camera's own status says what really happened,
+            // and if it is not recording (or stopping) as asked, the remote's record button is pressed instead
+            let ret = f.payload.first ?? 0xFF
+            if ret == 0 {
+                cam.lastReply = "ok"
+                say("← \(cam.name) record: ok")
+            } else {
+                say("← \(cam.name) record refused, code \(ret) (0x\(String(format: "%02X", ret))) – payload \(hex(f.payload))")
+                cam.lastReply = "refused (\(ret)) – checking"
+                let want = cam.wantRecording
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self, weak cam] in
+                    guard let self, let cam, let want else { return }
+                    if cam.recording == want {
+                        cam.lastReply = want ? "recording" : "stopped"
+                        self.say("✓ \(cam.name): \(cam.lastReply) all the same")
+                    } else {
+                        cam.lastReply = "refused – pressed its record button"
+                        self.say("→ \(cam.name): record button press (key 1)")
+                        self.sendDJI(cam, cmdType: DJIRSDK.cmdResponseOrNot, cmdSet: 0x00, cmdID: 0x11, payload: DJIRSDK.keyReport(key: 1))
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self, weak cam] in
+                            guard let self, let cam else { return }
+                            cam.lastReply = cam.recording == want ? (want ? "recording" : "stopped")
+                                : "camera said no – check it is on the video screen with a card in"
+                            self.say("← \(cam.name): \(cam.lastReply)")
+                        }
+                    }
+                }
+            }
+        case (0x00, 0x11):
+            let ret = f.payload.first ?? 0xFF
+            say("← \(cam.name) record button: \(ret == 0 ? "ok" : "code \(ret)")")
+        case (0x00, 0x17):
+            break                                   // GPS acks
+        default:
+            say("← \(cam.name) \(key)\(f.isResponse ? " reply" : ""): \(hex(f.payload))")
+        }
+    }
+
+    private func remember(_ cam: Camera) {
+        var k = UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String] ?? [:]
+        k[cam.id.uuidString] = cam.brand.rawValue
+        UserDefaults.standard.set(k, forKey: knownKey)
+    }
+
+    /// Forget a DJI pairing (the next connect asks the camera again).
+    func forget(_ cam: Camera) {
+        var k = UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String] ?? [:]
+        k[cam.id.uuidString] = nil
+        UserDefaults.standard.set(k, forKey: knownKey)
+        say("\(cam.name): pairing forgotten on this phone")
+    }
+
+    // MARK: commands
+
+    func record(_ cam: Camera, start: Bool) {
+        guard cam.isReady else { say("\(cam.name): not connected"); return }
+        cam.wantRecording = start
+        // (1.19.2) the camera is already doing it: nothing to send (DJI refuses a start while recording)
+        if cam.brand == .dji && cam.recording == start {
+            cam.lastReply = start ? "already recording" : "already stopped"
+            say("\(cam.name): \(cam.lastReply)")
+            return
+        }
+        switch cam.brand {
+        case .dji:
+            sendDJI(cam, cmdType: DJIRSDK.cmdResponseOrNot, cmdSet: 0x1D, cmdID: 0x03, payload: DJIRSDK.recordControl(start: start))
+        case .gopro:
+            sendGoPro(cam, OpenGoPro.shutter(start))
+        }
+        PhoneCameraEvents.log(start ? "start" : "stop", camera: cam)
+    }
+
+    func hilight(_ cam: Camera) {
+        guard cam.isReady, cam.brand == .gopro else { return }
+        sendGoPro(cam, OpenGoPro.hilight)
+        PhoneCameraEvents.log("hilight", camera: cam)
+    }
+
+    func recordAll(start: Bool) {
+        let ready = cameras.filter(\.isReady)
+        if !ready.isEmpty { say((start ? "Start" : "Stop") + " recording on \(ready.count) camera(s)") }
+        for c in ready { record(c, start: start) }
+    }
+
+    /// (from the watch) The Highlight button adds a GoPro HiLight too.
+    func hilightAll() { for c in cameras where c.isReady && c.brand == .gopro { hilight(c) } }
+
+    // MARK: GPS to DJI cameras (10 Hz) and GoPro keep-alive
+
+    private func updateGPS() {
+        let needGPS = sendGPS && cameras.contains { $0.isReady && $0.brand == .dji }
+        if needGPS {
+            location.startUpdatingLocation()
+            if gpsTimer == nil {
+                gpsTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in self?.pushGPS() }
+            }
+        } else {
+            gpsTimer?.invalidate(); gpsTimer = nil
+            location.stopUpdatingLocation()
+        }
+        let needKeepAlive = cameras.contains { $0.isReady && $0.brand == .gopro }
+        if needKeepAlive && keepAliveTimer == nil {
+            keepAliveTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+                guard let self else { return }
+                for c in self.cameras where c.isReady && c.brand == .gopro { self.sendGoPro(c, OpenGoPro.keepAlive, toSettings: true, quiet: true) }
+                // (1.19.3) battery and card space every 12 s
+                self.keepAliveTicks += 1
+                if self.keepAliveTicks % 4 == 0 { for c in self.cameras where c.isReady && c.brand == .gopro { self.queryGoPro(c) } }
+            }
+        } else if !needKeepAlive {
+            keepAliveTimer?.invalidate(); keepAliveTimer = nil
+        }
+    }
+
+    private var keepAliveTicks = 0
+
+    /// (1.19.3) Asks a GoPro for its battery, card space, video time left and heat.
+    func queryGoPro(_ cam: Camera) {
+        guard cam.isReady, cam.brand == .gopro, let q = cam.query, let p = cam.peripheral else { return }
+        p.writeValue(Data(OpenGoPro.statusQuery), for: q, type: .withResponse)
+    }
+
+    private func pushGPS() {
+        guard let l = lastFix, Date().timeIntervalSince(l.timestamp) < 5, l.horizontalAccuracy >= 0 else { return }
+        let course = l.course >= 0 ? l.course * .pi / 180 : 0
+        let speed = max(0, l.speed)
+        let payload = DJIRSDK.gps(date: Date(), lat: l.coordinate.latitude, lon: l.coordinate.longitude, altitudeM: l.altitude,
+                                  vNorth: speed * cos(course), vEast: speed * sin(course), vDown: 0,
+                                  hAccM: l.horizontalAccuracy, vAccM: max(0, l.verticalAccuracy),
+                                  speedAccMS: max(0.1, l.speedAccuracy), satellites: l.horizontalAccuracy <= 10 ? 12 : 6)
+        for c in cameras where c.isReady && c.brand == .dji {
+            sendDJI(c, cmdType: DJIRSDK.cmdNoResponse, cmdSet: 0x00, cmdID: 0x17, payload: payload, quiet: true)
+        }
+    }
+}
+
+// MARK: - Bluetooth
+
+extension CameraLink: CBCentralManagerDelegate, CBPeripheralDelegate {
+    func centralManagerDidUpdateState(_ c: CBCentralManager) {
+        switch c.state {
+        case .poweredOn: bluetooth = "on"; scan()
+        case .poweredOff: bluetooth = "off"
+        case .unauthorized: bluetooth = "not allowed – Settings › AVM Tracker › Bluetooth"
+        case .unsupported: bluetooth = "not supported"
+        default: bluetooth = "starting"
+        }
+        say("Bluetooth: \(bluetooth)")
+    }
+
+    func centralManager(_ c: CBCentralManager, didDiscover p: CBPeripheral, advertisementData ad: [String: Any], rssi: NSNumber) {
+        let name = (ad[CBAdvertisementDataLocalNameKey] as? String) ?? p.name ?? ""
+        let mfg = (ad[CBAdvertisementDataManufacturerDataKey] as? Data).map { [UInt8]($0) } ?? []
+        let services = (ad[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID]) ?? []
+        var brand: Brand?
+        if DJIRSDK.isCameraAdvert(mfg) || name.lowercased().contains("osmo") { brand = .dji }
+        if services.contains(CBUUID(string: OpenGoPro.service)) || name.lowercased().hasPrefix("gopro") { brand = .gopro }
+        guard let brand else { return }
+        if let cam = camera(p) {
+            cam.rssi = rssi.intValue
+            if !name.isEmpty { cam.name = name }
+            return
+        }
+        let cam = Camera(id: p.identifier, brand: brand, name: name.isEmpty ? (brand == .dji ? "DJI camera" : "GoPro") : name)
+        cam.peripheral = p
+        cam.rssi = rssi.intValue
+        p.delegate = self
+        cameras.append(cam)
+        say("Found \(cam.name) (\(brand == .dji ? "DJI" : "GoPro"), \(rssi) dBm)")
+        // connect by itself to a camera connected before
+        if (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String])?[p.identifier.uuidString] != nil { connect(cam) }
+    }
+
+    func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) {
+        guard let cam = camera(p) else { return }
+        say("\(cam.name): Bluetooth connected, looking for its services…")
+        p.discoverServices(cam.brand == .dji ? [CBUUID(string: "FFF0")] : [CBUUID(string: OpenGoPro.service)])
+    }
+
+    func centralManager(_ c: CBCentralManager, didFailToConnect p: CBPeripheral, error: Error?) {
+        guard let cam = camera(p) else { return }
+        cam.state = "failed"
+        say("✗ \(cam.name): could not connect – \(error?.localizedDescription ?? "?")")
+    }
+
+    func centralManager(_ c: CBCentralManager, didDisconnectPeripheral p: CBPeripheral, error: Error?) {
+        guard let cam = camera(p) else { return }
+        cam.state = "disconnected"
+        cam.write = nil; cam.notify = nil; cam.settings = nil; cam.query = nil; cam.buffer = []
+        say("\(cam.name): disconnected" + (error.map { " – \($0.localizedDescription)" } ?? ""))
+        updateGPS()
+    }
+
+    func peripheral(_ p: CBPeripheral, didDiscoverServices error: Error?) {
+        guard let cam = camera(p) else { return }
+        guard let services = p.services, !services.isEmpty else {
+            cam.state = "failed"
+            say("✗ \(cam.name): no remote-control service found" + (error.map { " – \($0.localizedDescription)" } ?? ""))
+            return
+        }
+        for s in services { p.discoverCharacteristics(nil, for: s) }
+    }
+
+    func peripheral(_ p: CBPeripheral, didDiscoverCharacteristicsFor s: CBService, error: Error?) {
+        guard let cam = camera(p), let chars = s.characteristics else { return }
+        switch cam.brand {
+        case .dji:
+            guard chars.contains(where: { $0.uuid == CBUUID(string: "FFF5") }) else { return }
+            cam.write = chars.first { $0.uuid == CBUUID(string: "FFF5") }
+            cam.notify = chars.first { $0.uuid == CBUUID(string: "FFF4") }
+            guard let n = cam.notify, cam.write != nil else { say("✗ \(cam.name): FFF4 / FFF5 missing"); cam.state = "failed"; return }
+            p.setNotifyValue(true, for: n)
+        case .gopro:
+            cam.write = chars.first { $0.uuid == CBUUID(string: OpenGoPro.command) } ?? cam.write
+            cam.settings = chars.first { $0.uuid == CBUUID(string: OpenGoPro.settings) } ?? cam.settings
+            cam.query = chars.first { $0.uuid == CBUUID(string: OpenGoPro.query) } ?? cam.query
+            for c in chars where c.uuid == CBUUID(string: OpenGoPro.commandResponse) || c.uuid == CBUUID(string: OpenGoPro.settingsResponse)
+                || c.uuid == CBUUID(string: OpenGoPro.queryResponse) {
+                p.setNotifyValue(true, for: c)      // (encrypted: the first time iOS asks to pair)
+            }
+        }
+    }
+
+    func peripheral(_ p: CBPeripheral, didUpdateNotificationStateFor ch: CBCharacteristic, error: Error?) {
+        guard let cam = camera(p) else { return }
+        if let error {
+            say("✗ \(cam.name): could not listen to \(ch.uuid) – \(error.localizedDescription)" + (cam.brand == .gopro ? " (put the GoPro in pairing mode: Connections › Connect Device)" : ""))
+            cam.state = "failed"
+            return
+        }
+        switch cam.brand {
+        case .dji:
+            if ch.uuid == CBUUID(string: "FFF4") { djiHandshake(cam) }
+        case .gopro:
+            if ch.uuid == CBUUID(string: OpenGoPro.commandResponse), cam.state != "ready" {
+                cam.state = "ready"
+                cam.model = "GoPro"
+                remember(cam)
+                say("✓ \(cam.name): connected")
+                sendGoPro(cam, OpenGoPro.setDateTime(Date()))          // the camera's clock = the phone's (clips line up)
+                updateGPS()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.queryGoPro(cam) }
+            }
+        }
+    }
+
+    func peripheral(_ p: CBPeripheral, didUpdateValueFor ch: CBCharacteristic, error: Error?) {
+        guard let cam = camera(p), let v = ch.value else { return }
+        let bytes = [UInt8](v)
+        switch cam.brand {
+        case .dji:
+            cam.buffer += bytes
+            for f in DJIRSDK.takeFrames(&cam.buffer) { handleDJI(cam, f) }
+            if cam.buffer.count > 4096 { cam.buffer.removeAll() }
+        case .gopro:
+            // (1.19.3) the status values: battery, card space, video time left, heat, recording
+            if ch.uuid == CBUUID(string: OpenGoPro.queryResponse) {
+                if let msg = OpenGoPro.assemble(&cam.qBuffer, expect: &cam.qExpect, packet: bytes), let v = OpenGoPro.statusValues(msg) {
+                    if let b = v[70] { cam.battery = b }
+                    if let kb = v[54] { cam.remainingMB = kb / 1024 }
+                    if let s = v[35] { cam.remainingSeconds = s }
+                    if let h = v[6] { cam.hot = h != 0 }
+                    if let r = v[10] { cam.recording = r != 0 }
+                    if let s = v[13] { cam.recordSeconds = s }
+                }
+                return
+            }
+            if let r = OpenGoPro.response(bytes) {
+                cam.lastReply = "\(String(format: "0x%02X", r.id)) \(OpenGoPro.statusText(r.status))"
+                if r.id == 0x01 && r.status == 0 { cam.recording.toggle() }
+                if r.id != 0x5B { say("← \(cam.name): \(cam.lastReply)") }
+            } else {
+                say("← \(cam.name): \(hex(bytes))")
+            }
+        }
+    }
+
+    func peripheral(_ p: CBPeripheral, didWriteValueFor ch: CBCharacteristic, error: Error?) {
+        if let error, let cam = camera(p) { say("✗ \(cam.name): write failed – \(error.localizedDescription)") }
+    }
+}
+
+extension CameraLink: CLLocationManagerDelegate {
+    func locationManager(_ m: CLLocationManager, didUpdateLocations locations: [CLLocation]) { lastFix = locations.last }
+}
+
+/// When the cameras were told to start / stop (and HiLights): kept on the phone, so the video editor can line the clips up.
+enum PhoneCameraEvents {
+    static var url: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("camera_events.csv")
+    }
+
+    static func log(_ what: String, camera: CameraLink.Camera) {
+        let line = String(format: "%.3f", Date().timeIntervalSince1970) + ",\(what),\(camera.brand.rawValue),\(camera.name.replacingOccurrences(of: ",", with: " "))\n"
+        if let h = try? FileHandle(forWritingTo: url) {
+            h.seekToEndOfFile(); h.write(Data(line.utf8)); try? h.close()
+        } else {
+            try? ("unix,event,brand,camera\n" + line).write(to: url, atomically: true, encoding: .utf8)
+        }
+    }
+}

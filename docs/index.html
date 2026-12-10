@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVM Tracker – the airsoft companion for Apple Watch and iPhone</title>
+<meta name="description" content="AVM Tracker records your airsoft games on Apple Watch and iPhone: heart rate, route, kills and hits, team map with live calls, camera control and a game card to share.">
+<meta property="og:title" content="AVM Tracker – the airsoft companion for Apple Watch and iPhone">
+<meta property="og:description" content="Heart rate, route, kills, team map with live calls, action-camera control and shareable game cards.">
+<meta property="og:image" content="screenshots/game-card-sample.jpg">
+<meta name="theme-color" content="#0a0a0c">
+<style>
+:root{--bg:#0a0a0c;--bg2:#111116;--card:#16161c;--line:#26262e;--txt:#f4f4f7;--dim:#9b9ba6;--acc:#ff9f0a;--red:#ff453a;--blue:#0a84ff;--green:#30d158;--purple:#bf5af2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,10,12,.72);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #ffffff10}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--txt);letter-spacing:-.3px}.logo:hover{text-decoration:none}.logo svg{flex:none}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px;align-items:center}nav .links a{color:#cfcfd6}
+nav .cta{padding:7px 14px;border-radius:999px;background:var(--acc);color:#000!important;font-weight:700}
+@media(max-width:760px){nav .links a:not(.cta){display:none}}
+.hero{position:relative;overflow:hidden;padding:90px 0 40px;background:
+ radial-gradient(900px 500px at 15% -10%,#ff9f0a30,transparent 60%),
+ radial-gradient(800px 500px at 95% 0%,#0a84ff26,transparent 60%),
+ radial-gradient(600px 400px at 60% 110%,#ff453a1c,transparent 60%)}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:999px;padding:5px 14px;font-size:13px;color:#d8d8de;margin-bottom:22px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(44px,7vw,80px);line-height:1.0;margin:0 0 20px;letter-spacing:-2.5px;font-weight:850}
+h1 .g{background:linear-gradient(90deg,#ffb340,#ff6a00 60%,#ff453a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2vw,21px);color:#c9c9d1;max-width:560px;margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;background:var(--acc);color:#000;font-weight:750;font-size:16px;transition:transform .15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}.btn.s{background:#ffffff10;color:var(--txt);border:1px solid #ffffff22}
+.btn.soon{background:#2a2a31;color:#b9b9c2}
+.hero-art{position:relative;height:560px}
+.hero-art .card{position:absolute;right:0;top:0;width:68%;border-radius:26px;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff14;transform:rotate(3deg)}
+.hero-art .phone{position:absolute;left:2%;bottom:0;width:40%;border-radius:34px;box-shadow:0 30px 80px #000d,0 0 0 1px #ffffff1c;transform:rotate(-4deg)}
+@media(max-width:900px){.hero-art{height:auto;display:flex;gap:16px;justify-content:center;align-items:flex-start}.hero-art .card,.hero-art .phone{position:static;transform:none;width:48%}}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:56px 0 0}
+.strip div{background:var(--bg2);padding:22px 20px}.strip b{display:block;font-size:28px;letter-spacing:-1px}.strip span{color:var(--dim);font-size:14px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+section{padding:96px 0;border-top:1px solid #ffffff0c}
+.kicker{color:var(--acc);font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 18px;letter-spacing:-1.5px;font-weight:800}
+.sub{color:#bdbdc6;font-size:19px;max-width:680px;margin:0 0 40px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.split.r>:first-child{order:2}
+@media(max-width:900px){.split{grid-template-columns:1fr}.split.r>:first-child{order:0}}
+ul.ticks{list-style:none;padding:0;margin:0}ul.ticks li{position:relative;padding-left:32px;margin:12px 0;color:#d6d6dd}
+ul.ticks li:before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:#ff9f0a22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='%23ff9f0a' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+ul.ticks b{color:var(--txt)}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-start}.phones img{width:46%;border-radius:30px;box-shadow:0 24px 70px #000c,0 0 0 1px #ffffff1a}
+.phones img:nth-child(2){margin-top:60px}
+.calls{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:14px;font-weight:650;background:#ffffff0c;border:1px solid #ffffff18}
+.chip i{width:9px;height:9px;border-radius:50%}
+.watches{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.watches figure{margin:0;flex:0 0 auto;scroll-snap-align:start;text-align:center}
+.watches img{height:300px;width:auto;border-radius:56px;box-shadow:0 18px 50px #000b}
+.watches figcaption{color:var(--dim);font-size:14px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.f{background:linear-gradient(180deg,#18181f,#121217);border:1px solid var(--line);border-radius:22px;padding:24px;transition:border-color .2s,transform .2s}
+.f:hover{border-color:#ff9f0a55;transform:translateY(-2px)}
+.f .i{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:14px}
+.f h3{margin:0 0 6px;font-size:19px;letter-spacing:-.3px}.f p{margin:0;color:var(--dim);font-size:15.5px}
+.showcase{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+@media(max-width:900px){.showcase{grid-template-columns:1fr}}
+.showcase img{border-radius:26px;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff14}
+.garmin{background:linear-gradient(135deg,#0d1a2b,#0b0b10 60%);border:1px solid #1f3654;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:900px){.garmin{grid-template-columns:1fr;padding:28px}}
+.gface{width:250px;height:250px;margin:auto;border-radius:50%;background:#000;border:10px solid #2b2b30;box-shadow:0 0 0 2px #45454c,0 30px 70px #000c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:ui-rounded,-apple-system,sans-serif}
+.gface .t{color:var(--acc);font-size:14px;font-weight:700}.gface .c{font-size:54px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.gface .e{color:var(--green);font-weight:800;font-size:20px}.gface .k{font-size:17px;font-weight:700}.gface .s{color:var(--dim);font-size:12px;margin-top:2px}
+.tag{display:inline-block;background:#0a84ff22;color:#64b5ff;border:1px solid #0a84ff55;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{color:var(--dim);width:30%}
+.beta{text-align:center;background:radial-gradient(700px 300px at 50% 0,#ff9f0a26,transparent 70%)}
+.beta ol{text-align:left;max-width:600px;margin:26px auto;color:#cfcfd6;line-height:1.9}
+#tf-note{color:#8e8e93;font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:4px 18px}
+summary{cursor:pointer;padding:11px 0;display:flex;gap:14px;align-items:baseline}.v{font-weight:800;font-size:17px}.d{color:var(--dim);font-size:14px}
+details li{margin:5px 0;color:#d0d0d8;font-size:15.5px}details li.sub{margin-left:22px;list-style:circle}
+code{background:#26262c;padding:1px 6px;border-radius:6px;font-size:.9em}
+.more{margin-top:14px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid #ffffff0c}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#ff453a" stroke-width="2.2"/><circle cx="12" cy="12" r="2.4" fill="#ff453a"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="#ff453a" stroke-width="2.2" stroke-linecap="round"/></svg>AVM Tracker</a>
+  <div class="links"><a href="#team">Team map</a><a href="#watch">Watch</a><a href="#features">Features</a><a href="#garmin">Garmin</a><a class="cta" href="#beta">Get the beta</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="eyebrow"><i></i><span class="ver">Apple Watch + iPhone · v1.34.2</span></div>
+      <h1>Every game.<br><span class="g">Every move.</span></h1>
+      <p class="lead">AVM Tracker is the airsoft companion for your Apple Watch and iPhone. It records your heart rate, route, kills and hits, keeps your squad together on a live team map, runs your action cameras – and turns every game into a card worth sharing.</p>
+      <div class="btns">
+        <a class="btn tf" id="tf-btn" href="#beta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Join the TestFlight beta</span></a>
+        <a class="btn s" href="https://github.com/uusitalo/avm-tracker">View on GitHub</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="card" src="screenshots/game-card-sample.jpg" alt="AVM Tracker game card: route on a satellite map, kills, hits, shots and heart rate per round">
+      <img class="phone" src="screenshots/iphone-teammap-call.png" alt="iPhone team map with teammates and an Enemy call">
+    </div>
+  </div>
+  <div class="strip">
+    <div><b>Every beat</b><span>heart rate, millisecond times</span></div>
+    <div><b>Clean route</b><span>GPS smoothed by accuracy</span></div>
+    <div><b>Live</b><span>team map &amp; calls to every watch</span></div>
+    <div><b>1 frame</b><span>video sync with the sync clock</span></div>
+  </div>
+</div></header>
+
+<section id="team"><div class="wrap split r">
+  <div class="phones reveal">
+    <img src="screenshots/iphone-teammap-mark.png" alt="Marking a spot on the team map" loading="lazy">
+    <img src="screenshots/iphone-teammap-call.png" alt="A teammate's Enemy call on the team map" loading="lazy">
+  </div>
+  <div class="reveal">
+    <div class="kicker">Team map</div>
+    <h2>Point at the map.<br>Your squad feels it.</h2>
+    <p class="sub">See your teammates on a satellite map – where they are, which way they face, how far they are. Tap anywhere to call it out, and every teammate's watch buzzes and shows who, what, how far and which way.</p>
+    <ul class="ticks">
+      <li><b>Teammates live</b> with a facing cone, name tag and distance – tap one in the list to find them.</li>
+      <li><b>Calls as pins</b> that pulse while fresh, with who sent them and when.</li>
+      <li><b>On the wrist</b>: a big alert, the team radar and the watch's map page – for two minutes.</li>
+      <li><b>Your squad only</b>: players see each other only with the same team code.</li>
+    </ul>
+    <div class="calls">
+      <span class="chip"><i style="background:var(--purple)"></i>Enemy</span>
+      <span class="chip"><i style="background:var(--red)"></i>Contact</span>
+      <span class="chip"><i style="background:#64d2ff"></i>Go here</span>
+      <span class="chip"><i style="background:var(--green)"></i>Regroup</span>
+      <span class="chip"><i style="background:#ff9f0a"></i>Need help</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="watch"><div class="wrap">
+  <div class="reveal">
+    <div class="kicker">On your wrist</div>
+    <h2>Built for the middle of a game.</h2>
+    <p class="sub">Big numbers you can read while running, one-tap markers for kills, hits and highlights, rounds with Game on / Game over – and four looks to choose from.</p>
+  </div>
+  <div class="watches reveal">
+    <figure><img src="screenshots/watch-metrics.png" alt="Heart rate and round timer" loading="lazy"><figcaption>Heart rate &amp; round</figcaption></figure>
+    <figure><img src="screenshots/watch-markers.png" alt="Rounds and markers" loading="lazy"><figcaption>Rounds · Kill · Hit · Highlight</figcaption></figure>
+    <figure><img src="screenshots/watch-controls.png" alt="Controls" loading="lazy"><figcaption>Controls</figcaption></figure>
+    <figure><img src="screenshots/theme-hud.png" alt="Tactical theme" loading="lazy"><figcaption>Tactical</figcaption></figure>
+    <figure><img src="screenshots/theme-stack.png" alt="Tiles theme" loading="lazy"><figcaption>Tiles</figcaption></figure>
+    <figure><img src="screenshots/theme-night.png" alt="Night theme" loading="lazy"><figcaption>Night</figcaption></figure>
+    <figure><img src="screenshots/watch-countdown.png" alt="Hold to end the round" loading="lazy"><figcaption>Hold to end the round</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap showcase">
+  <img class="reveal" src="screenshots/game-card-sample.jpg" alt="Game card" loading="lazy">
+  <div class="reveal">
+    <div class="kicker">After the game</div>
+    <h2>A card worth posting.</h2>
+    <p class="sub">When the game ends you get a game card: your route on a satellite map, kills, hits and shots, time, distance, heart rate per round and zones. Share it straight to your squad chat or social media.</p>
+    <ul class="ticks">
+      <li><b>Live Activity</b> on the Lock Screen and Dynamic Island during the game.</li>
+      <li><b>Session history</b> with map, heart-rate chart and statistics across all your games.</li>
+      <li><b>For video</b>: exports for the Automatic Airsoft Video Machine – a HUD with heart rate, map and kills, lined up to one frame.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="reveal">
+    <div class="kicker">Everything in it</div>
+    <h2>Made by a player, for players.</h2>
+  </div>
+  <div class="grid3">
+    <div class="f reveal"><div class="i" style="background:#ff453a22">❤️</div><h3>Every heartbeat</h3><p>All heart-rate readings with millisecond times – not the thinned-out Health export. Zones per round.</p></div>
+    <div class="f reveal"><div class="i" style="background:#30d15822">🗺️</div><h3>Clean route</h3><p>GPS cleaned and smoothed by accuracy, height from the barometer. Distance that isn't inflated by jitter.</p></div>
+    <div class="f reveal"><div class="i" style="background:#0a84ff22">🧭</div><h3>Facing direction</h3><p>The iPhone in a chest pouch tracks where your body points – shown as your cone on the team map and in video.</p></div>
+    <div class="f reveal"><div class="i" style="background:#ff9f0a22">💥</div><h3>Wrist shots</h3><p>Recoil from gas blowback guns is picked up from the wrist, with the microphone helping when you allow it.</p></div>
+    <div class="f reveal"><div class="i" style="background:#bf5af222">🎥</div><h3>Camera control</h3><p>DJI Osmo Action and GoPro over Bluetooth: they start and stop recording with the game, and your wrist warns you when one stops or runs low.</p></div>
+    <div class="f reveal"><div class="i" style="background:#64d2ff22">🏠</div><h3>Indoor mode</h3><p>CQB halls without GPS: your path is drawn from steps and direction instead.</p></div>
+    <div class="f reveal"><div class="i" style="background:#30d15822">🔄</div><h3>Rounds</h3><p>Game on / Game over with countdown, won, lost or draw – each round gets its own stats.</p></div>
+    <div class="f reveal"><div class="i" style="background:#ffd60a22">⏱️</div><h3>Sync clock</h3><p>Film the watch for a second and your video lines up with the data to a single frame.</p></div>
+    <div class="f reveal"><div class="i" style="background:#ff375f22">📺</div><h3>AVM Live on Apple TV</h3><p>For family and friends at home: the squad live on a satellite map, with heart rate, kills and hits for players who allow it.</p></div>
+  </div>
+</div></section>
+
+<section id="garmin"><div class="wrap">
+  <div class="garmin reveal">
+    <div>
+      <span class="tag">In development</span>
+      <h2 style="font-size:clamp(28px,3.6vw,42px)">Garmin, too.</h2>
+      <p class="sub" style="margin-bottom:18px">No Apple Watch? Play with your iPhone and a Garmin today: heart rate comes over Bluetooth with <i>Broadcast Heart Rate</i>, and the video editors read Garmin .FIT files directly.</p>
+      <p style="color:#cfd8e6;margin:0">A native Garmin app is on the way: game timer, kills and deaths, GPS status and markers – on the watch you already wear.</p>
+    </div>
+    <div class="gface" aria-label="Garmin watch app preview">
+      <div class="t">10:34</div><div class="c">12:48</div><div class="e">KILL</div><div class="k">K 3 · D 1</div><div class="s">GPS ✓ · Round 2</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="reveal"><div class="kicker">What you need</div><h2>Requirements</h2></div>
+  <table class="reveal">
+    <tr><td>iPhone</td><td>iPhone XS / XR or newer with iOS 17 or newer</td></tr>
+    <tr><td>Apple Watch</td><td>Series 4 or newer, any SE or Ultra, with watchOS 10 or newer. Best: Series 8 or newer, or any Ultra (fast motion sensor for wrist shots)</td></tr>
+    <tr><td>Without a watch</td><td>Game on iPhone only – with a Garmin or chest strap for heart rate</td></tr>
+    <tr><td>Cameras</td><td>DJI Osmo Action 5 Pro, GoPro HERO9 Black or newer</td></tr>
+    <tr><td>Video editors</td><td>AVM Swift (Mac) and AVM Windows / Linux</td></tr>
+    <tr><td>Price</td><td>Free. Open source on GitHub.</td></tr>
+  </table>
+</div></section>
+
+<section id="beta" class="beta"><div class="wrap">
+  <div class="kicker">Get it</div>
+  <h2>Join the beta.</h2>
+  <p class="sub" style="margin:0 auto">Install AVM Tracker on your iPhone and Apple Watch with Apple's free TestFlight app – no Xcode, no cable.</p>
+  <ol>
+    <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li>
+    <li>On your iPhone tap the button below › <b>Accept</b> › <b>Install</b>. The watch app comes with it.</li>
+    <li>Open the app once on the iPhone and allow Health; on the watch start <b>Airsoft</b> and allow Health, Location and Motion.</li>
+  </ol>
+  <p><a class="btn tf" id="tf-btn2" href="#beta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Open in TestFlight</span></a></p>
+  <p id="tf-note"></p>
+  <p style="color:var(--dim);font-size:14px;margin-top:26px">Prefer to build it yourself? Get the source from <a href="https://github.com/uusitalo/avm-tracker/releases/latest">Releases</a> and open it in Xcode.</p>
+</div></section>
+
+<section id="history"><div class="wrap">
+  <div class="kicker">Always improving</div>
+  <h2>What's new</h2>
+  <div id="hist"><p style="color:var(--dim)">The full history is in <a href="https://github.com/uusitalo/avm-tracker/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>AVM Tracker · part of the Automatic Airsoft Video Machine family</span>
+  <span><a href="https://github.com/uusitalo/avm-tracker">GitHub</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/uusitalo/avm-tracker/blob/main/FORMAT.md">Log format</a></span>
+</div></footer>
+
+<script>
+// Paste the TestFlight public link here when it exists; the buttons switch on by themselves.
+const TESTFLIGHT_URL = "";
+(function(){
+  const b=[document.getElementById('tf-btn'),document.getElementById('tf-btn2')], note=document.getElementById('tf-note');
+  if (TESTFLIGHT_URL) { b.forEach(x=>{x.href=TESTFLIGHT_URL; x.target="_blank"; x.rel="noopener";}); note.textContent="Needs iPhone XS or newer with iOS 17+; Apple Watch Series 4 or newer with watchOS 10+."; }
+  else { b.forEach(x=>{x.classList.add('soon'); x.querySelector('span').textContent = x.id==='tf-btn' ? 'TestFlight – coming soon' : 'Coming soon';}); note.textContent="The public beta link opens soon – check back shortly."; }
+})();
+// What's new: the latest versions straight from CHANGELOG.md, so the page is never behind
+fetch("https://raw.githubusercontent.com/uusitalo/avm-tracker/main/CHANGELOG.md").then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+  const parts=t.split(/^## /m).slice(1);let out="";
+  parts.slice(0,6).forEach((p,i)=>{const lines=p.split("\n");const [v,d]=lines[0].split(" – ");
+    const lis=lines.slice(1).map(l=>{const m=l.match(/^(\s*)- (.*)/);return m&&!/^Build \d+\.?$/.test(m[2])?`<li class="${m[1]?"sub":""}">${md(m[2])}</li>`:""}).join("");
+    out+=`<details${i==0?" open":""}><summary><span class="v">${esc(v)}</span><span class="d">${esc(d||"")}</span></summary><ul>${lis}</ul></details>`;});
+  out+=`<p class="more"><a href="https://github.com/uusitalo/avm-tracker/blob/main/CHANGELOG.md">Full version history →</a></p>`;
+  document.getElementById("hist").innerHTML=out;
+  const v=parts[0].split(" – ")[0].trim();document.querySelectorAll(".ver").forEach(b=>b.textContent="Apple Watch + iPhone · v"+v);
+}).catch(()=>{});
+// fade sections in as they scroll into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

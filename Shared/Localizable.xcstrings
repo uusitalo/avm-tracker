@@ -1,0 +1,6689 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    " · %@" : {
+
+    },
+    "--" : {
+
+    },
+    "–" : {
+
+    },
+    "“%@” is already on the iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "”%@” on jo iPhonessa"
+          }
+        }
+      }
+    },
+    "%@" : {
+
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ · ♥ %@ · %lld kills / %lld hits" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ · ♥ %3$@ · %4$lld kills / %5$lld hits"
+          }
+        }
+      }
+    },
+    "%@ · %lld rounds" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld rounds"
+          }
+        }
+      }
+    },
+    "%@ · %lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld s"
+          }
+        }
+      }
+    },
+    "%@ · ♥ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · ♥ %2$@"
+          }
+        }
+      }
+    },
+    "%@ · ♥ %@/%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · ♥ %2$@/%3$@"
+          }
+        }
+      }
+    },
+    "%@ · from %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · from %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld"
+          }
+        }
+      }
+    },
+    "%@: " : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: "
+          }
+        }
+      }
+    },
+    "%@: %@ · %lld s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %@ · %lld s"
+          }
+        }
+      }
+    },
+    "%@/%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@/%2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+
+    },
+    "%lld min left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min jäljellä"
+          }
+        }
+      }
+    },
+    "%lld of %lld still connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld / %lld yhä yhteydessä"
+          }
+        }
+      }
+    },
+    "%lld rounds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld erää"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+
+    },
+    "%lld s ago" : {
+
+    },
+    "%lld sending" : {
+
+    },
+    "%lld shots, %lld dB at the wrist. Kicked in %lld %%." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld shots, %2$lld dB at the wrist. Kicked in %3$lld %%."
+          }
+        }
+      }
+    },
+    "%lld%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld%2$@"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+
+    },
+    "%lldh%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lldh%2$@"
+          }
+        }
+      }
+    },
+    "%lldK %lldH" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lldK %2$lldH"
+          }
+        }
+      }
+    },
+    "=" : {
+
+    },
+    "● AVM " : {
+
+    },
+    "5 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 minuuttia"
+          }
+        }
+      }
+    },
+    "5 per second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5 sekunnissa"
+          }
+        }
+      }
+    },
+    "10 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 minuuttia"
+          }
+        }
+      }
+    },
+    "10 per second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 sekunnissa"
+          }
+        }
+      }
+    },
+    "15 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 minuuttia"
+          }
+        }
+      }
+    },
+    "20 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20 minuuttia"
+          }
+        }
+      }
+    },
+    "25 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "25 minuuttia"
+          }
+        }
+      }
+    },
+    "30 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 minuuttia"
+          }
+        }
+      }
+    },
+    "35 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "35 minuuttia"
+          }
+        }
+      }
+    },
+    "40 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "40 minuuttia"
+          }
+        }
+      }
+    },
+    "45 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "45 minuuttia"
+          }
+        }
+      }
+    },
+    "50 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "50 minuuttia"
+          }
+        }
+      }
+    },
+    "60 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "60 minuuttia"
+          }
+        }
+      }
+    },
+    "75 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "75 minuuttia"
+          }
+        }
+      }
+    },
+    "90 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 päivää"
+          }
+        }
+      }
+    },
+    "90 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 minuuttia"
+          }
+        }
+      }
+    },
+    "120 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "120 minuuttia"
+          }
+        }
+      }
+    },
+    "A cast counts from %.2f g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heitto lasketaan %.2f g:stä"
+          }
+        }
+      }
+    },
+    "Action cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actionkamerat"
+          }
+        }
+      }
+    },
+    "Action moments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toimintahetket"
+          }
+        }
+      }
+    },
+    "Active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiivinen"
+          }
+        }
+      }
+    },
+    "Add marker" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää merkki"
+          }
+        }
+      }
+    },
+    "Add Marker" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää merkki"
+          }
+        }
+      }
+    },
+    "Adds a Hit, Kill, Highlight or Note marker to the running game." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää käynnissä olevaan peliin osuma-, tappo-, kohokohta- tai muistiinpanomerkin."
+          }
+        }
+      }
+    },
+    "Airsoft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airsoft"
+          }
+        }
+      }
+    },
+    "AIRSOFT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIRSOFT"
+          }
+        }
+      }
+    },
+    "Airsoft only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain airsoft"
+          }
+        }
+      }
+    },
+    "Airsoft Video Machine" : {
+
+    },
+    "All time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki ajat"
+          }
+        }
+      }
+    },
+    "Allow Bluetooth for AVM Tracker in Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli Bluetooth AVM Trackerille Asetuksissa"
+          }
+        }
+      }
+    },
+    "Allow location “Always” so the watch can start it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli sijainti ”Aina”, jotta kello voi käynnistää sen"
+          }
+        }
+      }
+    },
+    "Allow the microphone for AVM Tracker in the watch's Settings › Privacy." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli mikrofoni AVM Trackerille kellon Asetukset › Tietosuoja -kohdassa."
+          }
+        }
+      }
+    },
+    "Allow the remote on the camera's screen (code %@)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salli kaukosäädin kameran näytöllä (koodi %@)"
+          }
+        }
+      }
+    },
+    "Any gun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikä tahansa ase"
+          }
+        }
+      }
+    },
+    "App" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sovellus"
+          }
+        }
+      }
+    },
+    "Apple Health style export.zip" : {
+
+    },
+    "Average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskiarvo"
+          }
+        }
+      }
+    },
+    "avg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ka"
+          }
+        }
+      }
+    },
+    "Avg" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ka."
+          }
+        }
+      }
+    },
+    "avg / max bpm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ka / maks syke"
+          }
+        }
+      }
+    },
+    "avg bpm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keskisyke"
+          }
+        }
+      }
+    },
+    "Avg distance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matka keskim."
+          }
+        }
+      }
+    },
+    "Avg game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli keskim."
+          }
+        }
+      }
+    },
+    "Avg HR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskisyke"
+          }
+        }
+      }
+    },
+    "Avg max HR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksimisyke keskim."
+          }
+        }
+      }
+    },
+    "AVM" : {
+
+    },
+    "AVM package (.zip)" : {
+
+    },
+    "AVM session" : {
+
+    },
+    "AVM Swift on the Mac" : {
+
+    },
+    "AVM Tracker" : {
+
+    },
+    "Battery empty?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akku loppu?"
+          }
+        }
+      }
+    },
+    "Battery saver" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akunsäästö"
+          }
+        }
+      }
+    },
+    "Battery used" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akkua käytetty"
+          }
+        }
+      }
+    },
+    "Best done during a Fishing recording (its second page has this too): then the sensor keeps running when your wrist is down. Here the screen must stay awake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tee mieluiten kalastustallennuksen aikana (sen toisella sivulla on tämä myös): silloin anturi toimii, vaikka ranne on alhaalla. Tässä näytön pitää pysyä päällä."
+          }
+        }
+      }
+    },
+    "Between rounds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erien välissä"
+          }
+        }
+      }
+    },
+    "Big button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iso painike"
+          }
+        }
+      }
+    },
+    "bites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tärppiä"
+          }
+        }
+      }
+    },
+    "Bites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tärppejä"
+          }
+        }
+      }
+    },
+    "Bluetooth" : {
+
+    },
+    "Bluetooth is off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth on pois päältä"
+          }
+        }
+      }
+    },
+    "Bluetooth log (%lld)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth-loki (%lld)"
+          }
+        }
+      }
+    },
+    "Bluetooth: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth: %@"
+          }
+        }
+      }
+    },
+    "bpm" : {
+
+    },
+    "BPM" : {
+
+    },
+    "Building %@…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehdään %@…"
+          }
+        }
+      }
+    },
+    "Camera battery low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran akku vähissä"
+          }
+        }
+      }
+    },
+    "Camera card almost full" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameran kortti melkein täynnä"
+          }
+        }
+      }
+    },
+    "Camera is hot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera on kuuma"
+          }
+        }
+      }
+    },
+    "Camera lost" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera kadotettu"
+          }
+        }
+      }
+    },
+    "Camera stopped recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera lopetti tallennuksen"
+          }
+        }
+      }
+    },
+    "Camera too hot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera liian kuuma"
+          }
+        }
+      }
+    },
+    "Cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerat"
+          }
+        }
+      }
+    },
+    "Cameras lost" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerat kadotettu"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta"
+          }
+        }
+      }
+    },
+    "Card full?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kortti täynnä?"
+          }
+        }
+      }
+    },
+    "CAST NOW" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HEITÄ NYT"
+          }
+        }
+      }
+    },
+    "Cast sens." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heittoherkk."
+          }
+        }
+      }
+    },
+    "casts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "heittoa"
+          }
+        }
+      }
+    },
+    "Casts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heitot"
+          }
+        }
+      }
+    },
+    "CASTS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HEITOT"
+          }
+        }
+      }
+    },
+    "Casts · reeling · fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heitot · kelaus · kalat"
+          }
+        }
+      }
+    },
+    "Casts come from the swing of your arm, reeling from the steady turning of your hand. Wear the watch on the casting arm for casts, on the reel hand for reeling." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heitot tunnistetaan käden heilautuksesta, kelaus käden tasaisesta pyörityksestä. Pidä kelloa heittokädessä heittoja varten ja kelakädessä kelausta varten."
+          }
+        }
+      }
+    },
+    "Casts per fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heittoja kalaa kohden"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda"
+          }
+        }
+      }
+    },
+    "Change team code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda tiimikoodi"
+          }
+        }
+      }
+    },
+    "Choose a folder in iCloud Drive once – make one called “AVM Tracker” in the picker. When a game arrives from the watch, its package goes there, and AVM Swift on your Mac finds it by itself: heart rate, the 10 Hz route, wrist shots, markers, action moments and the indoor path. Nothing to AirDrop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse kerran kansio iCloud Drivesta – tee valitsimessa kansio nimeltä ”AVM Tracker”. Kun peli tulee kellosta, sen paketti menee sinne ja Macin AVM Swift löytää sen itse: syke, 10 Hz reitti, rannelaukaukset, merkit, toimintahetket ja sisäreitti. Ei mitään AirDropattavaa."
+          }
+        }
+      }
+    },
+    "Choose a sensor in Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse anturi Asetuksissa"
+          }
+        }
+      }
+    },
+    "Choose heart-rate sensor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse sykeanturi"
+          }
+        }
+      }
+    },
+    "Choose one" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse yksi"
+          }
+        }
+      }
+    },
+    "Choose the folder first" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse ensin kansio"
+          }
+        }
+      }
+    },
+    "Choose the iCloud Drive folder in Settings to send games to AVM Swift" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse iCloud Drive -kansio Asetuksissa, niin pelit menevät AVM Swiftiin"
+          }
+        }
+      }
+    },
+    "Choose…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse…"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyhjennä"
+          }
+        }
+      }
+    },
+    "climb" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nousu"
+          }
+        }
+      }
+    },
+    "Climb" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nousu"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulje"
+          }
+        }
+      }
+    },
+    "Compass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompassi"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistä"
+          }
+        }
+      }
+    },
+    "Connect them in the iPhone app › Action cameras." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistä ne iPhone-sovelluksessa › Actionkamerat."
+          }
+        }
+      }
+    },
+    "connected" : {
+
+    },
+    "Connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistetty"
+          }
+        }
+      }
+    },
+    "Connected: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistetty: %@"
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistetään…"
+          }
+        }
+      }
+    },
+    "Contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakti"
+          }
+        }
+      }
+    },
+    "Could not connect – retrying" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteys ei onnistunut – yritetään uudelleen"
+          }
+        }
+      }
+    },
+    "Cross Training" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ristiintreeni"
+          }
+        }
+      }
+    },
+    "Cut short – saved up to the last reading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katkesi – tallennettu viimeiseen lukemaan asti"
+          }
+        }
+      }
+    },
+    "Cycling" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyöräily"
+          }
+        }
+      }
+    },
+    "Damaged lines skipped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vioittuneita rivejä ohitettu"
+          }
+        }
+      }
+    },
+    "Data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedot"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivä"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisätiedot"
+          }
+        }
+      }
+    },
+    "Did not connect – see the log" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei yhdistynyt – katso loki"
+          }
+        }
+      }
+    },
+    "Didn't learn it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei oppinut"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katkaise"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei yhteyttä"
+          }
+        }
+      }
+    },
+    "distance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "matka"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matka"
+          }
+        }
+      }
+    },
+    "DJI: turn the camera on (Osmo Action 4 / 5 Pro / 6, Osmo 360). The first time it asks on its screen whether to allow the remote – allow it. GoPro (HERO9 or newer): the first time, put it in pairing mode (Preferences › Connections › Connect Device › GoPro Quik app), then iOS asks to pair." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DJI: laita kamera päälle (Osmo Action 4 / 5 Pro / 6, Osmo 360). Ensimmäisellä kerralla se kysyy näytöllään, sallitaanko kaukosäädin – salli. GoPro (HERO9 tai uudempi): laita se ensimmäisellä kerralla paritustilaan (Preferences › Connections › Connect Device › GoPro Quik app), sitten iOS kysyy parituksesta."
+          }
+        }
+      }
+    },
+    "Done" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmis"
+          }
+        }
+      }
+    },
+    "Double-tap screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytön kaksoisnapautus"
+          }
+        }
+      }
+    },
+    "Download" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lataa"
+          }
+        }
+      }
+    },
+    "Download again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lataa uudelleen"
+          }
+        }
+      }
+    },
+    "Download puts the game in iCloud Drive › %@ › Team games, where AVM Swift, Windows and Linux use it as a teammate (their route, heart rate and dot on your video's map). Then you can also send it anywhere – AirDrop to a computer, Files, mail." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lataus vie pelin kansioon iCloud Drive › %@ › Team games, josta AVM Swift, Windows ja Linux käyttävät sitä tiimiläisenä (reitti, syke ja piste videosi kartalla). Sen jälkeen voit myös lähettää sen minne vain – AirDropilla tietokoneelle, Tiedostoihin, sähköpostiin."
+          }
+        }
+      }
+    },
+    "Draw" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasapeli"
+          }
+        }
+      }
+    },
+    "Drawn from steps and the direction you faced – shape is right, it drifts a few metres. Floors from the barometer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piirretty askelista ja katsesuunnasta – muoto on oikein, sijainti voi heittää muutaman metrin. Kerrokset ilmanpainemittarista."
+          }
+        }
+      }
+    },
+    "End" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta"
+          }
+        }
+      }
+    },
+    "End & save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta ja tallenna"
+          }
+        }
+      }
+    },
+    "End & save in %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta ja tallenna %lld"
+          }
+        }
+      }
+    },
+    "End and save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta ja tallenna"
+          }
+        }
+      }
+    },
+    "End and save this session?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopetetaanko ja tallennetaan tämä tallennus?"
+          }
+        }
+      }
+    },
+    "End game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta peli"
+          }
+        }
+      }
+    },
+    "End round %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta erä %lld"
+          }
+        }
+      }
+    },
+    "End the game first – the microphone is busy listening for shots." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta ensin peli – mikrofoni kuuntelee laukauksia."
+          }
+        }
+      }
+    },
+    "End the game?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopetetaanko peli?"
+          }
+        }
+      }
+    },
+    "Ended" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päättynyt"
+          }
+        }
+      }
+    },
+    "Enemy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vihollinen"
+          }
+        }
+      }
+    },
+    "Energy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energia"
+          }
+        }
+      }
+    },
+    "English" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        }
+      }
+    },
+    "Enter the team code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjoita tiimikoodi"
+          }
+        }
+      }
+    },
+    "Error: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virhe: %@"
+          }
+        }
+      }
+    },
+    "Every GPS fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jokainen GPS-paikannus"
+          }
+        }
+      }
+    },
+    "Every second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joka sekunti"
+          }
+        }
+      }
+    },
+    "Everyone using your team code, each in the colour of the side they chose. To see only your own side, use a code only your side knows. Calls go to everyone with the same code." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki, joilla on sama tiimikoodi kuin sinulla, kukin valitsemansa puolen värillä. Jos haluat nähdä vain oman puolesi, käyttäkää koodia, jonka vain teidän puolenne tietää. Merkinnät menevät kaikille, joilla on sama koodi."
+          }
+        }
+      }
+    },
+    "Everyone with team code %@ can download this game's package (route, heart rate, rounds, markers) to their own video editor." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki, joilla on tiimikoodi %@, voivat ladata tämän pelin paketin (reitti, syke, erät, merkit) omaan videoeditoriinsa."
+          }
+        }
+      }
+    },
+    "Export ${session} as ${type}" : {
+
+    },
+    "Export AVM Session" : {
+
+    },
+    "Export failed: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vienti epäonnistui: %@"
+          }
+        }
+      }
+    },
+    "Export for the video editor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie videoeditoriin"
+          }
+        }
+      }
+    },
+    "Export last game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie viimeisin peli"
+          }
+        }
+      }
+    },
+    "Export type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vientityyppi"
+          }
+        }
+      }
+    },
+    "Exports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viennit"
+          }
+        }
+      }
+    },
+    "Facing %lld° · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Facing %1$lld° · %2$@"
+          }
+        }
+      }
+    },
+    "Fast sensor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nopea anturi"
+          }
+        }
+      }
+    },
+    "Fast wrist sensor off: wrist shots are found less sharply (100 readings a second). GPS and the iPhone compass have their own switches above. The summary shows how much battery a recording used." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nopea ranneanturi pois: rannelaukaukset tunnistetaan epätarkemmin (100 lukemaa sekunnissa). GPS:llä ja iPhonen kompassilla on omat kytkimensä yllä. Yhteenveto näyttää, paljonko akkua tallennus kulutti."
+          }
+        }
+      }
+    },
+    "Fields" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kentät"
+          }
+        }
+      }
+    },
+    "Files app › On My iPhone › AVM Tracker › Exports (packages) and › Sessions (raw logs). AirDrop to the Mac from the share button on any session." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedostot-appi › Omassa iPhonessa › AVM Tracker › Exports (paketit) ja › Sessions (raakalokit). AirDrop Macille minkä tahansa tallennuksen jakopainikkeesta."
+          }
+        }
+      }
+    },
+    "Find kuulaportti game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi kuulaportti-peli"
+          }
+        }
+      }
+    },
+    "Find kuulaportti Game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi kuulaportti-peli"
+          }
+        }
+      }
+    },
+    "Find the game again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi peli uudelleen"
+          }
+        }
+      }
+    },
+    "Fire 10 shots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ammu 10 laukausta"
+          }
+        }
+      }
+    },
+    "fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kalaa"
+          }
+        }
+      }
+    },
+    "Fish" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalat"
+          }
+        }
+      }
+    },
+    "Fishing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalastus"
+          }
+        }
+      }
+    },
+    "FISHING" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KALASTUS"
+          }
+        }
+      }
+    },
+    "Floor %@%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Floor %1$@%2$lld"
+          }
+        }
+      }
+    },
+    "Folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kansio"
+          }
+        }
+      }
+    },
+    "Follow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuraa"
+          }
+        }
+      }
+    },
+    "Follow an airsoft team live: where everyone is on the map, the game they play, and their heart rate and shots.\nType the team code the players use in the AVM Tracker iPhone app (Settings › Team map)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuraa airsoft-tiimiä livenä: missä kukin on kartalla, mitä peliä he pelaavat sekä heidän sykkeensä ja laukauksensa.\nKirjoita tiimikoodi, jota pelaajat käyttävät AVM Tracker -iPhone-sovelluksessa (Asetukset › Tiimikartta)."
+          }
+        }
+      }
+    },
+    "For players without an Apple Watch. The iPhone records the route and which way you face; heart rate comes from a Garmin watch with Broadcast Heart Rate on, or a chest strap." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelaajille, joilla ei ole Apple Watchia. iPhone tallentaa reitin ja katsesuunnan; syke tulee Garmin-kellosta (Sykkeen lähetys päällä) tai sykevyöstä."
+          }
+        }
+      }
+    },
+    "Forget %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unohda %@"
+          }
+        }
+      }
+    },
+    "Forget pairing and ask the camera again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unohda paritus ja kysy kameralta uudelleen"
+          }
+        }
+      }
+    },
+    "Forget the teaching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unohda opetus"
+          }
+        }
+      }
+    },
+    "Found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löydetyt"
+          }
+        }
+      }
+    },
+    "Found: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löydetty: %lld"
+          }
+        }
+      }
+    },
+    "From teammates · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimiläisiltä · %@"
+          }
+        }
+      }
+    },
+    "From the Kill and Hit markers you set on the watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellossa asettamistasi tappo- ja osumamerkeistä."
+          }
+        }
+      }
+    },
+    "Functional Strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toiminnallinen voima"
+          }
+        }
+      }
+    },
+    "Game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli"
+          }
+        }
+      }
+    },
+    "Game %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli %@"
+          }
+        }
+      }
+    },
+    "GAME %@" : {
+
+    },
+    "GAME ON" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELI KÄY"
+          }
+        }
+      }
+    },
+    "Game on – round %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli käy – erä %lld"
+          }
+        }
+      }
+    },
+    "Game on / Game over: starts the next round, or ends the running one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli käy / Peli ohi: aloittaa seuraavan erän tai lopettaa käynnissä olevan."
+          }
+        }
+      }
+    },
+    "GAME ON + timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELI KÄY + ajastin"
+          }
+        }
+      }
+    },
+    "Game on iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli iPhonella"
+          }
+        }
+      }
+    },
+    "Game on iPhone only (Garmin / no watch)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli vain iPhonella (Garmin / ei kelloa)"
+          }
+        }
+      }
+    },
+    "Game on the lock screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli lukitusnäytöllä"
+          }
+        }
+      }
+    },
+    "Game over" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli ohi"
+          }
+        }
+      }
+    },
+    "GAME OVER" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELI OHI"
+          }
+        }
+      }
+    },
+    "Game over in %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli ohi %lld"
+          }
+        }
+      }
+    },
+    "GAME TIME" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELIAIKA"
+          }
+        }
+      }
+    },
+    "Games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelit"
+          }
+        }
+      }
+    },
+    "Garmin (fēnix, epix, Forerunner, Venu…): hold the middle-left button › Watch Settings › Health & Wellness › Wrist Heart Rate › Broadcast Heart Rate. A chest strap: just put it on. Then tap Look for sensors." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garmin (fēnix, epix, Forerunner, Venu…): pidä vasenta keskipainiketta › Kellon asetukset › Terveys ja hyvinvointi › Rannesyke › Sykkeen lähetys. Sykevyö: laita se vain päälle. Napauta sitten Etsi antureita."
+          }
+        }
+      }
+    },
+    "Get Last Game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hae viimeisin peli"
+          }
+        }
+      }
+    },
+    "Go here" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mene tänne"
+          }
+        }
+      }
+    },
+    "GPS" : {
+
+    },
+    "GPS ±%.0f m" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS ±%.0f m"
+          }
+        }
+      }
+    },
+    "GPS accuracy (median)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS-tarkkuus (mediaani)"
+          }
+        }
+      }
+    },
+    "GPS course only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain GPS-kurssi"
+          }
+        }
+      }
+    },
+    "GPS fixes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS-paikannukset"
+          }
+        }
+      }
+    },
+    "GPS route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS-reitti"
+          }
+        }
+      }
+    },
+    "GPS: searching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPS: haetaan"
+          }
+        }
+      }
+    },
+    "GPX route points" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX-reittipisteet"
+          }
+        }
+      }
+    },
+    "GPX with heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPX sykkeellä"
+          }
+        }
+      }
+    },
+    "Gun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ase"
+          }
+        }
+      }
+    },
+    "Guns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseet"
+          }
+        }
+      }
+    },
+    "Health access: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terveys-käyttöoikeus: %@"
+          }
+        }
+      }
+    },
+    "Health has no heart-rate values for this time." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terveydessä ei ole sykearvoja tälle ajalle."
+          }
+        }
+      }
+    },
+    "Health isn't available on this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terveys ei ole käytettävissä tässä laitteessa."
+          }
+        }
+      }
+    },
+    "Health: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terveys: %@"
+          }
+        }
+      }
+    },
+    "Hear shots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuule laukaukset"
+          }
+        }
+      }
+    },
+    "heard" : {
+
+    },
+    "Heart rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syke"
+          }
+        }
+      }
+    },
+    "Heart rate per game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syke peleittäin"
+          }
+        }
+      }
+    },
+    "Heart-rate readings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykelukemat"
+          }
+        }
+      }
+    },
+    "Heart-rate sensor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykeanturi"
+          }
+        }
+      }
+    },
+    "Heart-rate zones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykealueet"
+          }
+        }
+      }
+    },
+    "Heart-rate zones, all games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykealueet, kaikki pelit"
+          }
+        }
+      }
+    },
+    "Heartbeat line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykekäyrä"
+          }
+        }
+      }
+    },
+    "High" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korkea"
+          }
+        }
+      }
+    },
+    "Highlight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohokohta"
+          }
+        }
+      }
+    },
+    "Highlight → cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohokohta → kamerat"
+          }
+        }
+      }
+    },
+    "Highlights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kohokohdat"
+          }
+        }
+      }
+    },
+    "Hiking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaellus"
+          }
+        }
+      }
+    },
+    "HiLight" : {
+
+    },
+    "Hit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osuma"
+          }
+        }
+      }
+    },
+    "hits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "osumaa"
+          }
+        }
+      }
+    },
+    "Hits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Osumat"
+          }
+        }
+      }
+    },
+    "Hold five seconds to end and save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä viisi sekuntia lopettaaksesi ja tallentaaksesi"
+          }
+        }
+      }
+    },
+    "Hold five seconds to end the round" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä viisi sekuntia lopettaaksesi erän"
+          }
+        }
+      }
+    },
+    "Hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunnit"
+          }
+        }
+      }
+    },
+    "Hours played per month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelitunnit kuukausittain"
+          }
+        }
+      }
+    },
+    "How many minutes?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montako minuuttia?"
+          }
+        }
+      }
+    },
+    "HR %@/%@ · %lld markers · %lld shots" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "HR %1$@/%2$@ · %3$lld markers · %4$lld shots"
+          }
+        }
+      }
+    },
+    "HR readings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykelukemat"
+          }
+        }
+      }
+    },
+    "Hunting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metsästys"
+          }
+        }
+      }
+    },
+    "If something does not work, share this log – it shows every byte the camera sent and got." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos jokin ei toimi, jaa tämä loki – siinä näkyy jokainen tavu, jonka kamera lähetti ja sai."
+          }
+        }
+      }
+    },
+    "Import failed: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuonti epäonnistui: %@"
+          }
+        }
+      }
+    },
+    "Import from Health" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuo Terveydestä"
+          }
+        }
+      }
+    },
+    "Imported %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuotu %@ %@"
+          }
+        }
+      }
+    },
+    "In game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelissä"
+          }
+        }
+      }
+    },
+    "In use now when taught during a recording, else from the next one. Teach again any time – a new rod or lure can feel different." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytössä heti, jos opetettu tallennuksen aikana, muuten seuraavasta alkaen. Opeta uudelleen milloin vain – uusi vapa tai viehe voi tuntua erilaiselta."
+          }
+        }
+      }
+    },
+    "Include Apple Health style files" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mukaan Apple Terveys -tyyliset tiedostot"
+          }
+        }
+      }
+    },
+    "Include motion.csv" : {
+
+    },
+    "Indoor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisällä"
+          }
+        }
+      }
+    },
+    "Indoor (off)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisällä (pois)"
+          }
+        }
+      }
+    },
+    "Indoor path (steps × facing)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisäreitti (askeleet × suunta)"
+          }
+        }
+      }
+    },
+    "Indoor: path from steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisällä: reitti askelista"
+          }
+        }
+      }
+    },
+    "iPhone compass" : {
+
+    },
+    "iPhone compass: keep the phone upright in a chest pouch; it records which way you face. Wrist shots work best with gas blowback guns (recoil). Settings apply from the next session." : {
+
+    },
+    "iPhone not reachable." : {
+
+    },
+    "It hardly kicks, so shots are counted from the sound. Quieter shots (other players) are left out." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se tuskin potkaisee, joten laukaukset lasketaan äänestä. Hiljaisemmat laukaukset (muut pelaajat) jätetään pois."
+          }
+        }
+      }
+    },
+    "It may stop recording soon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se voi pian lopettaa tallennuksen"
+          }
+        }
+      }
+    },
+    "kcal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal"
+          }
+        }
+      }
+    },
+    "Keep recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka tallennusta"
+          }
+        }
+      }
+    },
+    "Kill" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tappo"
+          }
+        }
+      }
+    },
+    "kills" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tappoa"
+          }
+        }
+      }
+    },
+    "Kills" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapot"
+          }
+        }
+      }
+    },
+    "Kills and hits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapot ja osumat"
+          }
+        }
+      }
+    },
+    "Kills per hit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tappoja osumaa kohden"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laji"
+          }
+        }
+      }
+    },
+    "kuulaportti.fi" : {
+
+    },
+    "kuulaportti.fi not reachable – trying again later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kuulaportti.fi ei vastaa – yritetään myöhemmin uudelleen"
+          }
+        }
+      }
+    },
+    "kuulaportti.fi: “%@”" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kuulaportti.fi: ”%@”"
+          }
+        }
+      }
+    },
+    "L" : {
+
+    },
+    "Language" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kieli"
+          }
+        }
+      }
+    },
+    "last 15 min" : {
+
+    },
+    "Last game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimeisin peli"
+          }
+        }
+      }
+    },
+    "Last seen %lld s ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nähty viimeksi %lld s sitten"
+          }
+        }
+      }
+    },
+    "Learned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opittu"
+          }
+        }
+      }
+    },
+    "Left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vasen"
+          }
+        }
+      }
+    },
+    "Length" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pituus"
+          }
+        }
+      }
+    },
+    "Let go to cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päästä irti peruaksesi"
+          }
+        }
+      }
+    },
+    "Line colour = heart-rate zone. Pins = markers." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viivan väri = sykealue. Nastat = merkit."
+          }
+        }
+      }
+    },
+    "Listen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuuntele"
+          }
+        }
+      }
+    },
+    "Live" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live"
+          }
+        }
+      }
+    },
+    "LIVE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LIVE"
+          }
+        }
+      }
+    },
+    "Live Activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Activity"
+          }
+        }
+      }
+    },
+    "Live to iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live iPhoneen"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ladataan…"
+          }
+        }
+      }
+    },
+    "Lock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukitse"
+          }
+        }
+      }
+    },
+    "Look for cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi kameroita"
+          }
+        }
+      }
+    },
+    "Look for sensors" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi antureita"
+          }
+        }
+      }
+    },
+    "Looking for cameras…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsitään kameroita…"
+          }
+        }
+      }
+    },
+    "Looking for players…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsitään pelaajia…"
+          }
+        }
+      }
+    },
+    "Looking on kuulaportti.fi…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haetaan kuulaportti.fi:stä…"
+          }
+        }
+      }
+    },
+    "Looking…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsitään…"
+          }
+        }
+      }
+    },
+    "Looking… (Garmin: Broadcast Heart Rate on)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsitään… (Garmin: Sykkeen lähetys päällä)"
+          }
+        }
+      }
+    },
+    "Looks up the kuulaportti.fi game for a session (the newest if you don't choose) and names the session after it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakee tallennuksen kuulaportti.fi-pelin (uusimman, jos et valitse) ja nimeää tallennuksen sen mukaan."
+          }
+        }
+      }
+    },
+    "Lost" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hävitty"
+          }
+        }
+      }
+    },
+    "Lost the sensor – reconnecting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anturi katosi – yhdistetään uudelleen"
+          }
+        }
+      }
+    },
+    "low" : {
+
+    },
+    "Low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matala"
+          }
+        }
+      }
+    },
+    "Make the package when a session arrives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tee paketti, kun tallennus saapuu"
+          }
+        }
+      }
+    },
+    "Makes the files for the video editor from an AVM Tracker session – the newest one if you don't choose." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekee videoeditorin tiedostot AVM Tracker -tallennuksesta – uusimmasta, jos et valitse."
+          }
+        }
+      }
+    },
+    "Making the card…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehdään korttia…"
+          }
+        }
+      }
+    },
+    "Mark this spot" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkitse tämä kohta"
+          }
+        }
+      }
+    },
+    "Marker" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkki"
+          }
+        }
+      }
+    },
+    "Markers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merkit"
+          }
+        }
+      }
+    },
+    "max" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maks"
+          }
+        }
+      }
+    },
+    "Max" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maks."
+          }
+        }
+      }
+    },
+    "max bpm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "maksimisyke"
+          }
+        }
+      }
+    },
+    "Max HR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksimisyke"
+          }
+        }
+      }
+    },
+    "Max HR %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maksimisyke %lld"
+          }
+        }
+      }
+    },
+    "Min HR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimisyke"
+          }
+        }
+      }
+    },
+    "minutes" : {
+
+    },
+    "Mixed Cardio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekakardio"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuukausi"
+          }
+        }
+      }
+    },
+    "N" : {
+
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimi"
+          }
+        }
+      }
+    },
+    "Name (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimi (valinnainen)"
+          }
+        }
+      }
+    },
+    "Name sessions from kuulaportti.fi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä tallennukset kuulaportti.fi:stä"
+          }
+        }
+      }
+    },
+    "Named “%@”" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimetty ”%@”"
+          }
+        }
+      }
+    },
+    "Need help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarvitsen apua"
+          }
+        }
+      }
+    },
+    "New" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi"
+          }
+        }
+      }
+    },
+    "No camera answers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikään kamera ei vastaa"
+          }
+        }
+      }
+    },
+    "No cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei kameroita"
+          }
+        }
+      }
+    },
+    "No cameras found yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kameroita ei vielä löytynyt."
+          }
+        }
+      }
+    },
+    "No casts felt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heittoja ei tuntunut"
+          }
+        }
+      }
+    },
+    "No fix" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei paikannusta"
+          }
+        }
+      }
+    },
+    "No game found yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peliä ei vielä löytynyt."
+          }
+        }
+      }
+    },
+    "No game listed for that time and place. Named “%@”." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sille ajalle ja paikalle ei ole peliä. Nimetty ”%@”."
+          }
+        }
+      }
+    },
+    "No games for this choice yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tällä valinnalla ei vielä pelejä."
+          }
+        }
+      }
+    },
+    "No games from teammates yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä pelejä tiimiläisiltä."
+          }
+        }
+      }
+    },
+    "No games yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä pelejä"
+          }
+        }
+      }
+    },
+    "No GPS · steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei GPS:ää · askeleet"
+          }
+        }
+      }
+    },
+    "No kuulaportti game near this session." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän tallennuksen lähellä ei ole kuulaportti-peliä."
+          }
+        }
+      }
+    },
+    "No kuulaportti game or field near this session's GPS route." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennuksen GPS-reitin lähellä ei ole kuulaportti-peliä tai kenttää."
+          }
+        }
+      }
+    },
+    "No kuulaportti game that day – named after the field." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinä päivänä ei kuulaportti-peliä – nimetty kentän mukaan."
+          }
+        }
+      }
+    },
+    "No microphone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei mikrofonia"
+          }
+        }
+      }
+    },
+    "No network – retrying" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei verkkoa – yritetään uudelleen"
+          }
+        }
+      }
+    },
+    "No one is sharing with this code right now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kukaan ei jaa tällä koodilla juuri nyt"
+          }
+        }
+      }
+    },
+    "No round timer is running." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erän ajastin ei ole käynnissä."
+          }
+        }
+      }
+    },
+    "No round yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä erää"
+          }
+        }
+      }
+    },
+    "No sessions on the watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellossa ei ole tallennuksia."
+          }
+        }
+      }
+    },
+    "No sessions yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä tallennuksia"
+          }
+        }
+      }
+    },
+    "No team code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tiimikoodia"
+          }
+        }
+      }
+    },
+    "No teammates yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä tiimiläisiä"
+          }
+        }
+      }
+    },
+    "No update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei päivitystä"
+          }
+        }
+      }
+    },
+    "No update for %lld s" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei päivitystä %lld s"
+          }
+        }
+      }
+    },
+    "No workouts found in Health." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terveydestä ei löytynyt treenejä."
+          }
+        }
+      }
+    },
+    "None" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei mitään"
+          }
+        }
+      }
+    },
+    "None found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei löytynyt"
+          }
+        }
+      }
+    },
+    "Normal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normaali"
+          }
+        }
+      }
+    },
+    "Not connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei yhdistetty"
+          }
+        }
+      }
+    },
+    "Not recording – turn on “Record with the watch” to save the facing direction too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tallenna – laita päälle ”Tallenna kellon kanssa”, niin myös katsesuunta tallentuu."
+          }
+        }
+      }
+    },
+    "Not saving – watch storage full?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tallennu – kellon tila täynnä?"
+          }
+        }
+      }
+    },
+    "Not sent – tap to retry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei lähetetty – napauta yrittääksesi uudelleen"
+          }
+        }
+      }
+    },
+    "Not sent – tap to send" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei lähetetty – napauta lähettääksesi"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistiinpano"
+          }
+        }
+      }
+    },
+    "Nothing yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä mitään."
+          }
+        }
+      }
+    },
+    "Now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyt"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pois"
+          }
+        }
+      }
+    },
+    "Off – tap to start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pois – napauta aloittaaksesi"
+          }
+        }
+      }
+    },
+    "Off game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei pelissä"
+          }
+        }
+      }
+    },
+    "OFF GAME" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EI PELISSÄ"
+          }
+        }
+      }
+    },
+    "OFF GAME · %lld PLAYED" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EI PELISSÄ · %lld PELATTU"
+          }
+        }
+      }
+    },
+    "OFF GAME · %lld–%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EI PELISSÄ · %lld–%lld"
+          }
+        }
+      }
+    },
+    "Off: shots are counted from the wrist kick only." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pois: laukaukset lasketaan vain ranteen potkusta."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhonessa"
+          }
+        }
+      }
+    },
+    "On: the heartbeat line stands still, nothing is sent live to the iPhone, the wrist sensor reads 100 times a second instead of 800, and GPS saves battery. Heart rate, rounds, markers and the route are recorded as always." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päällä: sykekäyrä pysyy paikallaan, mitään ei lähetetä livenä iPhoneen, ranneanturi lukee 100 kertaa sekunnissa 800:n sijaan ja GPS säästää akkua. Syke, erät, merkit ja reitti tallentuvat kuten aina."
+          }
+        }
+      }
+    },
+    "One picture with the route on the map, time, distance, heart rate, kills, hits and shots – for Instagram, WhatsApp or the team chat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yksi kuva, jossa reitti kartalla, aika, matka, syke, tapot, osumat ja laukaukset – Instagramiin, WhatsAppiin tai tiimin chattiin."
+          }
+        }
+      }
+    },
+    "Open the game on kuulaportti.fi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa peli kuulaportti.fi:ssä"
+          }
+        }
+      }
+    },
+    "Other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muu"
+          }
+        }
+      }
+    },
+    "Paddling" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melonta"
+          }
+        }
+      }
+    },
+    "Path from steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reitti askelista"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tauko"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tauolla"
+          }
+        }
+      }
+    },
+    "Period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jakso"
+          }
+        }
+      }
+    },
+    "Phone compass is recording." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puhelimen kompassi tallentaa."
+          }
+        }
+      }
+    },
+    "Phone compass stopped." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puhelimen kompassi pysäytetty."
+          }
+        }
+      }
+    },
+    "Phone upright in a chest pouch = best. Its forward direction is learned from your walking, so any way round works." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puhelin pystyssä rintataskussa = paras. Sen eteenpäin-suunta opitaan kävelystäsi, joten mikä tahansa asento käy."
+          }
+        }
+      }
+    },
+    "Ping team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kutsu tiimi"
+          }
+        }
+      }
+    },
+    "Play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toista"
+          }
+        }
+      }
+    },
+    "Player" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelaaja"
+          }
+        }
+      }
+    },
+    "Players" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pelaajat"
+          }
+        }
+      }
+    },
+    "Power" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virta"
+          }
+        }
+      }
+    },
+    "Quick button" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pikapainike"
+          }
+        }
+      }
+    },
+    "R%lld" : {
+
+    },
+    "Raw log (.avmlog)" : {
+
+    },
+    "Read %lld heart-rate values from Health." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luettiin %lld sykearvoa Terveydestä."
+          }
+        }
+      }
+    },
+    "Reading Health…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaan Terveyttä…"
+          }
+        }
+      }
+    },
+    "Reading heart rate from Health…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaan sykettä Terveydestä…"
+          }
+        }
+      }
+    },
+    "Reading session…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaan tallennusta…"
+          }
+        }
+      }
+    },
+    "Received “%@” from Apple Watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vastaanotettu ”%@” Apple Watchista"
+          }
+        }
+      }
+    },
+    "Record" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna"
+          }
+        }
+      }
+    },
+    "Record again on the Pause / End page" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna uudelleen Tauko / Lopeta -sivulla"
+          }
+        }
+      }
+    },
+    "Recorded on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettu"
+          }
+        }
+      }
+    },
+    "Recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentaa"
+          }
+        }
+      }
+    },
+    "Recording now – tap for live view" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentaa nyt – napauta livenäkymään"
+          }
+        }
+      }
+    },
+    "Recording with %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallentaa: %@"
+          }
+        }
+      }
+    },
+    "Records" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ennätykset"
+          }
+        }
+      }
+    },
+    "REEL NOW" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KELAA NYT"
+          }
+        }
+      }
+    },
+    "Reel turns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelan kierrokset"
+          }
+        }
+      }
+    },
+    "Reel turns (about)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelan kierrokset (noin)"
+          }
+        }
+      }
+    },
+    "Reeling" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelaus"
+          }
+        }
+      }
+    },
+    "Refresh heart rate from Health" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitä syke Terveydestä"
+          }
+        }
+      }
+    },
+    "Regroup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kokoontukaa"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        }
+      }
+    },
+    "Rename session" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä tallennus uudelleen"
+          }
+        }
+      }
+    },
+    "Restart AVM Tracker to change the language (close it from the app switcher and open it again). The watch changes too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä AVM Tracker uudelleen vaihtaaksesi kielen (sulje se sovellusvaihtajasta ja avaa uudelleen). Kello vaihtuu myös."
+          }
+        }
+      }
+    },
+    "Restart the app to change the language." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä sovellus uudelleen vaihtaaksesi kielen."
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oikea"
+          }
+        }
+      }
+    },
+    "Rod hand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vapakäsi"
+          }
+        }
+      }
+    },
+    "ROUND" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERÄ"
+          }
+        }
+      }
+    },
+    "Round %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erä %lld"
+          }
+        }
+      }
+    },
+    "ROUND %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERÄ %lld"
+          }
+        }
+      }
+    },
+    "Round %lld · " : {
+
+    },
+    "Round %lld · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "Round %lld: %lld minutes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Round %1$lld: %2$lld minutes"
+          }
+        }
+      }
+    },
+    "Round length" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erän pituus"
+          }
+        }
+      }
+    },
+    "Round Time Left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erää jäljellä"
+          }
+        }
+      }
+    },
+    "Round timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erän ajastin"
+          }
+        }
+      }
+    },
+    "Round Timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erän ajastin"
+          }
+        }
+      }
+    },
+    "Round timer stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erän ajastin pysäytetty"
+          }
+        }
+      }
+    },
+    "rounds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "erää"
+          }
+        }
+      }
+    },
+    "Rounds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erät"
+          }
+        }
+      }
+    },
+    "ROUNDS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERÄT"
+          }
+        }
+      }
+    },
+    "Rounds (Game on → Game over)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erät (Peli käy → Peli ohi)"
+          }
+        }
+      }
+    },
+    "Route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reitti"
+          }
+        }
+      }
+    },
+    "Running" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnissä"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna"
+          }
+        }
+      }
+    },
+    "Save & use" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna ja käytä"
+          }
+        }
+      }
+    },
+    "Saved “%@”" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennettu ”%@”"
+          }
+        }
+      }
+    },
+    "Saving…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennetaan…"
+          }
+        }
+      }
+    },
+    "Says how much is left on the round timer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kertoo, paljonko erän ajastimessa on jäljellä."
+          }
+        }
+      }
+    },
+    "Scan stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haku pysäytetty"
+          }
+        }
+      }
+    },
+    "Scanning for DJI and GoPro cameras…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsitään DJI- ja GoPro-kameroita…"
+          }
+        }
+      }
+    },
+    "Send all games now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetä kaikki pelit nyt"
+          }
+        }
+      }
+    },
+    "Send each game there" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetä jokainen peli sinne"
+          }
+        }
+      }
+    },
+    "Send GPS to DJI cameras" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetä GPS DJI-kameroihin"
+          }
+        }
+      }
+    },
+    "Sending to iPhone…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetään iPhoneen…"
+          }
+        }
+      }
+    },
+    "Sending to the team…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetään tiimille…"
+          }
+        }
+      }
+    },
+    "Sending…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetään…"
+          }
+        }
+      }
+    },
+    "Sent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetty"
+          }
+        }
+      }
+    },
+    "Sent for AVM Swift: “%@”" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetty AVM Swiftiin: ”%@”"
+          }
+        }
+      }
+    },
+    "Session" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennus"
+          }
+        }
+      }
+    },
+    "Session not found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennusta ei löytynyt"
+          }
+        }
+      }
+    },
+    "Sessions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennukset"
+          }
+        }
+      }
+    },
+    "Set a team code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta tiimikoodi"
+          }
+        }
+      }
+    },
+    "Set a team code in ⋯ › Settings › Team map to share games with your team." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta tiimikoodi kohdassa ⋯ › Asetukset › Tiimikartta jakaaksesi pelejä tiimillesi."
+          }
+        }
+      }
+    },
+    "Set the same team code as your teammates in ⋯ › Settings › Team map. Then games shared by the team show up here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta sama tiimikoodi kuin tiimiläisilläsi kohdassa ⋯ › Asetukset › Tiimikartta. Sitten tiimin jakamat pelit näkyvät tässä."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asetukset"
+          }
+        }
+      }
+    },
+    "Share every game with the team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa jokainen peli tiimille"
+          }
+        }
+      }
+    },
+    "Share game card" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa pelikortti"
+          }
+        }
+      }
+    },
+    "Share log" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa loki"
+          }
+        }
+      }
+    },
+    "Share with my team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa tiimilleni"
+          }
+        }
+      }
+    },
+    "Share with team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaa tiimille"
+          }
+        }
+      }
+    },
+    "Shared by you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinun jakamasi"
+          }
+        }
+      }
+    },
+    "Shared with team %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaettu tiimille %@"
+          }
+        }
+      }
+    },
+    "Shared with your team: “%@”" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jaettu tiimillesi: ”%@”"
+          }
+        }
+      }
+    },
+    "Shot sens." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laukausherkk."
+          }
+        }
+      }
+    },
+    "Shotgun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haulikko"
+          }
+        }
+      }
+    },
+    "shots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "laukausta"
+          }
+        }
+      }
+    },
+    "SHOTS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LAUKAUKSET"
+          }
+        }
+      }
+    },
+    "Shots are counted when the sound and the wrist kick come together – bumps and other players' shots are left out." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laukaus lasketaan, kun ääni ja ranteen potku tulevat yhdessä – kolhut ja muiden pelaajien laukaukset jätetään pois."
+          }
+        }
+      }
+    },
+    "Show me on AVM Live (Apple TV)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä minut AVM Livessä (Apple TV)"
+          }
+        }
+      }
+    },
+    "Shows if the phone compass is recording. Tap to start or stop it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näyttää, tallentaako puhelimen kompassi. Napauta aloittaaksesi tai lopettaaksesi."
+          }
+        }
+      }
+    },
+    "Sign in to iCloud on this iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu iCloudiin tässä iPhonessa"
+          }
+        }
+      }
+    },
+    "Smooth the route" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasoita reitti"
+          }
+        }
+      }
+    },
+    "Smoothing removes GPS jitter and jumps but keeps every timestamp, so heart rate and markers stay in sync with the video. 5 or 10 points per second fills in between GPS fixes along a smooth curve, so the map moves smoothly on video (a 4-hour game at 10/s is about 30 MB of GPX). The raw log is never changed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasoitus poistaa GPS:n värinän ja hypyt mutta säilyttää jokaisen aikaleiman, joten syke ja merkit pysyvät tahdissa videon kanssa. 5 tai 10 pistettä sekunnissa täyttää GPS-paikannusten välit sujuvalla käyrällä, joten kartta liikkuu videolla pehmeästi (4 tunnin peli 10/s on noin 30 Mt GPX:ää). Raakalokia ei koskaan muuteta."
+          }
+        }
+      }
+    },
+    "Sniper" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkkuuskivääri"
+          }
+        }
+      }
+    },
+    "Solid: average · dashed: max" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhtenäinen: keskiarvo · katkoviiva: maksimi"
+          }
+        }
+      }
+    },
+    "sprints" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spurttia"
+          }
+        }
+      }
+    },
+    "Sprints" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spurtit"
+          }
+        }
+      }
+    },
+    "Sprints, pushes, shot bursts and heart-rate spikes are kept by the video editor's Auto edit; quiet spells are cut." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Videoeditorin automaattinen editointi pitää spurtit, rynnistykset, laukaussarjat ja sykepiikit; hiljaiset hetket leikataan pois."
+          }
+        }
+      }
+    },
+    "Start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita"
+          }
+        }
+      }
+    },
+    "Start a game on the watch or with Game on iPhone. Your teammates appear here when they share too." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita peli kellosta tai Peli vain iPhonella -tilassa. Tiimiläiset näkyvät täällä, kun hekin jakavat sijaintinsa."
+          }
+        }
+      }
+    },
+    "Start a game, or see the running one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita peli tai katso käynnissä olevaa."
+          }
+        }
+      }
+    },
+    "Start Airsoft" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita airsoft"
+          }
+        }
+      }
+    },
+    "Start Airsoft in AVM Tracker on your Apple Watch. When you end it, the session comes here by itself. You can also import older workouts from Health." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita Airsoft AVM Trackerissa Apple Watchilla. Kun lopetat, tallennus tulee tänne itsestään. Voit myös tuoda vanhempia treenejä Terveydestä."
+          }
+        }
+      }
+    },
+    "Start Airsoft on the watch. Live data comes while this screen is open and the watch is near the phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita Airsoft kellossa. Live-tiedot tulevat, kun tämä näkymä on auki ja kello on puhelimen lähellä."
+          }
+        }
+      }
+    },
+    "Start all" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä kaikki"
+          }
+        }
+      }
+    },
+    "Start an airsoft game in AVM Tracker first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita ensin airsoft-peli AVM Trackerissa."
+          }
+        }
+      }
+    },
+    "Start and stop with the watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä ja pysäytä kellon kanssa"
+          }
+        }
+      }
+    },
+    "Start compass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä kompassi"
+          }
+        }
+      }
+    },
+    "Start or End Round" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita tai lopeta erä"
+          }
+        }
+      }
+    },
+    "Start Phone Compass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä puhelimen kompassi"
+          }
+        }
+      }
+    },
+    "Start recording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita tallennus"
+          }
+        }
+      }
+    },
+    "Start round %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita erä %lld"
+          }
+        }
+      }
+    },
+    "Start timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä ajastin"
+          }
+        }
+      }
+    },
+    "Start with the watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistä kellon kanssa"
+          }
+        }
+      }
+    },
+    "Start/end round" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita/lopeta erä"
+          }
+        }
+      }
+    },
+    "Starting…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistetään…"
+          }
+        }
+      }
+    },
+    "Starts a round timer. If no round is going, the round starts too (GAME ON). The watch buzzes at 5 and 1 minutes left, counts the last 10 seconds and buzzes three times at zero." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistää erän ajastimen. Jos erä ei ole käynnissä, myös erä alkaa (PELI KÄY). Kello värisee, kun jäljellä on 5 ja 1 minuuttia, laskee viimeiset 10 sekuntia ja värisee kolme kertaa nollassa."
+          }
+        }
+      }
+    },
+    "Starts recording an airsoft game in AVM Tracker." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloittaa airsoft-pelin tallennuksen AVM Trackerissa."
+          }
+        }
+      }
+    },
+    "Starts recording the phone's compass and GPS for AVM Tracker." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloittaa puhelimen kompassin ja GPS:n tallennuksen AVM Trackerille."
+          }
+        }
+      }
+    },
+    "Starts with the watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käynnistyy kellon kanssa"
+          }
+        }
+      }
+    },
+    "Statistics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilastot"
+          }
+        }
+      }
+    },
+    "Steady turns, as when bringing the lure in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasaista pyöritystä, kuin vieheen kelauksessa"
+          }
+        }
+      }
+    },
+    "Steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Askeleet"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä"
+          }
+        }
+      }
+    },
+    "Stop all" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä kaikki"
+          }
+        }
+      }
+    },
+    "Stop compass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä kompassi"
+          }
+        }
+      }
+    },
+    "Stop Phone Compass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä puhelimen kompassi"
+          }
+        }
+      }
+    },
+    "Stop Round Timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä erän ajastin"
+          }
+        }
+      }
+    },
+    "Stop timer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäytä ajastin"
+          }
+        }
+      }
+    },
+    "Stops the phone compass recording and adds it to its session." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäyttää puhelimen kompassin tallennuksen ja lisää sen tallennukseensa."
+          }
+        }
+      }
+    },
+    "Stops the round timer. The round goes on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pysäyttää erän ajastimen. Erä jatkuu."
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voima"
+          }
+        }
+      }
+    },
+    "Summaries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteenvedot"
+          }
+        }
+      }
+    },
+    "Suomi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suomi"
+          }
+        }
+      }
+    },
+    "Swipe left to take a game off. Shared games come off by themselves after %lld days. Everyone with the team code can download them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyyhkäise vasemmalle poistaaksesi pelin. Jaetut pelit poistuvat itsestään %lld päivän jälkeen. Kaikki, joilla on tiimikoodi, voivat ladata ne."
+          }
+        }
+      }
+    },
+    "SYNC · flash = new second" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SYNKKA · välähdys = uusi sekunti"
+          }
+        }
+      }
+    },
+    "System" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Järjestelmä"
+          }
+        }
+      }
+    },
+    "Take off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        }
+      }
+    },
+    "Take off the team list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tiimin listalta"
+          }
+        }
+      }
+    },
+    "Tap a session to send it to the iPhone again. Swipe left to delete it from the watch (keep it until the iPhone has it). Games the iPhone has are removed from the watch by themselves after 14 days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta tallennusta lähettääksesi sen iPhoneen uudelleen. Pyyhkäise vasemmalle poistaaksesi sen kellosta (pidä se, kunnes iPhone on saanut sen). iPhonessa olevat pelit poistuvat kellosta itsestään 14 päivän jälkeen."
+          }
+        }
+      }
+    },
+    "Tap the map to mark a spot – your team's watches buzz and show it." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta karttaa merkitäksesi kohdan – tiimisi kellot värisevät ja näyttävät sen."
+          }
+        }
+      }
+    },
+    "Tap to close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulje napauttamalla"
+          }
+        }
+      }
+    },
+    "Tap to start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta aloittaaksesi"
+          }
+        }
+      }
+    },
+    "Tap to start a game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta aloittaaksesi pelin"
+          }
+        }
+      }
+    },
+    "Tap to stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta pysäyttääksesi"
+          }
+        }
+      }
+    },
+    "Tap when the round starts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta, kun erä alkaa"
+          }
+        }
+      }
+    },
+    "Taught ✓ – teach again…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opetettu ✓ – opeta uudelleen…"
+          }
+        }
+      }
+    },
+    "Taught: a cast counts from %.2f g" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opetettu: heitto lasketaan %.2f g:stä"
+          }
+        }
+      }
+    },
+    "Teach" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opeta"
+          }
+        }
+      }
+    },
+    "Teach a gun" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opeta ase"
+          }
+        }
+      }
+    },
+    "Teach a gun…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opeta ase…"
+          }
+        }
+      }
+    },
+    "Teach my casts…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opeta heittoni…"
+          }
+        }
+      }
+    },
+    "Teach the watch your casts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opeta kellolle heittosi"
+          }
+        }
+      }
+    },
+    "Team" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimi"
+          }
+        }
+      }
+    },
+    "TEAM" : {
+
+    },
+    "Team %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimi %@"
+          }
+        }
+      }
+    },
+    "Team code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikoodi"
+          }
+        }
+      }
+    },
+    "Team games" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimin pelit"
+          }
+        }
+      }
+    },
+    "Team map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikartta"
+          }
+        }
+      }
+    },
+    "Team map – mark enemy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikartta – merkitse vihollinen"
+          }
+        }
+      }
+    },
+    "Team map on – code %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikartta päällä – koodi %@"
+          }
+        }
+      }
+    },
+    "Team map starts when a game is recording" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikartta alkaa, kun peli tallentuu"
+          }
+        }
+      }
+    },
+    "Tells the newest session's time, heart rate, distance and rounds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kertoo uusimman tallennuksen ajan, sykkeen, matkan ja erät."
+          }
+        }
+      }
+    },
+    "The game has ended. It appears in the list when the watch sends it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peli on päättynyt. Se näkyy listassa, kun kello lähettää sen."
+          }
+        }
+      }
+    },
+    "The heart-rate line appears after the first readings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sykekäyrä näkyy ensimmäisten lukemien jälkeen."
+          }
+        }
+      }
+    },
+    "The iPhone is already recording with your Apple Watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone tallentaa jo Apple Watchisi kanssa."
+          }
+        }
+      }
+    },
+    "The look of the watch's first page in a game. Each has its own layout. It can be changed on the watch too (Settings › Theme); the two stay in step." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellon ensimmäisen sivun ulkoasu pelissä. Jokaisella on oma asettelunsa. Sen voi vaihtaa myös kellossa (Asetukset › Teema); molemmat pysyvät samana."
+          }
+        }
+      }
+    },
+    "The microphone did not start." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofoni ei käynnistynyt."
+          }
+        }
+      }
+    },
+    "The microphone listens for the crack of your shots (nothing is recorded). Any gun: the wrist kick counts, the sound is added. A taught gun: an HPA is counted from its sound, a gas blowback from sound + kick, and other players' shots are left out." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mikrofoni kuuntelee laukaustesi pamausta (mitään ei tallenneta). Mikä tahansa ase: ranteen potku lasketaan, ääni lisätään. Opetettu ase: HPA lasketaan äänestä, kaasublowback äänestä + potkusta, ja muiden pelaajien laukaukset jätetään pois."
+          }
+        }
+      }
+    },
+    "The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports." : {
+
+    },
+    "The picture could not be made." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvaa ei saatu tehtyä."
+          }
+        }
+      }
+    },
+    "The watch did not feel a clear swing. Try again with real casts, or use the Cast sensitivity setting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kello ei tuntenut selvää heilautusta. Yritä uudelleen oikeilla heitoilla tai käytä heittoherkkyysasetusta."
+          }
+        }
+      }
+    },
+    "Theme" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teema"
+          }
+        }
+      }
+    },
+    "There are no AVM Tracker sessions yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVM Tracker -tallennuksia ei vielä ole."
+          }
+        }
+      }
+    },
+    "This year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tänä vuonna"
+          }
+        }
+      }
+    },
+    "Three casts or more, a couple of seconds apart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolme heittoa tai enemmän, parin sekunnin välein"
+          }
+        }
+      }
+    },
+    "time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aika"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aika"
+          }
+        }
+      }
+    },
+    "Time in heart-rate zones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aika sykealueilla"
+          }
+        }
+      }
+    },
+    "Time is up." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aika loppui."
+          }
+        }
+      }
+    },
+    "Time left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aikaa jäljellä"
+          }
+        }
+      }
+    },
+    "Timer %lld min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajastin %lld min"
+          }
+        }
+      }
+    },
+    "Too hot" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liian kuuma"
+          }
+        }
+      }
+    },
+    "Top speed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huippunopeus"
+          }
+        }
+      }
+    },
+    "Totals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhteensä"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
+          }
+        }
+      }
+    },
+    "Turn it on in the iPhone app: Settings › Team map. Everyone uses the same team code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laita se päälle iPhone-sovelluksessa: Asetukset › Tiimikartta. Kaikki käyttävät samaa tiimikoodia."
+          }
+        }
+      }
+    },
+    "Turn Team map on in Settings › Team map and use the same team code as your teammates." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laita Tiimikartta päälle kohdasta Asetukset › Tiimikartta ja käytä samaa tiimikoodia kuin tiimiläisesi."
+          }
+        }
+      }
+    },
+    "Two-hand casts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kahden käden heitot"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyyppi"
+          }
+        }
+      }
+    },
+    "Typical gap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tyypillinen väli"
+          }
+        }
+      }
+    },
+    "Undo end – round goes on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumoa lopetus – erä jatkuu"
+          }
+        }
+      }
+    },
+    "Undo start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumoa aloitus"
+          }
+        }
+      }
+    },
+    "Used for sessions imported from Health. Watch sessions use the max HR set on the watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytetään Terveydestä tuoduille tallennuksille. Kellotallennukset käyttävät kellossa asetettua maksimisykettä."
+          }
+        }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versio"
+          }
+        }
+      }
+    },
+    "W" : {
+
+    },
+    "W %lld · L %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V %lld · H %lld"
+          }
+        }
+      }
+    },
+    "Waiting for a game" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan peliä"
+          }
+        }
+      }
+    },
+    "Waiting for Bluetooth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan Bluetoothia"
+          }
+        }
+      }
+    },
+    "Waiting for GPS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan GPS:ää"
+          }
+        }
+      }
+    },
+    "Waiting for players with the code “%@”.\nOn the iPhone: Settings › Team map › Share with my team, the same code, and a game recording on the watch." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan pelaajia koodilla ”%@”.\niPhonessa: Asetukset › Tiimikartta › Jaa tiimilleni, sama koodi ja kellossa tallentuva peli."
+          }
+        }
+      }
+    },
+    "Waiting for the camera…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan kameraa…"
+          }
+        }
+      }
+    },
+    "Waiting for the watch…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odotetaan kelloa…"
+          }
+        }
+      }
+    },
+    "WALK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KÄVELY"
+          }
+        }
+      }
+    },
+    "Walking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kävely"
+          }
+        }
+      }
+    },
+    "Watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kello"
+          }
+        }
+      }
+    },
+    "Watch battery" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellon akku"
+          }
+        }
+      }
+    },
+    "Watch GPS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellon GPS"
+          }
+        }
+      }
+    },
+    "Watch not connected" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kello ei yhdistetty"
+          }
+        }
+      }
+    },
+    "Watch on your %@ wrist (from the watch's own settings) = your %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Watch on your %1$@ wrist (from the watch's own settings) = your %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "Watch on your %@ wrist = %@ hand, %@ casts (Settings › Fishing). Fix the count here if it missed one or counted a wave." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Watch on your %1$@ wrist = %2$@ hand, %3$@ casts (Settings › Fishing). Fix the count here if it missed one or counted a wave."
+          }
+        }
+      }
+    },
+    "Watch theme" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kellon teema"
+          }
+        }
+      }
+    },
+    "Wear the watch as in a game and hold the gun as you shoot. Fire 10 single shots, a second apart, somewhere quiet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä kelloa kuten pelissä ja pidä asetta kuten ampuessa. Ammu 10 yksittäistä laukausta sekunnin välein hiljaisessa paikassa."
+          }
+        }
+      }
+    },
+    "When a session arrives, the game played where and when you recorded is looked up on kuulaportti.fi, and the session is named after it (e.g. “Häämäki – Häämäen lauantaipelit”). If two games fit, the one you signed up for wins and your side is saved too. No game that day: the field's name is used." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun tallennus saapuu, kuulaportti.fi:stä haetaan peli, joka pelattiin tallennuksen paikassa ja aikaan, ja tallennus nimetään sen mukaan (esim. ”Häämäki – Häämäen lauantaipelit”). Jos kaksi peliä sopii, se johon ilmoittauduit voittaa ja puolesi tallennetaan myös. Ei peliä sinä päivänä: käytetään kentän nimeä."
+          }
+        }
+      }
+    },
+    "When a watch session starts, the iPhone records its compass and GPS too (location access “Always” needed). Put the phone upright in a chest pouch: it turns with your body, so the HUD compass is steadier than the watch's." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun kellotallennus alkaa, iPhone tallentaa myös kompassinsa ja GPS:nsä (sijainti ”Aina” tarvitaan). Laita puhelin pystyyn rintataskuun: se kääntyy vartalosi mukana, joten HUD-kompassi on vakaampi kuin kellon."
+          }
+        }
+      }
+    },
+    "Where files are" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missä tiedostot ovat"
+          }
+        }
+      }
+    },
+    "While a game is recording, your position goes to iCloud every few seconds under the team code, and your teammates appear on the watch's Team page (swipe down from the map). Everyone uses the same code. Needs mobile data and iCloud on the iPhone. Your position is taken off when the game ends. Check the game's rules: some games don't allow live positions. Show me on AVM Live: people watching the team code on an Apple TV also see your heart rate, shots, hits, kills, round and the kuulaportti.fi game you are at." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun peli tallentuu, sijaintisi menee iCloudiin muutaman sekunnin välein tiimikoodin alle, ja tiimiläisesi näkyvät kellon Tiimi-sivulla (pyyhkäise kartalta alas). Kaikki käyttävät samaa koodia. Tarvitsee mobiilidatan ja iCloudin iPhonessa. Sijaintisi poistetaan, kun peli päättyy. Tarkista pelin säännöt: kaikki pelit eivät salli livesijainteja. Näytä minut AVM Livessä: tiimikoodia Apple TV:stä seuraavat näkevät myös sykkeesi, laukauksesi, osumasi, tappoisi, eräsi ja kuulaportti.fi-pelin, jossa olet."
+          }
+        }
+      }
+    },
+    "While a game is recording, your position goes to iCloud every few seconds under the team code, and your teammates appear on the watch's Team page (swipe down from the map). Everyone uses the same code. Needs mobile data and iCloud on the iPhone. Your position is taken off when the game ends. Check the game's rules: some games don't allow live positions. Show me on AVM Live: people watching the team code on an Apple TV also see your heart rate, shots, hits, kills, round and the kuulaportti.fi game you are at. Share every game with the team: each finished game's package goes to the team's list (⋯ › Team games), where teammates can download it for their video editor; you can also share games one by one from the game's page." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun peli tallentuu, sijaintisi menee iCloudiin muutaman sekunnin välein tiimikoodin alle, ja tiimiläisesi näkyvät kellon Tiimi-sivulla (pyyhkäise kartalta alas). Kaikki käyttävät samaa koodia. Tarvitsee mobiilidatan ja iCloudin iPhonessa. Sijaintisi poistetaan, kun peli päättyy. Tarkista pelin säännöt: kaikki pelit eivät salli livesijainteja. Näytä minut AVM Livessä: tiimikoodia Apple TV:stä seuraavat näkevät myös sykkeesi, laukauksesi, osumasi, tappoisi, eräsi ja kuulaportti.fi-pelin, jossa olet. Jaa jokainen peli tiimille: jokaisen päättyneen pelin paketti menee tiimin listalle (⋯ › Tiimin pelit), josta tiimiläiset voivat ladata sen videoeditoriinsa; voit myös jakaa pelejä yksitellen pelin sivulta."
+          }
+        }
+      }
+    },
+    "While the watch records, the lock screen and the Dynamic Island show the game and round time, heart rate, kills, hits and shots. iOS lets it start only with the app open: open AVM Tracker once during the game (or start the game with it open) and it stays until the game ends." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun kello tallentaa, lukitusnäyttö ja Dynamic Island näyttävät pelin ja erän ajan, sykkeen, tapot, osumat ja laukaukset. iOS sallii sen alkaa vain sovelluksen ollessa auki: avaa AVM Tracker kerran pelin aikana (tai aloita peli sovellus auki), niin se pysyy pelin loppuun."
+          }
+        }
+      }
+    },
+    "Who is on the map" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ketkä näkyvät kartalla"
+          }
+        }
+      }
+    },
+    "With the first one on, GAME ON-style starts work for the cameras too: starting a recording on the watch starts the connected cameras, ending it stops them (keep this app open or in the background). DJI cameras get the phone's GPS 10 times a second and put it in the video, as with DJI's own GPS remote." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun ensimmäinen on päällä, PELI KÄY -tyyliset aloitukset toimivat myös kameroille: tallennuksen aloitus kellossa käynnistää yhdistetyt kamerat ja lopetus pysäyttää ne (pidä tämä sovellus auki tai taustalla). DJI-kamerat saavat puhelimen GPS:n 10 kertaa sekunnissa ja tallentavat sen videoon, kuten DJI:n oma GPS-kaukosäädin."
+          }
+        }
+      }
+    },
+    "With the rod in your hands and the watch where you wear it: first cast three times or more (25 s), then reel steadily (15 s). The watch ticks when to change." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vapa käsissä ja kello tavallisella paikallaan: heitä ensin kolme kertaa tai enemmän (25 s), sitten kelaa tasaisesti (15 s). Kello naksauttaa, kun vaihdetaan."
+          }
+        }
+      }
+    },
+    "Won" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voitettu"
+          }
+        }
+      }
+    },
+    "Workout" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treeni"
+          }
+        }
+      }
+    },
+    "Workout not saved to Health: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treeniä ei tallennettu Terveyteen: %@"
+          }
+        }
+      }
+    },
+    "Wrist kicks: %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranteen potkut: %lld"
+          }
+        }
+      }
+    },
+    "Wrist motion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ranteen liike"
+          }
+        }
+      }
+    },
+    "Wrist shots" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rannelaukaukset"
+          }
+        }
+      }
+    },
+    "You" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinä"
+          }
+        }
+      }
+    },
+    "You haven't shared a game yet. Open a game and tap Share with team." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et ole vielä jakanut peliä. Avaa peli ja napauta Jaa tiimille."
+          }
+        }
+      }
+    },
+    "You sent: " : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetit: "
+          }
+        }
+      }
+    },
+    "You weren't on the sign-up list" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et ollut ilmoittautuneiden listalla"
+          }
+        }
+      }
+    },
+    "Your kuulaportti username" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kuulaportti-käyttäjänimesi"
+          }
+        }
+      }
+    },
+    "Your name on the map" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimesi kartalla"
+          }
+        }
+      }
+    },
+    "Your newest AVM Tracker session: time, heart rate, distance and rounds." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusin AVM Tracker -tallennuksesi: aika, syke, matka ja erät."
+          }
+        }
+      }
+    },
+    "Your side: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puolesi: %@"
+          }
+        }
+      }
+    },
+    "Your teammates' watches buzz and show where you are." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiimikavereiden kellot värisevät ja näyttävät, missä olet."
+          }
+        }
+      }
+    },
+    "Z%lld %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Z%1$lld %2$lld %%"
+          }
+        }
+      }
+    },
+    "Zone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alue"
+          }
+        }
+      }
+    },
+    "Zones from max HR %lld" : {
+
+    }
+  },
+  "version" : "1.0"
+}

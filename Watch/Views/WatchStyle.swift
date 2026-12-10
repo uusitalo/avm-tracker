@@ -1,0 +1,466 @@
+import SwiftUI
+import WatchKit
+
+extension Team {
+    var color: Color {
+        switch self {
+        case .none: return .gray
+        case .red: return .red
+        case .yellow: return .yellow
+        case .blue: return .blue
+        }
+    }
+}
+
+extension MarkerType {
+    var color: Color {
+        switch self {
+        case .hit: return .red
+        case .kill: return .orange
+        case .highlight: return .yellow
+        case .note: return .teal
+        case .fish: return .green
+        case .bite: return .cyan
+        }
+    }
+}
+
+enum ZoneColor {
+    static func color(bpm: Double, maxHR: Double) -> Color {
+        switch HRZones.zone(bpm: bpm, maxHR: maxHR) {
+        case 0: return .gray
+        case 1: return .blue
+        case 2: return .green
+        case 3: return .yellow
+        case 4: return .orange
+        default: return .red
+        }
+    }
+}
+
+/// Double tap (Series 9 / Ultra 2 and newer, watchOS 11+) presses this button.
+struct PrimaryActionShortcut: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(watchOS 11.0, *) {
+            content.handGestureShortcut(.primaryAction)
+        } else {
+            content
+        }
+    }
+}
+
+// MARK: - (1.6.0) the new look: shared pieces
+
+enum WatchLook {
+    static let zoneColors: [Color] = [.gray, .blue, .green, .yellow, .orange, .red]
+
+    static func zoneColor(_ z: Int) -> Color { zoneColors[max(0, min(5, z))] }
+
+    /// A soft glow of a colour behind a page.
+    static func backdrop(_ color: Color) -> some View {
+        LinearGradient(colors: [color.opacity(0.35), color.opacity(0.08), .black], startPoint: .top, endPoint: .bottom)
+            .ignoresSafeArea()
+    }
+}
+
+/// Five segments, the current zone lit, a dot where the heart rate is inside it.
+struct ZoneBar: View {
+    let bpm: Double
+    let maxHR: Double
+
+    var body: some View {
+        let z = HRZones.zone(bpm: bpm, maxHR: maxHR)
+        GeometryReader { geo in
+            let w = (geo.size.width - 8) / 5
+            ZStack(alignment: .leading) {
+                HStack(spacing: 2) {
+                    ForEach(1...5, id: \.self) { i in
+                        Capsule()
+                            .fill(WatchLook.zoneColor(i).opacity(i == z ? 1 : 0.28))
+                            .frame(width: w, height: i == z ? 6 : 4)
+                    }
+                }
+                if bpm > 0, maxHR > 0 {
+                    let f = bpm / maxHR
+                    let pos = max(0, min(1, (f - 0.5) / 0.5))
+                    Circle().fill(.white).frame(width: 7, height: 7)
+                        .shadow(color: .black.opacity(0.6), radius: 1)
+                        .offset(x: pos * (geo.size.width - 7))
+                }
+            }
+            .frame(height: 8)
+        }
+        .frame(height: 8)
+    }
+}
+
+/// The last minutes of heart rate as a small line with a soft fill.
+struct HRSparkline: View {
+    let points: [(t: Double, bpm: Double)]
+    let color: Color
+
+    var body: some View {
+        Canvas { ctx, size in
+            guard points.count > 1, let lo0 = points.map(\.bpm).min(), let hi0 = points.map(\.bpm).max(),
+                  let t0 = points.first?.t, let t1 = points.last?.t, t1 > t0 else { return }
+            let lo = lo0 - 5, hi = max(hi0 + 5, lo + 20)
+            func pt(_ p: (t: Double, bpm: Double)) -> CGPoint {
+                CGPoint(x: (p.t - t0) / (t1 - t0) * size.width, y: size.height - (p.bpm - lo) / (hi - lo) * size.height)
+            }
+            var line = Path()
+            line.move(to: pt(points[0]))
+            for p in points.dropFirst() { line.addLine(to: pt(p)) }
+            var area = line
+            area.addLine(to: CGPoint(x: size.width, y: size.height))
+            area.addLine(to: CGPoint(x: 0, y: size.height))
+            area.closeSubpath()
+            ctx.fill(area, with: .linearGradient(Gradient(colors: [color.opacity(0.45), color.opacity(0)]),
+                                                 startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
+            ctx.stroke(line, with: .color(color), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+            if let last = points.last {
+                let p = pt(last)
+                ctx.fill(Path(ellipseIn: CGRect(x: p.x - 3, y: p.y - 3, width: 6, height: 6)), with: .color(.white))
+            }
+        }
+    }
+}
+
+/// A small rounded chip: icon + value.
+struct StatChip: View {
+    let icon: String
+    let value: String
+    var color: Color = .white
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(systemName: icon).font(.system(size: 10, weight: .bold)).foregroundStyle(color)
+            Text(tr(value)).font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
+                .lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(.horizontal, 7)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity)
+        .background { Capsule().fill(Color.white.opacity(0.12)) }
+    }
+}
+
+/// A big round control like the Workout app's.
+struct RoundControl: View {
+    let title: String
+    let icon: String
+    let color: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon)
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(color)
+                    .frame(width: 54, height: 54)
+                    .glassTile(Circle(), fallback: color.opacity(0.22))
+                Text(tr(title)).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+// MARK: - (1.8.0) Liquid Glass on watchOS 26 (the look before stays on watchOS 10–11)
+//
+// Glass only on the functional layer: buttons, marker tiles, controls and the GPS chip over the map. The numbers, the
+// heart-rate line, the stat chips and the info cards are content and keep plain fills.
+
+/// Groups nearby custom glass so it renders together (watchOS 26+); plain content earlier.
+struct GlassGroup<Content: View>: View {
+    var spacing: CGFloat = 6
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        if #available(watchOS 26.0, *) {
+            GlassEffectContainer(spacing: spacing) { content }
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    /// The primary action of a page: tinted Liquid Glass on watchOS 26+, the bordered tinted button before.
+    @ViewBuilder
+    func primaryGlassButton(_ tint: Color) -> some View {
+        if #available(watchOS 26.0, *) {
+            self.buttonStyle(.glassProminent).tint(tint)
+        } else {
+            self.tint(tint)
+        }
+    }
+
+    /// A secondary button: Liquid Glass on watchOS 26+, unchanged before.
+    @ViewBuilder
+    func secondaryGlassButton() -> some View {
+        if #available(watchOS 26.0, *) {
+            self.buttonStyle(.glass)
+        } else {
+            self
+        }
+    }
+
+    /// A custom tappable shape (inside a `.plain` button): interactive glass on watchOS 26+, the given fill before.
+    @ViewBuilder
+    func glassTile<S: Shape>(_ shape: S, fallback: Color) -> some View {
+        if #available(watchOS 26.0, *) {
+            self.glassEffect(.regular, in: shape)      // (1.28.3) not .interactive(): it could hold on to a swipe
+        } else {
+            self.background(shape.fill(fallback))
+        }
+    }
+}
+
+/// (1.9.0) Time in each heart-rate zone as one segmented bar (the summary).
+struct WatchZoneStrip: View {
+    let zoneSeconds: [Double]
+
+    var body: some View {
+        let total = max(1, zoneSeconds.reduce(0, +))
+        GeometryReader { geo in
+            HStack(spacing: 2) {
+                ForEach(zoneSeconds.indices, id: \.self) { z in
+                    if zoneSeconds[z] / total > 0.01 {
+                        Capsule().fill(WatchLook.zoneColor(z))
+                            .frame(width: max(3, (geo.size.width - 10) * zoneSeconds[z] / total))
+                    }
+                }
+            }
+        }
+        .frame(height: 7)
+        .accessibilityLabel("Time in heart-rate zones")
+    }
+}
+
+// MARK: - (1.11.0) glass everywhere on the recording page, the live heartbeat behind it
+
+extension View {
+    /// A small capsule: Liquid Glass on watchOS 26, a soft fill before.
+    @ViewBuilder
+    func glassChip() -> some View {
+        if #available(watchOS 26.0, *) {
+            self.glassEffect(.regular, in: Capsule())
+        } else {
+            self.background { Capsule().fill(Color.white.opacity(0.12)) }
+        }
+    }
+
+    /// The quick-marker button: clear glass with no team chosen, glass tinted in the team's colour with one.
+    @ViewBuilder
+    func quickGlassButton(team: Color?) -> some View {
+        if #available(watchOS 26.0, *) {
+            if let team {
+                self.buttonStyle(.glassProminent).tint(team.opacity(0.8))
+            } else {
+                self.buttonStyle(.glass)
+            }
+        } else {
+            if let team { self.tint(team) } else { self }
+        }
+    }
+}
+
+/// Icon + value on a glass capsule.
+struct GlassStat: View {
+    let icon: String
+    let value: String
+    var color: Color = .white
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Image(systemName: icon).font(.system(size: 11, weight: .bold)).foregroundStyle(color)
+            Text(tr(value)).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity)
+        .glassChip()
+    }
+}
+
+/// The live heartbeat: an ECG-style line that runs across the whole screen at your heart rate, with the last
+/// five minutes' trend as a faint fill under it. Stops when the screen dims (battery).
+struct HeartbeatBackdrop: View {
+    let bpm: Double
+    let color: Color
+    let trend: [(t: Double, bpm: Double)]
+    var active = true                    // (1.19.1) false: the page is off screen – no drawing
+    @Environment(\.isLuminanceReduced) private var dimmed
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        // (1.17.0) Settings › Power › Live heartbeat off: the line stands still (no 24-times-a-second drawing)
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: !active || dimmed || reduceMotion || bpm <= 0 || !WatchSettings.liveHeartbeat)) { ctx in
+            Canvas { g, size in
+                let w = size.width, h = size.height
+                // the trend: a faint area along the bottom
+                if trend.count > 1, let lo0 = trend.map(\.bpm).min(), let hi0 = trend.map(\.bpm).max(),
+                   let t0 = trend.first?.t, let t1 = trend.last?.t, t1 > t0 {
+                    let lo = lo0 - 5, hi = max(hi0 + 5, lo + 25)
+                    var area = Path()
+                    area.move(to: CGPoint(x: 0, y: h))
+                    for p in trend {
+                        area.addLine(to: CGPoint(x: (p.t - t0) / (t1 - t0) * w, y: h - (p.bpm - lo) / (hi - lo) * h * 0.32))
+                    }
+                    area.addLine(to: CGPoint(x: w, y: h))
+                    area.closeSubpath()
+                    g.fill(area, with: .linearGradient(Gradient(colors: [color.opacity(0.28), color.opacity(0.02)]),
+                                                       startPoint: CGPoint(x: 0, y: h * 0.68), endPoint: CGPoint(x: 0, y: h)))
+                }
+                // the beat: three seconds of trace, newest at the right
+                let mid = h * 0.52, amp = h * 0.2
+                let now = ctx.date.timeIntervalSinceReferenceDate
+                let rate = max(0, bpm) / 60
+                var line = Path()
+                let steps = Int(w / 1.5)
+                for i in 0...max(1, steps) {
+                    let x = Double(i) / Double(max(1, steps)) * w
+                    let tau = now - (1 - x / w) * 3
+                    let y = mid - (rate > 0 ? HeartbeatBackdrop.wave(tau * rate) : 0) * amp
+                    if i == 0 { line.move(to: CGPoint(x: x, y: y)) } else { line.addLine(to: CGPoint(x: x, y: y)) }
+                }
+                let fade = Gradient(stops: [.init(color: color.opacity(0), location: 0), .init(color: color.opacity(0.35), location: 0.45),
+                                            .init(color: color.opacity(0.85), location: 1)])
+                g.stroke(line, with: .linearGradient(fade, startPoint: .zero, endPoint: CGPoint(x: w, y: 0)),
+                         style: StrokeStyle(lineWidth: 2.2, lineCap: .round, lineJoin: .round))
+                // the glowing head of the trace
+                let headY = mid - (rate > 0 ? HeartbeatBackdrop.wave(now * rate) : 0) * amp
+                g.fill(Path(ellipseIn: CGRect(x: w - 5, y: headY - 3, width: 6, height: 6)), with: .color(color))
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    /// One heartbeat, phase 0…1 → −0.3…1 (P bump, the QRS spike, T bump).
+    static func wave(_ phase: Double) -> Double {
+        let p = phase - phase.rounded(.down)
+        func bump(_ c: Double, _ wd: Double, _ a: Double) -> Double {
+            let d = (p - c) / wd
+            return a * exp(-d * d)
+        }
+        return bump(0.18, 0.035, 0.12) + bump(0.305, 0.012, -0.18) + bump(0.33, 0.014, 1.0) + bump(0.36, 0.014, -0.28) + bump(0.56, 0.06, 0.22)
+    }
+}
+
+// MARK: - (1.13.0) the stop countdown, big on the screen
+
+/// Counts 5…0 before a round or the recording is stopped; shown over every page.
+final class StopCountdown: ObservableObject {
+    static let shared = StopCountdown()
+    @Published var count: Int?
+    @Published var title = ""
+    @Published var cancellable = false      // true: started with the End button (tap Cancel); false: while holding the big button
+    private var task: Task<Void, Never>?
+
+    /// The End button: counts by itself, Cancel stops it.
+    @MainActor func run(title: String, then action: @escaping () -> Void) {
+        task?.cancel()
+        self.title = title
+        cancellable = true
+        task = Task { @MainActor in
+            for n in stride(from: 5, through: 1, by: -1) {
+                self.count = n
+                WKInterfaceDevice.current().play(.click)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                if Task.isCancelled { return }
+            }
+            self.count = nil
+            action()
+        }
+    }
+
+    @MainActor func cancel() {
+        task?.cancel()
+        task = nil
+        count = nil
+    }
+}
+
+struct StopCountdownOverlay: View {
+    @ObservedObject private var stop = StopCountdown.shared
+
+    var body: some View {
+        if let n = stop.count {
+            ZStack {
+                Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()
+                VStack(spacing: 2) {
+                    Text(tr(stop.title)).font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(.secondary)
+                    Text("\(n)")
+                        .font(.system(size: 84, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(.red)
+                        .contentTransition(.numericText(countsDown: true))
+                    if stop.cancellable {
+                        Button("Cancel") { stop.cancel() }
+                            .secondaryGlassButton()
+                            .buttonBorderShape(.capsule)
+                    } else {
+                        Text("Let go to cancel").font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .allowsHitTesting(stop.cancellable)
+            .transition(.opacity)
+        }
+    }
+}
+
+// MARK: - (1.18.1) double-tap the screen = Highlight
+
+/// A double tap anywhere on the recording page (not on a button) does what Settings › Double-tap screen says (1.31.0):
+/// Highlight (as before), Hit, Kill, Note, the big button's action, or nothing – with its symbol big for a moment.
+struct DoubleTapHighlight: ViewModifier {
+    @EnvironmentObject private var manager: WorkoutManager
+    @AppStorage(WatchSettings.Keys.screenDoubleTapAction) private var action = WatchSettings.screenDoubleTapAction
+    @AppStorage(WatchSettings.Keys.doubleTap) private var quick = MarkerType.highlight.rawValue
+    @State private var flash: (symbol: String, color: Color)?
+
+    func body(content: Content) -> some View {
+        content
+            .contentShape(Rectangle())
+            .onTapGesture(count: 2) {
+                guard action != "off", manager.phase == .running || manager.phase == .paused else { return }
+                if action == "big" {
+                    if manager.activity.isAirsoft && !manager.inRound {
+                        manager.toggleRound()
+                        show("play.fill", .green)
+                    } else {
+                        let q = manager.activity == .fishing ? MarkerType.fish : (MarkerType(rawValue: quick) ?? .highlight)
+                        manager.mark(q, by: "screen-double-tap")
+                        show(q.symbol, q.color)
+                    }
+                } else {
+                    let m = MarkerType(rawValue: action) ?? .highlight
+                    manager.mark(m, by: "screen-double-tap")
+                    show(m.symbol, m.color)
+                }
+            }
+            .overlay {
+                if let f = flash {
+                    Image(systemName: f.symbol)
+                        .font(.system(size: 64, weight: .bold))
+                        .foregroundStyle(f.color)
+                        .shadow(color: .black.opacity(0.6), radius: 6)
+                        .transition(.scale.combined(with: .opacity))
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+
+    private func show(_ symbol: String, _ color: Color) {
+        withAnimation(.easeOut(duration: 0.15)) { flash = (symbol, color) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { withAnimation(.easeIn(duration: 0.3)) { flash = nil } }
+    }
+}
+
+extension View {
+    func doubleTapHighlight() -> some View { modifier(DoubleTapHighlight()) }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- marks this as a single-target watchOS app; without it the watch refuses to install it -->
+	<key>WKApplication</key>
+	<true/>
+	<!-- keeps recording with the screen off / wrist down -->
+	<key>WKBackgroundModes</key>
+	<array>
+		<string>workout-processing</string>
+	</array>
+	<!-- GPS keeps running in the background (needed by allowsBackgroundLocationUpdates) -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<!-- (1.20.4) only standard HTTPS: no export-compliance question on every TestFlight upload -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>
