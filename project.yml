@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.35.2"
-    CURRENT_PROJECT_VERSION: "79"
+    MARKETING_VERSION: "1.35.3"
+    CURRENT_PROJECT_VERSION: "80"
 targets:
   AVMTracker:
     type: application

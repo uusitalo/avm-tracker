@@ -4,6 +4,10 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.3 – 2026-12-11
+
+- **New app icon:** a big orange GPS pin on graphite, with the AVM house and heartbeat inside its head. Same icon on the iPhone, the watch and the small logo inside the apps.
+
 ## 1.35.2 – 2026-12-10
 
 - **Watch game page in the new look:** in the Tactical and Tiles themes the heart rate, distance and shot cards are now angled dark plates with a colour stripe and instrument-style numbers. The big button (GAME ON, Highlight…) is a hard angled plate instead of a glass bubble. The Glass theme keeps its glass look.

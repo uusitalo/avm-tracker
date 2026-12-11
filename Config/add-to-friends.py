@@ -125,15 +125,7 @@ def main():
         except RuntimeError as e:
             print("  (What to Test not set:", str(e)[:200], ")")
 
-    # 4. add it to the Friends group
-    groups = call("GET", f"/apps/{APP_ID}/betaGroups?limit=50").get("data", [])
-    g = next((x for x in groups if x["attributes"]["name"].strip().lower() == GROUP.lower()), None)
-    if not g:
-        sys.exit(f"✗ Friends: no TestFlight group called {GROUP}.")
-    call("POST", f"/betaGroups/{g['id']}/relationships/builds", {"data": [{"type": "builds", "id": bid}]})
-    print(f"✓ Build {build_no} added to {GROUP}.")
-
-    # 5. beta review (needed before the public link gets it)
+    # 4. beta review first – Apple refuses to add a new build to an external group ("no such build") before it is submitted
     try:
         call("POST", "/betaAppReviewSubmissions",
              {"data": {"type": "betaAppReviewSubmissions",
@@ -145,6 +137,21 @@ def main():
         else:
             print("  Beta review not submitted:", str(e)[:300])
 
+    # 5. add it to the Friends group
+    groups = call("GET", f"/apps/{APP_ID}/betaGroups?limit=50").get("data", [])
+    g = next((x for x in groups if x["attributes"]["name"].strip().lower() == GROUP.lower()), None)
+    if not g:
+        sys.exit(f"✗ Friends: no TestFlight group called {GROUP}.")
+    # right after processing Apple sometimes still answers "no such build" for a few minutes: try again
+    for attempt in range(20):
+        try:
+            call("POST", f"/betaGroups/{g['id']}/relationships/builds", {"data": [{"type": "builds", "id": bid}]})
+            break
+        except RuntimeError as e:
+            if "404" not in str(e) or attempt == 19:
+                raise
+            time.sleep(30)
+    print(f"✓ Build {build_no} added to {GROUP}.")
 
 if __name__ == "__main__":
     main()
