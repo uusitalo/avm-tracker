@@ -67,8 +67,16 @@ def whats_new():
     m = re.search(r"^## .*?\n(.*?)(?=^## )", text, re.S | re.M)
     if not m:
         return None
-    s = re.sub(r"\*\*|\*|`", "", m.group(1)).strip()
-    return s[:3900]
+    # (1.35.4) testers only get what concerns the apps: changelog points about the web page, the upload tools
+    # or other behind-the-scenes work are left out
+    skip = ("web page", "behind the scenes", "developer", "for developers", "tools", "upload script", "internal")
+    keep = []
+    for point in re.split(r"\n(?=- )", m.group(1).strip()):
+        lead = re.sub(r"^-\s*\**", "", point).strip().lower()
+        if not lead.startswith(skip):
+            keep.append(point)
+    s = re.sub(r"\*\*|\*|`", "", "\n".join(keep)).strip()
+    return s[:3900] or None
 
 
 def main():

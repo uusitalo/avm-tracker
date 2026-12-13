@@ -30,30 +30,29 @@ struct SessionDetailView: View {
             if let s = session, let sum = summary {
                 Section {
                     SessionHero(summary: sum, date: Date(timeIntervalSince1970: sum.start))
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                        .techBare()
                 }
                 Section {
                     StatsGrid(summary: sum)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                        .techBare()
                 }
 
                 if !track.isEmpty {
-                    Section("Route") {
+                    TechSection("Route") {
                         RouteMapView(session: s, track: track)
                             .frame(height: 300)
-                            .listRowInsets(EdgeInsets())
+                            .clipShape(ChamferShape(cut: 12))
+                            .techBare()
                         Text("Line colour = heart-rate zone. Pins = markers.")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                            .foregroundStyle(Tech.label)
                     }
                 }
 
                 if s.isFishing {
-                    Section("Fishing") {
+                    TechSection("Fishing") {
                         let f = s.fishing
-                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                        TechTileGrid {
                             StatTile(icon: "figure.fishing", title: "Casts", value: "\(f.casts)", color: .teal)
                             StatTile(icon: "fish.fill", title: "Fish", value: "\(f.fish)", color: .green)
                             StatTile(icon: "water.waves", title: "Bites", value: "\(f.bites)", color: .cyan)
@@ -61,47 +60,46 @@ struct SessionDetailView: View {
                             StatTile(icon: "dial.medium", title: "Reel turns", value: "≈ \(Int(f.reelTurns.rounded()))", color: .orange)
                             StatTile(icon: "divide", title: "Casts per fish", value: f.castsPerFish.map { String(format: "%.0f", $0) } ?? "–", color: .gray)
                         }
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                        .techBare()
                         Text("Casts come from the swing of your arm, reeling from the steady turning of your hand. Wear the watch on the casting arm for casts, on the reel hand for reeling.")
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Tech.label)
                     }
                 }
 
                 if indoorPath.count > 1 {
-                    Section(s.isIndoor ? "Indoor path (steps × facing)" : "Path from steps") {
+                    TechSection(s.isIndoor ? "Indoor path (steps × facing)" : "Path from steps") {
                         IndoorPathView(points: indoorPath)
                             .frame(height: 260)
                             .padding(.vertical, 6)
                         Text("Drawn from steps and the direction you faced – shape is right, it drifts a few metres. Floors from the barometer.")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                            .foregroundStyle(Tech.label)
                     }
                 }
 
                 if !actions.isEmpty {
-                    Section("Action moments") {
+                    TechSection("Action moments") {
                         ForEach(actions) { a in
                             HStack {
                                 Image(systemName: ActionMomentStyle.symbol(a.kind))
                                     .foregroundStyle(ActionMomentStyle.color(a.kind))
                                     .frame(width: 24)
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(tr(a.title)).font(.subheadline)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(tr(a.title)).font(.subheadline.weight(.semibold))
                                     Text("\(Fmt.duration(a.start - s.startTime)) · \(Int(a.duration.rounded())) s")
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(Tech.mono(12)).foregroundStyle(Tech.label)
                                 }
                                 Spacer()
                                 ProgressView(value: a.score).frame(width: 50)
                             }
                         }
                         Text("Sprints, pushes, shot bursts and heart-rate spikes are kept by the video editor's Auto edit; quiet spells are cut.")
-                            .font(.caption2).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(Tech.label)
                     }
                 }
 
                 if !s.heartRate.isEmpty {
-                    Section("Heart rate") {
+                    TechSection("Heart rate", accent: .red) {
                         HRChartView(session: s)
                             .frame(height: 210)
                             .padding(.vertical, 6)
@@ -110,7 +108,7 @@ struct SessionDetailView: View {
                 }
 
                 if !s.roundIntervals.isEmpty {
-                    Section("Rounds (Game on → Game over)") {
+                    TechSection("Rounds (Game on → Game over)", accent: .green) {
                         ForEach(s.roundIntervals) { r in
                             RoundRow(session: s, round: r)
                         }
@@ -118,40 +116,39 @@ struct SessionDetailView: View {
                 }
 
                 if !s.markers.isEmpty {
-                    Section("Markers") {
+                    TechSection("Markers") {
                         ForEach(s.markers) { m in
                             HStack {
                                 Image(systemName: PhoneColors.markerSymbol(m.type))
                                     .foregroundStyle(PhoneColors.marker(m.type))
                                     .frame(width: 24)
-                                Text(tr(m.title))
+                                Text(tr(m.title)).font(.subheadline.weight(.semibold))
                                 Spacer()
                                 Text(Fmt.duration(m.t - s.startTime))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.white)
                                 Text(Date(timeIntervalSince1970: m.t).formatted(date: .omitted, time: .standard))
-                                    .monospacedDigit()
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Tech.label)
                             }
-                            .font(.subheadline)
+                            .font(Tech.mono(13))
+                            .techRows(PhoneColors.marker(m.type))
                         }
                     }
                 }
 
-                Section("kuulaportti.fi") {
+                TechSection("kuulaportti.fi") {
                     if let e = s.event {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(e.name).font(.headline)
+                            Text(e.name).font(.system(size: 16, weight: .bold))
                             Text([e.place, e.organizer].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Tech.label)
                             if let side = e.side, !side.isEmpty {
                                 HStack(spacing: 6) {
-                                    Circle().fill(Color(hex: e.color) ?? .gray).frame(width: 10, height: 10)
+                                    Rectangle().fill(Color(hex: e.color) ?? .gray).frame(width: 9, height: 9)
                                     Text("Your side: \(side)").font(.caption)
                                 }
                             } else if !e.signedUp {
-                                Text("You weren't on the sign-up list").font(.caption).foregroundStyle(.secondary)
+                                Text("You weren't on the sign-up list").font(.caption).foregroundStyle(Tech.label)
                             }
                         }
                         if let u = e.url, let link = URL(string: u) {
@@ -162,7 +159,7 @@ struct SessionDetailView: View {
                     } else {
                         Text(s.namedBy == "place" ? "No kuulaportti game that day – named after the field." : "No game found yet.")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Tech.label)
                     }
                     Button {
                         findGame()
@@ -173,7 +170,7 @@ struct SessionDetailView: View {
                 }
 
                 // (1.33.0) one picture of the game to share
-                Section {
+                TechSection(accent: Tech.orange) {
                     Button { makeCard() } label: {
                         Label("Share game card", systemImage: "photo.on.rectangle.angled")
                     }
@@ -182,21 +179,18 @@ struct SessionDetailView: View {
                     Text("One picture with the route on the map, time, distance, heart rate, kills, hits and shots – for Instagram, WhatsApp or the team chat.")
                 }
 
-                Section {
+                TechSection("Export for the video editor") {
                     ForEach(ExportKind.allCases) { kind in
                         if kind == ExportKind.allCases.first {
                             Button {
                                 export(kind)
                             } label: {
                                 Label(kind.title, systemImage: kind.symbol)
-                                    .font(.headline)
                                     .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 4)
+                                    .padding(.vertical, 3)
                             }
-                            .primaryGlassButton(.yellow)
-                            .foregroundStyle(.black)
-                            .listRowInsets(EdgeInsets())
-                            .listRowBackground(Color.clear)
+                            .techButton()
+                            .techBare()
                             .disabled(busy != nil)
                         } else {
                             Button {
@@ -207,16 +201,14 @@ struct SessionDetailView: View {
                             .disabled(busy != nil)
                         }
                     }
-                } header: {
-                    Text("Export for the video editor")
                 } footer: {
                     Text("The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports.")
                 }
 
                 // (1.27.0) share this game with everyone on the same team code
-                Section {
+                TechSection("Team", accent: .blue) {
                     if tg.busy.contains(item.id) {
-                        HStack { ProgressView(); Text("Sending to the team…").foregroundStyle(.secondary) }
+                        HStack { ProgressView(); Text("Sending to the team…").foregroundStyle(Tech.label) }
                     } else if tg.isShared(item.id) {
                         Label("Shared with team \(tg.code)", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                         Button(role: .destructive) {
@@ -231,15 +223,13 @@ struct SessionDetailView: View {
                     NavigationLink { TeamGamesView() } label: {
                         Label("Team games", systemImage: "tray.and.arrow.down")
                     }
-                } header: {
-                    Text("Team")
                 } footer: {
                     Text(tg.hasCode
                          ? "Everyone with team code \(tg.code) can download this game's package (route, heart rate, rounds, markers) to their own video editor."
                          : "Set a team code in ⋯ › Settings › Team map to share games with your team.")
                 }
 
-                Section("Data") {
+                TechSection("Data") {
                     Button {
                         refreshHR()
                     } label: {
@@ -257,11 +247,13 @@ struct SessionDetailView: View {
                     if s.badLines > 0 { info("Damaged lines skipped", "\(s.badLines)") }
                 }
             } else if let loadError {
-                Text(loadError).foregroundStyle(.red)
+                Text(loadError).foregroundStyle(.red).techRows(.red)
             } else {
                 HStack { Spacer(); ProgressView("Reading session…"); Spacer() }
+                    .techBare()
             }
         }
+        .techList()
         .navigationTitle(store.item(item.id)?.name ?? item.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -286,10 +278,10 @@ struct SessionDetailView: View {
             if let busy {
                 VStack(spacing: 10) {
                     ProgressView()
-                    Text(busy).font(.footnote)
+                    Text(busy).font(.footnote.weight(.semibold)).foregroundStyle(.white)
                 }
                 .padding(20)
-                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .techChip(Tech.orange)
             }
         }
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
@@ -421,9 +413,9 @@ struct SessionDetailView: View {
 
     private func info(_ title: String, _ value: String) -> some View {
         HStack {
-            Text(tr(title))
+            Text(tr(title)).foregroundStyle(Tech.label)
             Spacer()
-            Text(tr(value)).foregroundStyle(.secondary).multilineTextAlignment(.trailing)
+            Text(tr(value)).fontWeight(.semibold).foregroundStyle(.white).multilineTextAlignment(.trailing)
         }
         .font(.subheadline)
     }
@@ -451,8 +443,7 @@ struct StatsGrid: View {
     let summary: SessionSummary
 
     var body: some View {
-        let cols = [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)]
-        LazyVGrid(columns: cols, alignment: .leading, spacing: 8) {
+        TechTileGrid {
             StatTile(icon: "flag.checkered", title: "In game", value: Fmt.duration(summary.inGameSeconds), color: .green)
             StatTile(icon: "repeat", title: "Rounds", value: "\(summary.rounds)", color: .green)
             StatTile(icon: "star.fill", title: "Markers", value: "\(summary.markers.values.reduce(0, +))", color: .yellow)
@@ -474,25 +465,14 @@ struct ZoneBars: View {
 
     var body: some View {
         let total = max(1, summary.zoneSeconds.reduce(0, +))
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 5) {
             ForEach((0..<summary.zoneSeconds.count).reversed(), id: \.self) { z in
                 let secs = summary.zoneSeconds[z]
-                HStack(spacing: 8) {
-                    Text(HRZones.name(z)).font(.caption).frame(width: 52, alignment: .leading)
-                    GeometryReader { geo in
-                        ZStack(alignment: .leading) {
-                            Capsule().fill(PhoneColors.zone(z).opacity(0.15))
-                            Capsule().fill(PhoneColors.zone(z).gradient)
-                                .frame(width: max(4, geo.size.width * secs / total))
-                        }
-                    }
-                    .frame(height: 10)
-                    Text(Fmt.duration(secs)).font(.caption).monospacedDigit().frame(width: 56, alignment: .trailing)
-                }
+                ZoneBarRow(zone: z, share: secs / total, value: Fmt.duration(secs))
             }
             Text("Zones from max HR \(Int(summary.maxHR))")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(.caption)
+                .foregroundStyle(Tech.label)
         }
     }
 }
@@ -506,20 +486,21 @@ struct RoundRow: View {
         let shots = session.recoils.filter { $0.t >= round.start && $0.t <= round.end }.count
         let marks = session.markers.filter { $0.t >= round.start && $0.t <= round.end }.count
         HStack {
-            Circle().fill(PhoneColors.team(round.team ?? session.team(at: round.start))).frame(width: 10, height: 10)
-            Text("Round \(round.n)").font(.subheadline.bold())
+            Rectangle().fill(PhoneColors.team(round.team ?? session.team(at: round.start))).frame(width: 9, height: 9)
+            Text("Round \(round.n)").font(.system(size: 15, weight: .bold)).textCase(.uppercase)
             if let r = round.result, !r.isEmpty {
                 Text(r == "won" ? "W" : r == "lost" ? "L" : "=")
-                    .font(.caption2.weight(.heavy))
+                    .font(Tech.mono(12, .heavy))
                     .foregroundStyle(.black)
                     .frame(width: 20, height: 20)
-                    .background { Circle().fill(r == "won" ? Color.green : r == "lost" ? Color.red : Color.gray) }
+                    .background { ChamferShape(cut: 4).fill(r == "won" ? Color.green : r == "lost" ? Color.red : Color.gray) }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text("\(Fmt.duration(round.duration)) · from \(Date(timeIntervalSince1970: round.start).formatted(date: .omitted, time: .shortened))")
+                    .foregroundStyle(.white)
                 Text("HR \(Fmt.bpm(hr.isEmpty ? nil : hr.reduce(0, +) / Double(hr.count)))/\(Fmt.bpm(hr.max())) · \(marks) markers · \(shots) shots")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Tech.label)
             }
             .font(.caption)
             .monospacedDigit()

@@ -7,11 +7,11 @@ struct CamerasView: View {
 
     var body: some View {
         List {
-            Section {
+            TechSection {
                 HStack {
                     Label("Bluetooth", systemImage: "antenna.radiowaves.left.and.right")
                     Spacer()
-                    Text(link.bluetooth).foregroundStyle(.secondary).lineLimit(1)
+                    Text(link.bluetooth).font(Tech.mono(13)).textCase(.uppercase).foregroundStyle(Tech.label).lineLimit(1)
                 }
                 Button {
                     link.scan()
@@ -27,7 +27,7 @@ struct CamerasView: View {
             }
 
             if link.cameras.isEmpty {
-                Section { Text("No cameras found yet.").foregroundStyle(.secondary) }
+                TechSection { Text("No cameras found yet.").foregroundStyle(Tech.label) }
             }
             ForEach(link.cameras) { cam in
                 CameraRow(cam: cam)
@@ -35,32 +35,33 @@ struct CamerasView: View {
 
             if link.cameras.contains(where: { $0.isReady }) {
                 Section {
-                    HStack(spacing: 10) {
+                    HStack(spacing: 8) {
                         Button { link.recordAll(start: true) } label: {
                             Label("Start all", systemImage: "record.circle").frame(maxWidth: .infinity)
                         }
-                        .primaryGlassButton(.red)
+                        .techButton(.red)
                         Button { link.recordAll(start: false) } label: {
                             Label("Stop all", systemImage: "stop.circle").frame(maxWidth: .infinity)
                         }
-                        .secondaryGlassButton()
+                        .techOutlineButton(Tech.label)
                     }
-                    .listRowBackground(Color.clear)
+                    .techBare()
                 }
             }
 
-            Section {
+            TechSection {
                 Toggle("Start and stop with the watch", isOn: $link.followWatch)
                 Toggle("Send GPS to DJI cameras", isOn: $link.sendGPS)
             } footer: {
                 Text("With the first one on, GAME ON-style starts work for the cameras too: starting a recording on the watch starts the connected cameras, ending it stops them (keep this app open or in the background). DJI cameras get the phone's GPS 10 times a second and put it in the video, as with DJI's own GPS remote.")
             }
 
-            Section {
+            TechSection {
                 DisclosureGroup("Bluetooth log (\(link.log.count))", isExpanded: $showLog) {
                     ScrollView {
                         Text(link.logText.isEmpty ? "Nothing yet." : link.logText)
                             .font(.system(size: 10, design: .monospaced))
+                            .foregroundStyle(Color.white.opacity(0.85))
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .textSelection(.enabled)
                     }
@@ -75,6 +76,7 @@ struct CamerasView: View {
                 Text("If something does not work, share this log – it shows every byte the camera sent and got.")
             }
         }
+        .techList()
         .navigationTitle("Action cameras")
         .onAppear { link.start() }
     }
@@ -85,46 +87,46 @@ private struct CameraRow: View {
     private let link = CameraLink.shared
 
     var body: some View {
-        Section {
+        TechSection(accent: cam.recording ? .red : (cam.isReady ? .green : Tech.dim)) {
             HStack(spacing: 12) {
                 Image(systemName: cam.brand == .dji ? "camera.fill" : "camera.aperture")
-                    .font(.title3)
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background { RoundedRectangle(cornerRadius: 11, style: .continuous).fill(cam.recording ? Color.red : Color.gray.opacity(0.5)) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(cam.name).font(.headline).lineLimit(1)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(cam.recording ? Color.black : Color.white.opacity(0.85))
+                    .frame(width: 42, height: 42)
+                    .background { ChamferShape(cut: 7).fill(cam.recording ? Color.red : Color.white.opacity(0.11)) }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(cam.name).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(1)
                     Text(tr(statusLine)).font(.caption).foregroundStyle(stateColor)
                     // (1.19.3) what the camera says: resolution, card time / space left, heat
                     if cam.isReady, !cardLine.isEmpty {
-                        Text(cardLine).font(.caption).foregroundStyle(cardLow ? Color.orange : Color.secondary)
+                        Text(cardLine).font(.caption).foregroundStyle(cardLow ? Tech.orange : Tech.label)
                     }
                     if cam.hot {
                         Label("Camera is hot", systemImage: "thermometer.high").font(.caption.weight(.semibold)).foregroundStyle(.red)
                     }
                 }
                 Spacer()
-                if let b = cam.battery { Label("\(b)%", systemImage: "battery.75").font(.caption).foregroundStyle(.secondary) }
+                if let b = cam.battery { Label("\(b)%", systemImage: "battery.75").font(Tech.mono(12, .semibold)).foregroundStyle(Tech.label) }
             }
             if let code = cam.pairingCode, cam.state == "pairing" {
                 Label("Allow the remote on the camera's screen (code \(code))", systemImage: "hand.tap")
-                    .font(.footnote).foregroundStyle(.orange)
+                    .font(.footnote).foregroundStyle(Tech.orange)
             }
             if cam.isReady {
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     Button { link.record(cam, start: !cam.recording) } label: {
                         Label(cam.recording ? "Stop" : "Record", systemImage: cam.recording ? "stop.fill" : "record.circle")
                             .frame(maxWidth: .infinity)
                     }
-                    .primaryGlassButton(cam.recording ? .gray : .red)
+                    .techButton(cam.recording ? Tech.label : .red)
                     if cam.brand == .gopro {
                         Button { link.hilight(cam) } label: {
                             Label("HiLight", systemImage: "star.fill").frame(maxWidth: .infinity)
                         }
-                        .secondaryGlassButton()
+                        .techOutlineButton(.yellow)
                     }
                 }
-                .listRowBackground(Color.clear)
+                .techBare()
                 Button("Disconnect", role: .destructive) { link.disconnect(cam) }
             } else if cam.state != "connecting" && cam.state != "pairing" {
                 Button("Connect") { link.connect(cam) }
@@ -175,8 +177,8 @@ private struct CameraRow: View {
     private var stateColor: Color {
         switch cam.state {
         case "ready": return cam.recording ? .red : .green
-        case "failed": return .orange
-        default: return .secondary
+        case "failed": return Tech.orange
+        default: return Tech.label
         }
     }
 }

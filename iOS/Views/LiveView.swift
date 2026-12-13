@@ -12,7 +12,7 @@ struct LiveView: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
             ScrollView {
-                VStack(spacing: 14) {
+                VStack(spacing: 10) {
                     header(ctx.date)
                     heartCard(ctx.date)
                     statGrid(ctx.date)
@@ -20,9 +20,9 @@ struct LiveView: View {
                     phoneCard
                     if !live.isLive(at: ctx.date) { offlineNote(ctx.date) }
                 }
-                .padding()
+                .padding(Tech.gutter)
             }
-            .background(Color(.systemGroupedBackground))
+            .techPage()
         }
         .navigationTitle("Live")
         .navigationBarTitleDisplayMode(.inline)
@@ -43,23 +43,27 @@ struct LiveView: View {
 
     private func header(_ now: Date) -> some View {
         HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(live.name.isEmpty ? "Waiting for the watch…" : live.name).font(.headline).lineLimit(1)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(live.name.isEmpty ? "Waiting for the watch…" : live.name)
+                    .font(.system(size: 18, weight: .heavy)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
                 HStack(spacing: 6) {
-                    Circle().fill(live.isLive(at: now) ? (live.paused ? Color.orange : Color.red) : Color.gray)
-                        .frame(width: 8, height: 8)
+                    let led = live.isLive(at: now) ? (live.paused ? Tech.orange : Color.red) : Tech.dim
+                    Rectangle().fill(led)
+                        .frame(width: 7, height: 7)
+                        .shadow(color: live.isLive(at: now) ? led : .clear, radius: 3)
                     Text(live.ended ? "Ended" : live.isLive(at: now) ? (live.paused ? "Paused" : "Recording") : "Not connected")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(Tech.mono(12, .semibold)).textCase(.uppercase)
+                        .foregroundStyle(live.isLive(at: now) ? led : Tech.label)
                 }
             }
             Spacer()
             if let s = live.start {
                 Text(Fmt.duration(now.timeIntervalSince(s)))
-                    .font(.system(.title, design: .rounded).weight(.semibold).monospacedDigit())
+                    .font(Tech.mono(28, .heavy)).foregroundStyle(.white)
             }
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(.secondarySystemGroupedBackground)))
+        .padding(.leading, 17).padding(.trailing, 14).padding(.vertical, 14)
+        .techCard(live.isLive(at: now) ? (live.paused ? Tech.orange : Color.red) : Tech.dim, cut: 12)
     }
 
     private func heartCard(_ now: Date) -> some View {
@@ -69,15 +73,15 @@ struct LiveView: View {
                 Image(systemName: "heart.fill").foregroundStyle(color)
                     .symbolEffect(.pulse, isActive: live.isLive(at: now))
                 Text(live.bpm > 0 ? "\(Int(live.bpm))" : "--")
-                    .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(Tech.mono(56, .heavy))
                     .foregroundStyle(color)
                     .contentTransition(.numericText())
-                Text("bpm").font(.title3).foregroundStyle(.secondary)
+                Text("bpm").font(Tech.mono(15, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(HRZones.name(live.zone)).font(.subheadline.weight(.semibold)).foregroundStyle(color)
+                    Text(HRZones.name(live.zone)).font(Tech.mono(14, .bold)).textCase(.uppercase).foregroundStyle(color)
                     if let t = live.bpmTime {
-                        Text("\(Int(max(0, now.timeIntervalSince(t)))) s ago").font(.caption2).foregroundStyle(.secondary)
+                        Text("\(Int(max(0, now.timeIntervalSince(t)))) s ago").font(.caption).foregroundStyle(Tech.label)
                     }
                 }
             }
@@ -108,21 +112,21 @@ struct LiveView: View {
                     Spacer()
                     miniStat("High", live.topHR.map { "\(Int($0))" } ?? "--")
                     Spacer()
-                    Text("last 15 min").font(.caption2).foregroundStyle(.secondary)
+                    Text("last 15 min").font(Tech.mono(11)).textCase(.uppercase).foregroundStyle(Tech.label)
                 }
             } else {
-                Text("The heart-rate line appears after the first readings.").font(.caption).foregroundStyle(.secondary)
+                Text("The heart-rate line appears after the first readings.").font(.caption).foregroundStyle(Tech.label)
             }
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(.secondarySystemGroupedBackground)))
+        .padding(.leading, 17).padding(.trailing, 14).padding(.vertical, 14)
+        .techCard(color, cut: 12)
     }
 
     private func statGrid(_ now: Date) -> some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
             tile("flag.checkered", live.inRound ? "Round \(live.round)" : (live.round > 0 ? "Between rounds" : "No round yet"),
                  live.inRound ? (live.roundStart.map { Fmt.duration(now.timeIntervalSince($0)) } ?? "--") : "\(live.round) played",
-                 live.inRound ? .green : .secondary)
+                 live.inRound ? .green : Tech.label)
             tile("scope", "Wrist shots", live.inRound ? "\(live.roundShots) / \(live.shots)" : "\(live.shots)", .red)
             tile("flame.fill", "Energy", "\(Int(live.kcal)) kcal", .orange)
             tile("figure.walk", "Distance", Fmt.km(live.distance), .cyan)
@@ -142,7 +146,7 @@ struct LiveView: View {
                    case ..<0.63: return "battery.50percent"; case ..<0.88: return "battery.75percent"; default: return "battery.100percent" }
     }
     private var batteryColor: Color {
-        guard let b = live.watchBattery else { return .secondary }
+        guard let b = live.watchBattery else { return Tech.label }
         return b < 0.2 ? .red : (b < 0.4 ? .yellow : .green)
     }
 
@@ -203,9 +207,9 @@ struct LiveView: View {
                 let age = Date().timeIntervalSince(f)
                 if age > 20 {
                     Text("Watch route \(Int(age / 60) > 0 ? "\(Int(age / 60)) min" : "\(Int(age)) s") old")
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 8).padding(.vertical, 4)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .font(.caption.weight(.semibold)).foregroundStyle(.white)
+                        .padding(.horizontal, 10).padding(.vertical, 5)
+                        .techChip(Tech.orange)
                         .padding(8)
                 }
             }
@@ -217,16 +221,14 @@ struct LiveView: View {
                     followLast()
                 } label: {
                     Label("Follow", systemImage: "location.fill")
-                        .font(.footnote.bold())
-                        .padding(.horizontal, 12).padding(.vertical, 8)
-                        .background(.ultraThinMaterial, in: Capsule())
                 }
-                .buttonStyle(.plain)
+                .techButton(compact: true)
                 .padding(10)
             }
         }
         .frame(height: 240)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .clipShape(ChamferShape(cut: 12))
+        .overlay { ChamferShape(cut: 12).stroke(Color.white.opacity(0.14), lineWidth: 1) }
     }
 
     private var phoneCard: some View {
@@ -234,35 +236,35 @@ struct LiveView: View {
             Image(systemName: "location.north.line.fill")
                 .font(.title2)
                 .rotationEffect(.degrees(recorder.liveHeading ?? 0))
-                .foregroundStyle(recorder.isRecording ? .blue : .secondary)
+                .foregroundStyle(recorder.isRecording ? Tech.orange : Tech.label)
                 .frame(width: 36)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("iPhone compass").font(.subheadline.weight(.semibold))
+            VStack(alignment: .leading, spacing: 3) {
+                Text("iPhone compass").font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
                 if recorder.isRecording {
                     Text(recorder.liveHeading.map { "Facing \(Int($0))° · \(recorder.calibration)" } ?? "Starting…")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Tech.label)
                 } else {
                     Text("Not recording – turn on “Record with the watch” to save the facing direction too.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Tech.label)
                 }
             }
             Spacer()
         }
-        .padding()
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(.secondarySystemGroupedBackground)))
+        .padding(.leading, 15).padding(.trailing, 14).padding(.vertical, 13)
+        .techCard(recorder.isRecording ? Tech.orange : Tech.dim)
     }
 
     private func offlineNote(_ now: Date) -> some View {
         Text(live.ended ? "The game has ended. It appears in the list when the watch sends it."
              : "Start Airsoft on the watch. Live data comes while this screen is open and the watch is near the phone.")
-            .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-            .padding(.horizontal)
+            .font(.footnote).foregroundStyle(Tech.label).multilineTextAlignment(.center)
+            .padding(.horizontal).padding(.top, 4)
     }
 
     // MARK: helpers
 
     private var gpsColor: Color {
-        guard let a = live.gpsAccuracy else { return .secondary }
+        guard let a = live.gpsAccuracy else { return Tech.label }
         return a <= 10 ? .green : a <= 25 ? .yellow : .orange
     }
 
@@ -276,21 +278,25 @@ struct LiveView: View {
     }
 
     private func miniStat(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(tr(label)).font(.caption2).foregroundStyle(.secondary)
-            Text(tr(value)).font(.subheadline.weight(.semibold).monospacedDigit())
+        VStack(alignment: .leading, spacing: 1) {
+            Text(tr(label)).font(Tech.mono(10.5, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
+            Text(tr(value)).font(Tech.mono(16, .bold)).foregroundStyle(.white)
         }
     }
 
     private func tile(_ icon: String, _ title: String, _ value: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label(title, systemImage: icon).font(.caption).foregroundStyle(color).lineLimit(1)
-            Text(tr(value)).font(.system(.title3, design: .rounded).weight(.semibold).monospacedDigit())
-                .lineLimit(1).minimumScaleFactor(0.6)
+            HStack(spacing: 5) {
+                Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(color).frame(height: 15)
+                Text(title).font(Tech.mono(11, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)   // as before: not looked up
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            Text(tr(value)).font(Tech.mono(19, .bold)).foregroundStyle(.white)
+                .lineLimit(1).minimumScaleFactor(0.5)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemGroupedBackground)))
+        .padding(.leading, 14).padding(.trailing, 10).padding(.vertical, 11)
+        .techCard(color == Tech.label ? Tech.dim : color, cut: 8)
     }
 }
 
@@ -305,16 +311,16 @@ struct LiveBanner: View {
                     .font(.title2)
                     .foregroundStyle(PhoneColors.zone(live.zone))
                     .symbolEffect(.pulse, isActive: live.isLive(at: ctx.date))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(live.name).font(.headline).lineLimit(1)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(live.name).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(1)
                     Text(live.isLive(at: ctx.date) ? "Recording now – tap for live view" : "Watch not connected")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Tech.label)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 0) {
-                    Text(live.bpm > 0 ? "\(Int(live.bpm))" : "--").font(.system(.title2, design: .rounded).weight(.bold).monospacedDigit())
+                    Text(live.bpm > 0 ? "\(Int(live.bpm))" : "--").font(Tech.mono(22, .heavy)).foregroundStyle(.white)
                     if let s = live.start {
-                        Text(Fmt.duration(ctx.date.timeIntervalSince(s))).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        Text(Fmt.duration(ctx.date.timeIntervalSince(s))).font(Tech.mono(12, .semibold)).foregroundStyle(Tech.label)
                     }
                 }
             }

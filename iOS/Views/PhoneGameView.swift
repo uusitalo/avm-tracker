@@ -16,7 +16,10 @@ struct PhoneGameView: View {
             Group {
                 if game.running { running } else { ready }
             }
-            .padding()
+            .padding(Tech.gutter)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background { TechBackground() }
+            .environment(\.colorScheme, .dark)
             .navigationTitle(game.running ? game.name : "Game on iPhone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -30,38 +33,45 @@ struct PhoneGameView: View {
                 Button("End and save", role: .destructive) { game.end(); dismiss() }
             }
         }
+        .tint(Tech.orange)
         .interactiveDismissDisabled(game.running)
     }
 
     // MARK: before
 
     private var ready: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: 14) {
             Text("For players without an Apple Watch. The iPhone records the route and which way you face; heart rate comes from a Garmin watch with Broadcast Heart Rate on, or a chest strap.")
-                .font(.callout).foregroundStyle(.secondary)
-            TextField("Name (optional)", text: $name).textFieldStyle(.roundedBorder)
+                .font(.callout).foregroundStyle(Tech.label)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            TextField("Name (optional)", text: $name)
+                .font(.system(size: 17, weight: .semibold))
+                .padding(.leading, 17).padding(.trailing, 14).padding(.vertical, 14)
+                .techCard(Tech.orange)
             Button { showSensor = true } label: {
                 HStack {
                     Image(systemName: "heart.fill").foregroundStyle(.red)
-                    Text(sensor.rememberedName ?? "Choose heart-rate sensor")
+                    Text(sensor.rememberedName ?? "Choose heart-rate sensor").font(.system(size: 16, weight: .semibold))
                     Spacer()
-                    Text(sensor.connectedName == nil ? "" : "connected").foregroundStyle(.green).font(.footnote)
-                    Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                    Text(sensor.connectedName == nil ? "" : "connected").font(Tech.mono(12, .semibold)).textCase(.uppercase).foregroundStyle(.green)
+                    Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Tech.dim)
                 }
-                .padding().background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                .foregroundStyle(.white)
+                .padding(.leading, 17).padding(.trailing, 14).padding(.vertical, 14)
+                .techCard(.red)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(TechPress())
             if TeamShare.shared.isOn {
-                Label("Team map on – code \(TeamShare.shared.code)", systemImage: "person.3.fill").font(.footnote).foregroundStyle(.secondary)
+                Label("Team map on – code \(TeamShare.shared.code)", systemImage: "person.3.fill").font(.footnote).foregroundStyle(Tech.label)
             }
             Spacer()
             Button { game.begin(name: name) } label: {
-                Text("Start recording").font(.title2.bold()).frame(maxWidth: .infinity).padding(.vertical, 18)
+                Text("Start recording").font(.system(size: 22, weight: .heavy)).frame(maxWidth: .infinity).padding(.vertical, 10)
             }
-            .buttonStyle(.borderedProminent).tint(.green)
+            .techButton(.green)
             .disabled(PhoneRecorder.shared.isRecording)
             if PhoneRecorder.shared.isRecording {
-                Text("The iPhone is already recording with your Apple Watch.").font(.footnote).foregroundStyle(.orange)
+                Text("The iPhone is already recording with your Apple Watch.").font(.footnote).foregroundStyle(Tech.orange)
             }
         }
     }
@@ -70,34 +80,38 @@ struct PhoneGameView: View {
 
     private var running: some View {
         TimelineView(.periodic(from: .now, by: 1)) { ctx in
-            VStack(spacing: 16) {
+            VStack(spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     if let s = game.start {
-                        Text(Self.clock(ctx.date.timeIntervalSince(s))).font(.system(size: 44, weight: .bold, design: .rounded)).monospacedDigit()
+                        Text(Self.clock(ctx.date.timeIntervalSince(s))).font(Tech.mono(44, .heavy)).foregroundStyle(.white)
+                            .lineLimit(1).minimumScaleFactor(0.6)
                     }
                     Spacer()
                     if let b = sensor.bpm, let t = sensor.bpmTime, ctx.date.timeIntervalSince(t) < 15 {
-                        Label("\(Int(b))", systemImage: "heart.fill").font(.title.bold()).foregroundStyle(.red).monospacedDigit()
+                        Label("\(Int(b))", systemImage: "heart.fill").font(Tech.mono(30, .heavy)).foregroundStyle(.red)
                     } else {
-                        Label("–", systemImage: "heart.slash").font(.title2).foregroundStyle(.secondary)
+                        Label("–", systemImage: "heart.slash").font(.title2).foregroundStyle(Tech.label)
                     }
                 }
-                Text(tr(sensor.status)).font(.footnote).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .trailing)
+                Text(tr(sensor.status)).font(.footnote).foregroundStyle(Tech.label).frame(maxWidth: .infinity, alignment: .trailing)
 
                 Button { game.roundCall(start: !game.inRound) } label: {
                     VStack(spacing: 4) {
-                        Text(game.inRound ? "GAME OVER" : "GAME ON").font(.system(size: 34, weight: .heavy))
+                        Text(game.inRound ? "GAME OVER" : "GAME ON").font(.system(size: 34, weight: .heavy)).tracking(1)
                         if game.inRound, let rs = game.roundStart {
-                            Text("Round \(game.round) · \(Self.clock(ctx.date.timeIntervalSince(rs)))").font(.headline).monospacedDigit()
+                            Text("Round \(game.round) · \(Self.clock(ctx.date.timeIntervalSince(rs)))").font(Tech.mono(16, .bold)).textCase(.uppercase)
                         } else {
-                            Text(game.round == 0 ? "Tap when the round starts" : "Between rounds").font(.headline)
+                            Text(game.round == 0 ? "Tap when the round starts" : "Between rounds").font(Tech.mono(14, .bold)).textCase(.uppercase)
+                                .lineLimit(1).minimumScaleFactor(0.6)
                         }
                     }
-                    .frame(maxWidth: .infinity).padding(.vertical, 26)
+                    .foregroundStyle(.black)
+                    .frame(maxWidth: .infinity).padding(.vertical, 26).padding(.horizontal, 12)
+                    .background { TechHero(color: game.inRound ? .red : .green, cut: 14) }
                 }
-                .buttonStyle(.borderedProminent).tint(game.inRound ? .red : .green)
+                .buttonStyle(TechPress())
 
-                Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                     GridRow {
                         markButton("highlight", "Highlight", "star.fill", .yellow)
                         markButton("kill", "Kill", "scope", .orange)
@@ -108,40 +122,45 @@ struct PhoneGameView: View {
                     }
                 }
                 if team.running {
-                    Label(team.status, systemImage: "person.3.fill").font(.footnote).foregroundStyle(.secondary)
+                    Label(team.status, systemImage: "person.3.fill").font(.footnote).foregroundStyle(Tech.label)
                     // (1.33.0) ping the team, and the teammates' latest call
                     HStack(spacing: 8) {
                         ForEach(PingKind.atMe) { k in pingButton(k.rawValue, k.title, k.symbol, k.color) }
                     }
                     Button { showTeamMap = true } label: {
-                        Label("Team map – mark enemy", systemImage: "map.fill").font(.headline)
-                            .frame(maxWidth: .infinity).padding(.vertical, 6)
+                        Label("Team map – mark enemy", systemImage: "map.fill")
+                            .frame(maxWidth: .infinity).padding(.vertical, 2)
                     }
-                    .buttonStyle(.bordered).tint(.purple)
+                    .techOutlineButton(.purple)
                     if let p = team.pings.first {
                         Label("\(p.name): \(String(localized: String.LocalizationValue(Self.pingTitle(p.kind)))) · \(Int(ctx.date.timeIntervalSince(p.at))) s",
                               systemImage: "dot.radiowaves.left.and.right")
-                            .font(.subheadline.bold()).foregroundStyle(.orange)
+                            .font(.subheadline.bold()).foregroundStyle(Tech.orange)
                     }
                 }
                 Spacer()
                 Button(role: .destructive) { confirmEnd = true } label: {
-                    Text("End game").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 12)
+                    Text("End game").frame(maxWidth: .infinity).padding(.vertical, 2)
                 }
-                .buttonStyle(.bordered)
+                .techOutlineButton(.red)
             }
         }
     }
 
     private func markButton(_ type: String, _ title: String, _ icon: String, _ color: Color) -> some View {
         Button { game.mark(type) } label: {
-            VStack(spacing: 4) {
-                Image(systemName: icon).font(.title2)
-                Text("\(title) \(game.markers[type] ?? 0)").font(.headline).monospacedDigit()
+            HStack(spacing: 10) {
+                Image(systemName: icon).font(.system(size: 22, weight: .bold)).foregroundStyle(color).frame(width: 30)
+                Text(title).font(.system(size: 16, weight: .heavy)).textCase(.uppercase).foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Spacer(minLength: 0)
+                Text("\(game.markers[type] ?? 0)").font(Tech.mono(24, .heavy)).foregroundStyle(color)
             }
-            .frame(maxWidth: .infinity).padding(.vertical, 16)
+            .padding(.leading, 15).padding(.trailing, 12)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .techCard(color, cut: 10)
         }
-        .buttonStyle(.bordered).tint(color)
+        .buttonStyle(TechPress())
     }
 
     private func pingButton(_ kind: String, _ title: LocalizedStringKey, _ icon: String, _ color: Color) -> some View {
@@ -149,13 +168,15 @@ struct PhoneGameView: View {
             TeamShare.shared.ping(kind)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
         } label: {
-            VStack(spacing: 2) {
-                Image(systemName: icon)
-                Text(title).font(.caption.bold()).lineLimit(1).minimumScaleFactor(0.7)
+            VStack(spacing: 3) {
+                Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(color)
+                Text(title).font(.system(size: 11.5, weight: .heavy)).textCase(.uppercase).foregroundStyle(.white)
+                    .lineLimit(1).minimumScaleFactor(0.6)
             }
-            .frame(maxWidth: .infinity).padding(.vertical, 8)
+            .frame(maxWidth: .infinity).padding(.vertical, 9).padding(.horizontal, 4)
+            .techCard(color, cut: 7)
         }
-        .buttonStyle(.bordered).tint(color)
+        .buttonStyle(TechPress())
     }
 
     static func pingTitle(_ kind: String) -> String {
@@ -182,15 +203,15 @@ struct HeartSensorView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
+                TechSection(accent: .red) {
                     Text("Garmin (fēnix, epix, Forerunner, Venu…): hold the middle-left button › Watch Settings › Health & Wellness › Wrist Heart Rate › Broadcast Heart Rate. A chest strap: just put it on. Then tap Look for sensors.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(Tech.label)
                     Button(sensor.scanning ? "Looking…" : "Look for sensors") { sensor.scan() }.disabled(sensor.scanning)
                     LabeledContent("Now", value: sensor.status)
                     if let b = sensor.bpm { LabeledContent("Heart rate", value: "\(Int(b)) bpm") }
                 }
                 if !sensor.found.isEmpty {
-                    Section("Found") {
+                    TechSection("Found") {
                         ForEach(sensor.found) { f in
                             Button { sensor.choose(f) } label: {
                                 HStack {
@@ -203,13 +224,15 @@ struct HeartSensorView: View {
                     }
                 }
                 if sensor.rememberedName != nil {
-                    Section { Button("Forget \(sensor.rememberedName ?? "sensor")", role: .destructive) { sensor.forget() } }
+                    TechSection { Button("Forget \(sensor.rememberedName ?? "sensor")", role: .destructive) { sensor.forget() } }
                 }
             }
+            .techList()
             .navigationTitle("Heart-rate sensor")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .onAppear { if sensor.rememberedName != nil && sensor.connectedName == nil { sensor.connect() } }
         }
+        .tint(Tech.orange)
     }
 }

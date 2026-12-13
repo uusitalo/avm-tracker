@@ -25,6 +25,7 @@ enum WatchSettings {
         static let activeGun = "activeGunID"
         static let roundMinutes = "roundTimerMinutes"  // (1.19.0) 0 = no timer when GAME ON starts a round
         static let cameraHighlight = "cameraHighlight" // (1.19.0) Highlight also marks the action cameras
+        static let startCountdown = "startCountdown"   // (1.35.4) GAME ON counts 1 · 2 · 3 · ARM:ed before the round starts
     }
 
     static func registerDefaults() {
@@ -47,6 +48,7 @@ enum WatchSettings {
             Keys.micShots: true,
             Keys.roundMinutes: 0,
             Keys.cameraHighlight: true,
+            Keys.startCountdown: true,
         ])
     }
 
@@ -73,6 +75,7 @@ enum WatchSettings {
     static var micShots: Bool { UserDefaults.standard.bool(forKey: Keys.micShots) }
     static var roundMinutes: Int { max(0, UserDefaults.standard.integer(forKey: Keys.roundMinutes)) }
     static var cameraHighlight: Bool { UserDefaults.standard.bool(forKey: Keys.cameraHighlight) }
+    static var startCountdown: Bool { UserDefaults.standard.bool(forKey: Keys.startCountdown) }
     /// (1.19.0) The guns the watch learned, newest last.
     static var guns: [GunProfile] {
         get { UserDefaults.standard.data(forKey: Keys.guns).flatMap { try? JSONDecoder().decode([GunProfile].self, from: $0) } ?? [] }

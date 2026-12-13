@@ -140,7 +140,7 @@ struct StatChip: View {
         .padding(.horizontal, 7)
         .padding(.vertical, 4)
         .frame(maxWidth: .infinity)
-        .background { Capsule().fill(Color.white.opacity(0.12)) }
+        .background { ChamferShape(cut: 4).fill(Color.white.opacity(0.12)) }
     }
 }
 
@@ -157,8 +157,8 @@ struct RoundControl: View {
                 Image(systemName: icon)
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(color)
-                    .frame(width: 54, height: 54)
-                    .glassTile(Circle(), fallback: color.opacity(0.22))
+                    .frame(width: 50, height: 46)
+                    .background { TechPlate(accent: color, cut: 8) }
                 Text(tr(title)).font(.caption2).foregroundStyle(.secondary)
             }
         }
@@ -392,9 +392,9 @@ struct StopCountdownOverlay: View {
             ZStack {
                 Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()
                 VStack(spacing: 2) {
-                    Text(tr(stop.title)).font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(.secondary)
+                    Text(tr(stop.title)).font(Tech.mono(13, .heavy)).textCase(.uppercase).foregroundStyle(.secondary)
                     Text("\(n)")
-                        .font(.system(size: 84, weight: .heavy, design: .rounded))
+                        .font(Tech.mono(84, .heavy))
                         .monospacedDigit()
                         .foregroundStyle(.red)
                         .contentTransition(.numericText(countsDown: true))
@@ -408,6 +408,110 @@ struct StopCountdownOverlay: View {
                 }
             }
             .allowsHitTesting(stop.cancellable)
+            .transition(.opacity)
+        }
+    }
+}
+
+// MARK: - (1.35.4) GAME ON: 1 · 2 · 3 · ARM:ed
+
+/// Counts 1, 2, 3 big on the screen when a round is started with GAME ON, then shows the ARM logo ("ARM:ed") as the
+/// round begins. A tap during the count cancels it. Settings › Game › Start countdown turns it off.
+final class ArmCountdown: ObservableObject {
+    static let shared = ArmCountdown()
+    /// 1, 2, 3 while counting; 4 = armed (the round has started)
+    @Published var step: Int?
+    private var task: Task<Void, Never>?
+
+    @MainActor func run(then start: @escaping () -> Void) {
+        guard WatchSettings.startCountdown else { start(); return }
+        guard step == nil else { return }          // already counting
+        task = Task { @MainActor in
+            for n in 1...3 {
+                withAnimation(.easeOut(duration: 0.15)) { self.step = n }
+                WKInterfaceDevice.current().play(.click)
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                if Task.isCancelled { return }
+            }
+            start()                                  // the round starts exactly when the screen says ARM:ed
+            withAnimation(.spring(duration: 0.3)) { self.step = 4 }
+            try? await Task.sleep(nanoseconds: 1_300_000_000)
+            withAnimation(.easeIn(duration: 0.25)) { self.step = nil }
+            self.task = nil
+        }
+    }
+
+    @MainActor func cancel() {
+        guard let s = step, s < 4 else { return }   // once armed the round is on
+        task?.cancel()
+        task = nil
+        step = nil
+        WKInterfaceDevice.current().play(.failure)
+    }
+}
+
+/// (1.35.4) Airsoft Rental Matriarkka's look: its cyan, and the open bracket frame of its logo.
+enum ArmLook {
+    static let cyan = Color(red: 0, green: 1, blue: 1)
+}
+
+/// The frame of the ARM logo: a line along the top and down the left, another along the bottom and up the right,
+/// open at the top-right and bottom-left corners.
+struct ArmFrame: Shape {
+    var gap: CGFloat = 9
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX, y: r.maxY - gap))
+        p.addLine(to: CGPoint(x: r.minX, y: r.minY))
+        p.addLine(to: CGPoint(x: r.maxX - gap, y: r.minY))
+        p.move(to: CGPoint(x: r.maxX, y: r.minY + gap))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX + gap, y: r.maxY))
+        return p
+    }
+}
+
+struct ArmCountdownOverlay: View {
+    @ObservedObject private var arm = ArmCountdown.shared
+    private let cyan = ArmLook.cyan
+
+    var body: some View {
+        if let n = arm.step {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                if n < 4 {
+                    VStack(spacing: 0) {
+                        Text("GAME ON").font(Tech.mono(12, .heavy)).foregroundStyle(Tech.dim)
+                        Text("\(n)")
+                            .font(Tech.mono(92, .heavy)).monospacedDigit()
+                            .foregroundStyle(Tech.orange)
+                            .contentTransition(.numericText())
+                            .id(n)
+                            .transition(.scale(scale: 1.5).combined(with: .opacity))
+                        HStack(spacing: 5) {
+                            ForEach(1...3, id: \.self) { i in
+                                ChamferShape(cut: 2).fill(i <= n ? Tech.orange : Color.white.opacity(0.15)).frame(width: 26, height: 6)
+                            }
+                        }
+                        Text("Tap to cancel").font(.caption2).foregroundStyle(.secondary).padding(.top, 8)
+                    }
+                } else {
+                    VStack(spacing: 6) {
+                        HStack(alignment: .lastTextBaseline, spacing: 2) {
+                            Image("ARMLogo").resizable().scaledToFit().frame(width: 96)
+                                .alignmentGuide(.lastTextBaseline) { d in d[.bottom] - d.height * 0.2 }
+                            Text(verbatim: ":ed").font(.system(size: 30, weight: .heavy)).foregroundStyle(cyan)
+                        }
+                        .shadow(color: cyan.opacity(0.55), radius: 10)
+                        Text("GAME ON").font(Tech.mono(13, .heavy)).foregroundStyle(.green)
+                    }
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Armed. Game on.")
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { arm.cancel() }
             .transition(.opacity)
         }
     }
@@ -430,8 +534,12 @@ struct DoubleTapHighlight: ViewModifier {
                 guard action != "off", manager.phase == .running || manager.phase == .paused else { return }
                 if action == "big" {
                     if manager.activity.isAirsoft && !manager.inRound {
-                        manager.toggleRound()
-                        show("play.fill", .green)
+                        if WatchSettings.startCountdown {
+                            ArmCountdown.shared.run { manager.toggleRound() }      // (1.35.4) 1 · 2 · 3 · ARM:ed
+                        } else {
+                            manager.toggleRound()
+                            show("play.fill", .green)
+                        }
                     } else {
                         let q = manager.activity == .fishing ? MarkerType.fish : (MarkerType(rawValue: quick) ?? .highlight)
                         manager.mark(q, by: "screen-double-tap")
@@ -535,6 +643,15 @@ extension View {
 }
 
 /// "// UNIT" style section header.
+extension Color {
+    /// (1.35.4) true when white text reads better than black on this colour (dark red, navy, dark green…)
+    var isDarkPlate: Bool {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a) else { return false }
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.30
+    }
+}
+
 struct TechHeader: View {
     let text: LocalizedStringKey
     init(_ text: LocalizedStringKey) { self.text = text }

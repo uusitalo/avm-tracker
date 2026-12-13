@@ -4,6 +4,21 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.4 – 2026-12-13
+
+- **GAME ON counts you in:** starting a round now counts *1 · 2 · 3* big on the watch and then shows the ARM logo – *ARM:ed* – as the round starts. Tap during the count to cancel. Turn it off in the watch's Settings › Game › *Start countdown*.
+- **New watch theme *Tech*, now the default:** graphite and orange like the menus – the clock, your heart-rate zones, and heart rate and distance on angled plates. If you never chose a theme you get Tech; if you picked one (Glass, Tactical…) it stays.
+- **New watch theme *Matriarkka ARM*:** black and ARM's cyan, the ARM logo beside the clock, cards in the logo's bracket frame and a cyan GAME ON.
+- **Night ring fixes:** the big button's text is white on dark red again (it was black and hard to read), and GAME ON is dim red instead of bright green, to save your night vision.
+- **Big button with a team colour:** icon and text now always have the same colour – white on dark colours, black on bright ones.
+- **The rest of the watch in the new look:** team switcher, round history, controls (Pause / End / Lock, round timer, cameras), camera and teammate alerts, the summary after a game and the hold-to-end countdown are now angled plates with instrument-style numbers.
+- **Watch face complication:** shows the app's GPS pin instead of the old crosshair, with instrument-style text.
+- **iPhone in the new look:** the game list, game details, stats, live, cameras, import, team games and settings now match the menu page – dark graphite, angled plates, orange accents.
+- **Apple TV (AVM Live):** new icon and top-shelf picture with the GPS pin.
+- **Finnish:** about 45 texts that were still in English are translated, including the theme names and descriptions.
+- **Behind the scenes:** the notes testers see in TestFlight no longer include web-page or tooling items; uploads send the build to Apple's beta review before adding it to the Friends group.
+- **Web page:** new watch pictures (Tech, the start count, ARM:ed, controls, all themes including Matriarkka ARM).
+
 ## 1.35.3 – 2026-12-11
 
 - **New app icon:** a big orange GPS pin on graphite, with the AVM house and heartbeat inside its head. Same icon on the iPhone, the watch and the small logo inside the apps.

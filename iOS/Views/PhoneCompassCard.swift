@@ -11,13 +11,18 @@ struct PhoneCompassCard: View {
             HStack(spacing: 10) {
                 Image(systemName: recorder.isRecording ? "location.north.circle.fill" : "location.north.circle")
                     .font(.title2)
-                    .foregroundStyle(recorder.isRecording ? Color.yellow : Color.secondary)
+                    .foregroundStyle(recorder.isRecording ? Tech.orange : Tech.label)
                     .rotationEffect(.degrees(recorder.liveHeading ?? 0))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("iPhone compass").font(.headline)
-                    Text(tr(statusLine)).font(.caption).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("iPhone compass").font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                    // Full size whenever it fits; made smaller only when it truly does not (a long linked name).
+                    ViewThatFits(in: .horizontal) {
+                        status.fixedSize()
+                        status.minimumScaleFactor(0.7)
+                    }
                 }
-                Spacer()
+                .layoutPriority(1)       // the words get the room before the spacer does
+                Spacer(minLength: 0)
                 Button(recorder.isRecording ? "Stop" : "Start") {
                     if recorder.isRecording {
                         recorder.stop()
@@ -26,18 +31,18 @@ struct PhoneCompassCard: View {
                         recorder.start()
                     }
                 }
-                .primaryGlassButton(recorder.isRecording ? Color.red : Color.yellow)
+                .techButton(recorder.isRecording ? Color.red : Tech.orange, compact: true)
             }
 
             if recorder.isRecording {
                 HStack {
                     if let h = recorder.liveHeading {
-                        Text(String(format: "%03.0f°", h)).font(.title3.monospacedDigit().bold())
+                        Text(String(format: "%03.0f°", h)).font(Tech.mono(20, .heavy)).foregroundStyle(.white)
                     }
-                    Text(tr(recorder.calibration)).font(.caption).foregroundStyle(.secondary)
+                    Text(tr(recorder.calibration)).font(.caption).foregroundStyle(Tech.label)
                     Spacer()
                     if let since = recorder.startedAt {
-                        Text(since, style: .timer).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                        Text(since, style: .timer).font(Tech.mono(13, .semibold)).foregroundStyle(Tech.label)
                     }
                 }
             } else if withWatch && recorder.authorization != .authorizedAlways {
@@ -50,10 +55,17 @@ struct PhoneCompassCard: View {
             }
 
             Text("Phone upright in a chest pouch = best. Its forward direction is learned from your walking, so any way round works.")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+                .font(.caption)
+                .foregroundStyle(Tech.label)
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 2)
+        .techRows(recorder.isRecording ? Tech.orange : Tech.dim)
+    }
+
+    private var status: some View {
+        Text(tr(statusLine)).font(Tech.mono(11.5)).textCase(.uppercase)
+            .foregroundStyle(recorder.isRecording ? Tech.orange : Tech.label)
+            .lineLimit(1)
     }
 
     private var statusLine: String {

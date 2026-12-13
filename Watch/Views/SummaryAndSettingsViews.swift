@@ -97,7 +97,7 @@ struct SummaryView: View {
                 if i > 0 { Rectangle().fill(.white.opacity(0.15)).frame(width: 1, height: 38) }
                 VStack(spacing: 0) {
                     Image(systemName: h.icon).font(.system(size: 13, weight: .bold)).foregroundStyle(h.color)
-                    Text(h.value).font(.system(size: 28, weight: .black, design: .rounded)).monospacedDigit()
+                    Text(h.value).font(Tech.mono(26, .heavy)).monospacedDigit()
                         .lineLimit(1).minimumScaleFactor(0.5)
                         .padding(.horizontal, 3)
                     Text(tr(h.label)).font(.system(size: 9, weight: .bold)).textCase(.uppercase)
@@ -107,7 +107,7 @@ struct SummaryView: View {
             }
         }
         .padding(.vertical, 6)
-        .background { RoundedRectangle(cornerRadius: 16, style: .continuous).fill(.white.opacity(0.09)) }
+        .background { TechPlate(cut: 9) }
     }
 
     private func factGrid(_ s: SessionSummary) -> some View {
@@ -151,7 +151,7 @@ struct SummaryView: View {
             }
         }
         .padding(8)
-        .background { RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.white.opacity(0.08)) }
+        .background { TechPlate(cut: 8) }
     }
 
     @ViewBuilder private var sendStatus: some View {
@@ -213,7 +213,7 @@ struct CompactStepper: View {
             Image(systemName: symbol)
                 .font(.system(size: 13, weight: .bold))
                 .frame(width: 32, height: 30)
-                .background { RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color.white.opacity(0.14)) }
+                .background { ChamferShape(cut: 4).fill(Color.white.opacity(0.14)) }
         }
         .buttonStyle(.plain)
     }
@@ -238,7 +238,8 @@ struct WatchSettingsView: View {
     @AppStorage(WatchSettings.Keys.fastMotion) private var fastMotion = true
     @AppStorage(WatchSettings.Keys.roundMinutes) private var roundMinutes = 0
     @AppStorage(WatchSettings.Keys.cameraHighlight) private var cameraHighlight = true
-    @AppStorage(WatchTheme.key) private var theme = WatchTheme.glass.rawValue
+    @AppStorage(WatchSettings.Keys.startCountdown) private var startCountdown = true
+    @AppStorage(WatchTheme.key) private var theme = WatchTheme.fallback.rawValue
 
     var body: some View {
         List {
@@ -254,7 +255,7 @@ struct WatchSettingsView: View {
             Picker(selection: $theme) {
                 ForEach(WatchTheme.allCases) { t in Text(tr(t.title)).tag(t.rawValue) }
             } label: {
-                Label { Text("Theme") } icon: { Image(systemName: (WatchTheme(rawValue: theme) ?? .glass).icon).foregroundStyle(.purple) }
+                Label { Text("Theme") } icon: { Image(systemName: (WatchTheme(rawValue: theme) ?? .fallback).icon).foregroundStyle(.purple) }
             }
             .onChange(of: theme) { _, t in PhoneLink.shared.sendTheme(t) }
             .techRow(.purple)
@@ -317,6 +318,12 @@ struct WatchSettingsView: View {
                 Label { Text("Double-tap screen") } icon: { Image(systemName: "hand.tap.fill").foregroundStyle(.yellow) }
             }
             .onChange(of: screenTapAction) { _, a in screenDoubleTap = a != "off" }
+            .techRow(.yellow)
+
+            // (1.35.4) GAME ON counts 1 · 2 · 3 and shows ARM:ed before the round starts
+            Toggle(isOn: $startCountdown) {
+                Label { Text("Start countdown") } icon: { Image(systemName: "3.circle.fill").foregroundStyle(.yellow) }
+            }
             .techRow(.yellow)
 
             // (1.19.0) Highlight on the watch = HiLight on the GoPro (through the iPhone)

@@ -60,7 +60,7 @@ struct PingAlertOverlay: View {
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 16).fill(k.color.opacity(0.92)))
+            .background(ChamferShape(cut: 11).fill(k.color.opacity(0.92)))
             .shadow(radius: 6)
             .onTapGesture { withAnimation { radar.alert = nil } }
             .task(id: p.id) {

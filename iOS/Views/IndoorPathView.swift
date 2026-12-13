@@ -76,7 +76,8 @@ struct IndoorPathView: View {
                             .foregroundStyle(floorColors[((f % floorColors.count) + floorColors.count) % floorColors.count])
                     }
                 }
-                .font(.caption2)
+                .font(Tech.mono(11, .semibold))
+                .textCase(.uppercase)
                 .padding(6)
             }
         }

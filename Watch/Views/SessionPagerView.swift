@@ -44,9 +44,18 @@ struct SessionPagerView: View {
         .overlay { CameraAlertOverlay() }            // (1.33.0) a camera stopped, dropped out or runs low
         // (1.33.0) the cameras are checked all through the game (every 5 s with cameras, 20 s without), not only while
         // a page that shows them is on screen – so a camera that stops is noticed
-        .onAppear { CameraRemote.shared.resetAlerts(); CameraRemote.shared.begin() }
+        .onAppear {
+            CameraRemote.shared.resetAlerts(); CameraRemote.shared.begin()
+            #if DEBUG
+            // for screenshots in the simulator (taps do not reach the game pages there):
+            // `defaults write <bundle id> demoArmStep 2` freezes the start countdown at that step (4 = ARM:ed)
+            let demo = UserDefaults.standard.integer(forKey: "demoArmStep")
+            if demo > 0 { ArmCountdown.shared.step = demo }
+            #endif
+        }
         .onDisappear { CameraRemote.shared.end(); CameraRemote.shared.alert = nil }
         .overlay { StopCountdownOverlay() }          // (1.13.0) 5…0 big on the screen before stopping
+        .overlay { ArmCountdownOverlay() }           // (1.35.4) GAME ON: 1 · 2 · 3 · ARM:ed
         .overlay {
             if manager.phase == .ending {
                 ZStack {
@@ -78,8 +87,8 @@ struct MetricsPage: View {
         return t == Team.none ? .white : t.color
     }
 
-    @AppStorage(WatchTheme.key) private var themeRaw = WatchTheme.glass.rawValue
-    private var theme: WatchTheme { WatchTheme(rawValue: themeRaw) ?? .glass }
+    @AppStorage(WatchTheme.key) private var themeRaw = WatchTheme.fallback.rawValue
+    private var theme: WatchTheme { WatchTheme(rawValue: themeRaw) ?? .fallback }
 
     /// (1.20.0) Each theme has its own layout; Glass is the original.
     var body: some View {
@@ -88,8 +97,10 @@ struct MetricsPage: View {
         } else {
             TimelineView(.periodic(from: .now, by: isVisible ? 1 : 30)) { ctx in
                 switch theme {
+                case .tech: techLayout(ctx.date)
                 case .hud: hudLayout(ctx.date)
                 case .stack: stackLayout(ctx.date)
+                case .arm: armLayout(ctx.date)
                 default: nightLayout(ctx.date)
                 }
             }
@@ -239,14 +250,23 @@ struct MainActionButton: View {
     @State private var count: Int?          // 5…1 while held
 
     private var startsRound: Bool { manager.activity.isAirsoft && !manager.inRound }
-    @AppStorage(WatchTheme.key) private var themeRaw = WatchTheme.glass.rawValue
+    @AppStorage(WatchTheme.key) private var themeRaw = WatchTheme.fallback.rawValue
+    private var theme: WatchTheme { WatchTheme(rawValue: themeRaw) ?? .fallback }
     /// (1.35.2) every theme but Glass gets the hard, chamfered button
-    private var techLook: Bool { (WatchTheme(rawValue: themeRaw) ?? .glass) != .glass }
+    private var techLook: Bool { theme != .glass }
+    /// (1.35.4) Night ring keeps everything dim red – also GAME ON and the countdown – to save night vision
+    private var buttonTint: Color? {
+        if theme == .night {
+            return count != nil ? Color(red: 0.78, green: 0.10, blue: 0.08) : Color(red: 0.55, green: 0.07, blue: 0.07)
+        }
+        if theme == .arm, count == nil, startsRound { return ArmLook.cyan }     // GAME ON in the shop's cyan
+        return count != nil ? Color.red : (startsRound ? Color.green : teamColor)
+    }
 
     var body: some View {
         Button {
             guard !heldLong() else { return }
-            if startsRound { manager.toggleRound() } else { manager.mark(quick, by: "quick") }
+            if startsRound { ArmCountdown.shared.run { manager.toggleRound() } } else { manager.mark(quick, by: "quick") }
         } label: {
             label
                 .font(techLook ? Tech.mono(15, .heavy) : .system(size: 15, weight: .semibold, design: .rounded))
@@ -254,7 +274,7 @@ struct MainActionButton: View {
         }
         // (1.28.3) no extra gesture on the button any more: the hold is read from the button's own pressed state,
         // which the system lets go of as soon as the finger starts a swipe – so the page always scrolls from here
-        .buttonStyle(HoldReportingStyle(tint: count != nil ? Color.red : (startsRound ? Color.green : teamColor), pressed: $held,
+        .buttonStyle(HoldReportingStyle(tint: buttonTint, pressed: $held,
                                         tech: techLook, accent: quick.color))
         .modifier(PrimaryActionShortcut())
         .onChange(of: held) { _, down in
@@ -301,7 +321,9 @@ struct MainActionButton: View {
             Label {
                 Text(tr(quick.title))
             } icon: {
-                Image(systemName: quick.symbol).foregroundStyle(teamColor == nil ? quick.color : Color.primary)
+                // (1.35.4) on a coloured plate the icon takes the text's colour, so the two always match
+                Image(systemName: quick.symbol)
+                    .foregroundStyle(teamColor == nil ? AnyShapeStyle(quick.color) : (techLook ? AnyShapeStyle(.foreground) : AnyShapeStyle(Color.primary)))
             }
         }
     }
@@ -324,7 +346,8 @@ struct RoundToggleButton: View {
     var body: some View {
         // (1.35.0) the technical look: a solid green (start) or red (end) plate with fine lines
         Button {
-            manager.toggleRound()
+            // (1.35.4) starting counts 1 · 2 · 3 · ARM:ed first; ending is immediate
+            if manager.inRound { manager.toggleRound() } else { ArmCountdown.shared.run { manager.toggleRound() } }
         } label: {
             label
                 .padding(.vertical, 7)
@@ -469,7 +492,7 @@ struct TeamSwitcher: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("TEAM").font(.system(size: 10, weight: .heavy)).foregroundStyle(.secondary)
+            Text("TEAM").font(Tech.mono(10, .heavy)).foregroundStyle(Tech.dim)
             HStack(spacing: 6) {
                 ForEach(Team.allCases) { t in
                     Button {
@@ -492,7 +515,7 @@ struct TeamSwitcher: View {
             }
         }
         .padding(8)
-        .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+        .background { TechPlate(cut: 8) }
     }
 }
 
@@ -504,7 +527,7 @@ struct RoundHistory: View {
         if !manager.liveRounds.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("ROUNDS").font(.system(size: 10, weight: .heavy)).foregroundStyle(.secondary)
+                    Text("ROUNDS").font(Tech.mono(10, .heavy)).foregroundStyle(Tech.dim)
                     Spacer()
                     Text(tr(score)).font(.system(size: 11, weight: .bold, design: .rounded)).monospacedDigit()
                 }
@@ -536,7 +559,7 @@ struct RoundHistory: View {
                 }
             }
             .padding(8)
-            .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+            .background { TechPlate(cut: 8) }
         }
     }
 
@@ -709,7 +732,7 @@ struct FishingMarkersPage: View {
                         .font(.system(size: 10)).foregroundStyle(.secondary)
                 }
                 .padding(8)
-                .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+                .background { TechPlate(cut: 8) }
 
                 VStack(spacing: 3) {
                     row("Reeling", Fmt.duration(manager.reelSeconds))
@@ -718,7 +741,7 @@ struct FishingMarkersPage: View {
                     row("Casts per fish", fish > 0 ? String(format: "%.0f", Double(manager.casts) / Double(fish)) : "–")
                 }
                 .padding(8)
-                .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+                .background { TechPlate(cut: 8) }
             }
         }
     }
@@ -903,7 +926,7 @@ struct ControlsPage: View {
                         }
                         .font(.system(size: 15, weight: .semibold))
                         .padding(.horizontal, 12).padding(.vertical, 10)
-                        .glassTile(RoundedRectangle(cornerRadius: 14, style: .continuous), fallback: Color.white.opacity(0.1))
+                        .background { TechPlate(accent: .yellow, cut: 8) }
                     }
                     .buttonStyle(.plain)
                     CameraRow()
@@ -918,7 +941,7 @@ struct ControlsPage: View {
                 }
                 .padding(8)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+                .background { TechPlate(cut: 8) }
             }
         }
         .sheet(isPresented: $showTimer) { RoundTimerSheet() }
@@ -950,7 +973,8 @@ struct RoundTimerSheet: View {
                 .digitalCrownRotation($minutes, from: 1, through: 180, by: 1, sensitivity: .medium, isContinuous: false, isHapticFeedbackEnabled: true)
             Text("minutes").font(.footnote).foregroundStyle(.secondary)
             Button {
-                manager.setRoundTimer(minutes: Int(minutes))
+                let m = Int(minutes)
+                if manager.inRound { manager.setRoundTimer(minutes: m) } else { ArmCountdown.shared.run { manager.setRoundTimer(minutes: m) } }
                 dismiss()
             } label: { Label(manager.inRound ? "Start timer" : "GAME ON + timer", systemImage: "timer").frame(maxWidth: .infinity) }
                 .buttonBorderShape(.capsule)
@@ -1155,8 +1179,8 @@ struct CameraAlertOverlay: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 12).padding(.vertical, 10)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 18).fill(color.opacity(0.94)))
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(.white.opacity(0.5), lineWidth: 1.5))
+            .background(ChamferShape(cut: 12).fill(color.opacity(0.94)))
+            .overlay(ChamferShape(cut: 12).stroke(.white.opacity(0.5), lineWidth: 1.5))
             .shadow(radius: 8)
             .padding(.horizontal, 6)
             .onTapGesture { withAnimation { remote.alert = nil } }
@@ -1280,7 +1304,7 @@ struct CameraRow: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
-        .background { RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.08)) }
+        .background { TechPlate(cut: 8) }
         .onAppear { remote.begin() }
         .onDisappear { remote.end() }
     }
@@ -1327,6 +1351,122 @@ extension MetricsPage {
             .padding(.leading, 10).padding(.trailing, 8).padding(.vertical, 5)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .background { TechPlate(accent: tint, cut: 8) }
+    }
+
+    // TECH (1.35.4, the default): graphite and orange – clock, heart-rate zones and angled plates, like the menus
+    @ViewBuilder func techLayout(_ date: Date) -> some View {
+        let accent: Color = hasTeam ? teamColor : Tech.orange
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.11, green: 0.12, blue: 0.14), .black], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 4) {
+                topBar(date, tint: accent)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(bigClock(date))
+                        .font(Tech.mono(34, .heavy)).monospacedDigit()
+                        .minimumScaleFactor(0.6).lineLimit(1)
+                        .foregroundStyle(manager.phase == .paused ? Color.orange : (manager.inRound ? timerColor(date) : accent))
+                        .contentTransition(.numericText())
+                    Spacer(minLength: 2)
+                    VStack(alignment: .trailing, spacing: 1) {
+                        cameraPill(date)
+                        if manager.phase == .paused {
+                            Image(systemName: "pause.circle.fill").foregroundStyle(.orange)
+                        } else if manager.inRound {
+                            Text("GAME \(elapsedText(date))").font(Tech.mono(9, .semibold)).foregroundStyle(Tech.dim)
+                        }
+                    }
+                }
+                ZoneBar(bpm: manager.heartRate, maxHR: manager.maxHR)
+                Spacer(minLength: 0)
+                HStack(spacing: 5) {
+                    card(hrColor == .gray ? accent : hrColor) {
+                        VStack(alignment: .leading, spacing: -2) {
+                            Label(zoneText.isEmpty ? "HR" : zoneText, systemImage: "heart.fill")
+                                .font(Tech.mono(9, .bold)).foregroundStyle(hrColor == .gray ? accent : hrColor)
+                            Text(hrText).font(Tech.mono(24, .heavy)).monospacedDigit().contentTransition(.numericText())
+                        }
+                    }
+                    card(.cyan) {
+                        VStack(alignment: .leading, spacing: -2) {
+                            Label(WatchSettings.wristShots ? shotsText : "km", systemImage: WatchSettings.wristShots ? "burst.fill" : "figure.walk")
+                                .font(Tech.mono(9, .bold)).foregroundStyle(.cyan)
+                            Text(Fmt.km(manager.healthDistance)).font(Tech.mono(17, .heavy)).monospacedDigit()
+                                .minimumScaleFactor(0.7).lineLimit(1)
+                        }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                if !dimmed {
+                    MainActionButton(quick: quick, teamColor: hasTeam ? teamColor : nil)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+            }
+            .padding(.horizontal, 6)
+        }
+    }
+
+    // MATRIARKKA ARM (1.35.4): black and the shop's cyan, the ARM logo beside the clock, cards in the logo's bracket frame
+    @ViewBuilder func armLayout(_ date: Date) -> some View {
+        let cyan = ArmLook.cyan
+        ZStack {
+            Color.black.ignoresSafeArea()
+            RadialGradient(colors: [cyan.opacity(0.16), .clear], center: .init(x: 0.25, y: 0.3), startRadius: 2, endRadius: 130)
+                .ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 4) {
+                topBar(date, tint: cyan)
+                HStack(alignment: .center, spacing: 4) {
+                    VStack(alignment: .leading, spacing: -2) {
+                        Text(bigClock(date))
+                            .font(Tech.mono(34, .heavy)).monospacedDigit()
+                            .minimumScaleFactor(0.6).lineLimit(1)
+                            .foregroundStyle(manager.phase == .paused ? Color.orange : (manager.inRound && timerColor(date) != .green ? timerColor(date) : cyan))
+                            .shadow(color: cyan.opacity(0.45), radius: 6)
+                            .contentTransition(.numericText())
+                        if manager.inRound {
+                            Text("GAME \(elapsedText(date))").font(Tech.mono(9, .semibold)).foregroundStyle(cyan.opacity(0.65))
+                        }
+                    }
+                    Spacer(minLength: 2)
+                    VStack(alignment: .trailing, spacing: 3) {
+                        Image("ARMLogo").resizable().scaledToFit().frame(width: 46).accessibilityLabel("ARM")
+                        cameraPill(date)
+                    }
+                }
+                ZoneBar(bpm: manager.heartRate, maxHR: manager.maxHR)
+                Spacer(minLength: 0)
+                HStack(spacing: 6) {
+                    armCard {
+                        VStack(alignment: .leading, spacing: -2) {
+                            Label(zoneText.isEmpty ? "HR" : zoneText, systemImage: "heart.fill")
+                                .font(Tech.mono(9, .bold)).foregroundStyle(hrColor == .gray ? cyan : hrColor)
+                            Text(hrText).font(Tech.mono(24, .heavy)).monospacedDigit().contentTransition(.numericText())
+                        }
+                    }
+                    armCard {
+                        VStack(alignment: .leading, spacing: -2) {
+                            Label(WatchSettings.wristShots ? shotsText : "km", systemImage: WatchSettings.wristShots ? "burst.fill" : "figure.walk")
+                                .font(Tech.mono(9, .bold)).foregroundStyle(cyan)
+                            Text(Fmt.km(manager.healthDistance)).font(Tech.mono(17, .heavy)).monospacedDigit()
+                                .minimumScaleFactor(0.7).lineLimit(1)
+                        }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                if !dimmed {
+                    MainActionButton(quick: quick, teamColor: hasTeam ? teamColor : nil)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+            }
+            .padding(.horizontal, 6)
+        }
+    }
+
+    private func armCard<C: View>(@ViewBuilder _ c: () -> C) -> some View {
+        c()
+            .padding(.horizontal, 8).padding(.vertical, 5)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .background { ArmFrame().stroke(ArmLook.cyan, style: StrokeStyle(lineWidth: 1.6, lineCap: .square)).background(Color.white.opacity(0.05)) }
     }
 
     // TACTICAL: green-tinted, the round clock big in a soft glow, heart rate and distance on cards underneath
@@ -1520,7 +1660,8 @@ private struct HoldGlass: ViewModifier {
         if tech {
             // (1.35.2) solid hero plate when coloured (GAME ON, countdown, team), graphite plate otherwise
             if let tint {
-                content.font(Tech.mono(15, .heavy)).textCase(.uppercase).foregroundStyle(.black)
+                // (1.35.4) white text on dark plates (Night ring, dark team colours), black on bright ones
+                content.font(Tech.mono(15, .heavy)).textCase(.uppercase).foregroundStyle(tint.isDarkPlate ? Color.white : Color.black)
                     .background { TechHero(color: tint, cut: 10) }
             } else {
                 content.font(Tech.mono(15, .heavy)).textCase(.uppercase)

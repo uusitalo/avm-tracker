@@ -34,6 +34,12 @@
             "state" : "new",
             "value" : "%1$@ · %2$@ · ♥ %3$@ · %4$lld kills / %5$lld hits"
           }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ · ♥ %3$@ · %4$lld tappoa / %5$lld osumaa"
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · %2$lld rounds"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$lld erää"
           }
         }
       }
@@ -83,6 +95,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ · from %2$@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · alkaen %2$@"
           }
         }
       }
@@ -185,14 +203,38 @@
       }
     },
     "%lld s" : {},
-    "%lld s ago" : {},
-    "%lld sending" : {},
+    "%lld s ago" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s sitten"
+          }
+        }
+      }
+    },
+    "%lld sending" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lähetetään"
+          }
+        }
+      }
+    },
     "%lld shots, %lld dB at the wrist. Kicked in %lld %%." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld shots, %2$lld dB at the wrist. Kicked in %3$lld %%."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld laukausta, %2$lld dB ranteessa. Potkaisi %3$lld %%."
           }
         }
       }
@@ -224,6 +266,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lldK %2$lldH"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lldT %2$lldO"
           }
         }
       }
@@ -605,7 +653,16 @@
         }
       }
     },
-    "Apple Health style export.zip" : {},
+    "Apple Health style export.zip" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applen Terveys-tyylinen export.zip"
+          }
+        }
+      }
+    },
     "Average" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -706,9 +763,36 @@
       }
     },
     "AVM" : {},
-    "AVM package (.zip)" : {},
-    "AVM session" : {},
-    "AVM Swift on the Mac" : {},
+    "AVM package (.zip)" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVM-paketti (.zip)"
+          }
+        }
+      }
+    },
+    "AVM session" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVM-sessio"
+          }
+        }
+      }
+    },
+    "AVM Swift on the Mac" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVM Swift Macissa"
+          }
+        }
+      }
+    },
     "AVM Tracker" : {},
     "Battery empty?" : {
       "extractionState" : "manual",
@@ -1219,7 +1303,16 @@
         }
       }
     },
-    "connected" : {},
+    "connected" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yhdistetty"
+          }
+        }
+      }
+    },
     "Connected" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1713,8 +1806,26 @@
         }
       }
     },
-    "Export ${session} as ${type}" : {},
-    "Export AVM Session" : {},
+    "Export ${session} as ${type}" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie ${session} muodossa ${type}"
+          }
+        }
+      }
+    },
+    "Export AVM Session" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vie AVM-sessio"
+          }
+        }
+      }
+    },
     "Export failed: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1776,6 +1887,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Facing %1$lld° · %2$@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suunta %1$lld° · %2$@"
           }
         }
       }
@@ -1918,6 +2035,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Floor %1$@%2$lld"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerros %1$@%2$lld"
           }
         }
       }
@@ -2076,7 +2199,16 @@
         }
       }
     },
-    "GAME %@" : {},
+    "GAME %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELI %@"
+          }
+        }
+      }
+    },
     "GAME ON" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2407,7 +2539,16 @@
         }
       }
     },
-    "heard" : {},
+    "heard" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kuultu"
+          }
+        }
+      }
+    },
     "Heart rate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2636,6 +2777,12 @@
             "state" : "new",
             "value" : "HR %1$@/%2$@ · %3$lld markers · %4$lld shots"
           }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syke %1$@/%2$@ · %3$lld merkkiä · %4$lld laukausta"
+          }
         }
       }
     },
@@ -2738,7 +2885,16 @@
         }
       }
     },
-    "Include motion.csv" : {},
+    "Include motion.csv" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisällytä motion.csv"
+          }
+        }
+      }
+    },
     "Indoor" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2783,9 +2939,36 @@
         }
       }
     },
-    "iPhone compass" : {},
-    "iPhone compass: keep the phone upright in a chest pouch; it records which way you face. Wrist shots work best with gas blowback guns (recoil). Settings apply from the next session." : {},
-    "iPhone not reachable." : {},
+    "iPhone compass" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhonen kompassi"
+          }
+        }
+      }
+    },
+    "iPhone compass: keep the phone upright in a chest pouch; it records which way you face. Wrist shots work best with gas blowback guns (recoil). Settings apply from the next session." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhonen kompassi: pidä puhelin pystyssä rintataskussa; se tallentaa, mihin suuntaan katsot. Rannelaukaukset toimivat parhaiten kaasublowback-aseilla (rekyyli). Asetukset tulevat voimaan seuraavasta sessiosta."
+          }
+        }
+      }
+    },
+    "iPhone not reachable." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneen ei saada yhteyttä."
+          }
+        }
+      }
+    },
     "It hardly kicks, so shots are counted from the sound. Quieter shots (other players) are left out." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2931,7 +3114,16 @@
         }
       }
     },
-    "last 15 min" : {},
+    "last 15 min" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "viimeiset 15 min"
+          }
+        }
+      }
+    },
     "Last game" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3196,7 +3388,16 @@
         }
       }
     },
-    "low" : {},
+    "low" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "matala"
+          }
+        }
+      }
+    },
     "Low" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3339,7 +3540,16 @@
         }
       }
     },
-    "minutes" : {},
+    "minutes" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minuuttia"
+          }
+        }
+      }
+    },
     "Mixed Cardio" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4123,7 +4333,16 @@
       }
     },
     "R%lld" : {},
-    "Raw log (.avmlog)" : {},
+    "Raw log (.avmlog)" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raakaloki (.avmlog)"
+          }
+        }
+      }
+    },
     "Read %lld heart-rate values from Health." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4431,13 +4650,28 @@
         }
       }
     },
-    "Round %lld · " : {},
+    "Round %lld · " : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erä %lld · "
+          }
+        }
+      }
+    },
     "Round %lld · %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "Round %1$lld · %2$@"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erä %1$lld · %2$@"
           }
         }
       }
@@ -4448,6 +4682,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Round %1$lld: %2$lld minutes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erä %1$lld: %2$lld minuuttia"
           }
         }
       }
@@ -5682,7 +5922,16 @@
         }
       }
     },
-    "TEAM" : {},
+    "TEAM" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIIMI"
+          }
+        }
+      }
+    },
     "Team %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5835,7 +6084,16 @@
         }
       }
     },
-    "The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports." : {},
+    "The package has everything: GPX with heart rate, CSV files (heart rate per reading and per second, route, markers, rounds, wrist shots), summary.json, the raw log, and an apple_health_export folder that reads like Health's own export. Copies are also kept in Files › On My iPhone › AVM Tracker › Exports." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paketissa on kaikki: GPX sykkeineen, CSV-tiedostot (syke lukemittain ja sekunneittain, reitti, merkit, erät, rannelaukaukset), summary.json, raakaloki ja apple_health_export-kansio, joka näyttää Terveys-apin omalta vienniltä. Kopiot säilyvät myös kohdassa Tiedostot › iPhonessani › AVM Tracker › Exports."
+          }
+        }
+      }
+    },
     "The picture could not be made." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6261,6 +6519,12 @@
             "state" : "new",
             "value" : "Watch on your %1$@ wrist (from the watch's own settings) = your %2$@. %3$@"
           }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kello %1$@ ranteessa (kellon omista asetuksista) = %2$@. %3$@"
+          }
         }
       }
     },
@@ -6270,6 +6534,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Watch on your %1$@ wrist = %2$@ hand, %3$@ casts (Settings › Fishing). Fix the count here if it missed one or counted a wave."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kello %1$@ ranteessa = %2$@ käsi, %3$@ heittää (Asetukset › Kalastus). Korjaa määrä tästä, jos yksi jäi laskematta tai heilautus laskettiin heitoksi."
           }
         }
       }
@@ -6578,7 +6848,16 @@
         }
       }
     },
-    "Zones from max HR %lld" : {},
+    "Zones from max HR %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alueet maksimisykkeestä %lld"
+          }
+        }
+      }
+    },
     "Watch route %@ old" : {
       "localizations" : {
         "fi" : {
@@ -6796,6 +7075,171 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "// TILA"
+          }
+        }
+      }
+    },
+    "Tech" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tech"
+          }
+        }
+      }
+    },
+    "Glass" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lasi"
+          }
+        }
+      }
+    },
+    "Tactical" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taktinen"
+          }
+        }
+      }
+    },
+    "Tiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatat"
+          }
+        }
+      }
+    },
+    "Night ring" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yörengas"
+          }
+        }
+      }
+    },
+    "Graphite and orange: the clock, heart-rate zones and angled plates, matching the menus." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafiittia ja oranssia: kello, sykealueet ja viistotut levyt – samaa tyyliä kuin valikot."
+          }
+        }
+      }
+    },
+    "Liquid Glass over the live heartbeat line, heart rate big in the middle." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquid Glass elävän sykekäyrän päällä, syke isona keskellä."
+          }
+        }
+      }
+    },
+    "Dark green with a soft glow: the round clock big in the middle, heart rate and distance on cards below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tummanvihreä pehmeällä hehkulla: erän kello isona keskellä, syke ja matka levyillä alla."
+          }
+        }
+      }
+    },
+    "Four big tiles – time, heart rate, distance, shots. Nothing moves: the lightest on the battery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neljä isoa laattaa – aika, syke, matka, laukaukset. Mikään ei liiku: kevyin akulle."
+          }
+        }
+      }
+    },
+    "Dark red for night games: heart rate inside a glowing ring that fills up towards your max." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tummanpunainen yöpeleihin: syke hehkuvan renkaan sisällä, joka täyttyy kohti maksimiasi."
+          }
+        }
+      }
+    },
+    "Start countdown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloituslaskenta"
+          }
+        }
+      }
+    },
+    "Tap to cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peru napauttamalla"
+          }
+        }
+      }
+    },
+    "Armed. Game on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viritetty. Peli käy."
+          }
+        }
+      }
+    },
+    "Matriarkka ARM" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Matriarkka ARM"
+          }
+        }
+      }
+    },
+    "Black and ARM cyan with the Airsoft Rental Matriarkka logo and its bracket frames." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mustaa ja ARM-syaania: Airsoft Rental Matriarkan logo ja sen kehysviivat."
           }
         }
       }

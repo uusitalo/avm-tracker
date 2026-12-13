@@ -93,6 +93,7 @@ struct TeamMapView: View {
             }
             .toolbarBackground(.visible, for: .navigationBar)
         }
+        .tint(Tech.orange)
         .onAppear {
             seen = Set(team.pings.map(\.id))
             UIApplication.shared.isIdleTimerDisabled = true
@@ -127,15 +128,18 @@ struct TeamMapView: View {
 
     @ViewBuilder private func topBar(_ now: Date) -> some View {
         VStack(spacing: 8) {
-            HStack(spacing: 6) {
-                Circle().fill(team.running ? Color.green : Color.gray).frame(width: 8, height: 8)
+            HStack(spacing: 7) {
+                Rectangle().fill(team.running ? Color.green : Tech.dim).frame(width: 7, height: 7)
+                    .shadow(color: team.running ? .green : .clear, radius: 3)
                 Text(team.running ? "\(String(localized: String.LocalizationValue(team.status))) · \(team.code)"
                                   : String(localized: "Team map starts when a game is recording"))
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(0.7)
             }
             .font(.footnote.weight(.semibold))
-            .padding(.horizontal, 12).padding(.vertical, 7)
-            .floatingGlass()
+            .foregroundStyle(.white)
+            .padding(.leading, 13).padding(.trailing, 12).padding(.vertical, 8)
+            .techChip(team.running ? .green : Tech.dim)
+            .padding(.horizontal, 58)          // clear of the map's own buttons on the right
 
             if !team.mates.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -164,20 +168,20 @@ struct TeamMapView: View {
         } label: {
             HStack(spacing: 5) {
                 Text(String(m.name.prefix(1)).uppercased())
-                    .font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                    .font(Tech.mono(12, .heavy)).foregroundStyle(.black)
                     .frame(width: 20, height: 20)
-                    .background(Self.color(m.side).gradient, in: Circle())
-                Text(m.name).font(.caption.weight(.semibold)).lineLimit(1)
+                    .background(Self.color(m.side), in: ChamferShape(cut: 4))
+                Text(m.name).font(.caption.weight(.bold)).foregroundStyle(.white).lineLimit(1)
                 if let d = distance(to: c) {
                     if let b = bearing(to: c) {
                         Image(systemName: "location.north.fill").font(.system(size: 9, weight: .bold))
-                            .rotationEffect(.degrees(b)).foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(b)).foregroundStyle(Tech.label)
                     }
-                    Text(Self.metres(d)).font(.caption2.weight(.medium)).monospacedDigit().foregroundStyle(.secondary)
+                    Text(Self.metres(d)).font(Tech.mono(11.5, .semibold)).foregroundStyle(Tech.label)
                 }
             }
-            .padding(.leading, 4).padding(.trailing, 10).padding(.vertical, 4)
-            .floatingGlass()
+            .padding(.leading, 8).padding(.trailing, 10).padding(.vertical, 5)
+            .techChip(Self.color(m.side))
             .opacity(stale ? 0.55 : 1)
         }
         .buttonStyle(.plain)
@@ -188,19 +192,19 @@ struct TeamMapView: View {
             Image(systemName: k.symbol)
                 .font(.title2.weight(.bold))
                 .frame(width: 44, height: 44)
-                .background(.white.opacity(0.22), in: Circle())
+                .overlay { Rectangle().stroke(Color.black, lineWidth: 2) }
             VStack(alignment: .leading, spacing: 1) {
-                Text(k.title).font(.headline.weight(.heavy))
-                Text(p.name + (distanceText(to: p).map { " · \($0)" } ?? "")).font(.subheadline.weight(.medium)).opacity(0.9)
+                Text(k.title).font(.system(size: 18, weight: .heavy)).textCase(.uppercase).tracking(0.5)
+                Text(p.name + (distanceText(to: p).map { " · \($0)" } ?? "")).font(Tech.mono(13, .bold))
             }
             Spacer(minLength: 0)
-            Image(systemName: "location.magnifyingglass").font(.title3)
+            Image(systemName: "location.magnifyingglass").font(.title3.weight(.bold))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.black)
         .padding(.horizontal, 12).padding(.vertical, 10)
-        .background(k.color.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .shadow(color: k.color.opacity(0.5), radius: 12, y: 4)
-        .padding(.horizontal)
+        .background { TechHero(color: k.color, cut: 12) }
+        .shadow(color: .black.opacity(0.5), radius: 8, y: 3)
+        .padding(.horizontal, Tech.gutter)
         .onTapGesture {
             withAnimation {
                 position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: p.lat, longitude: p.lon), distance: 600))
@@ -224,17 +228,18 @@ struct TeamMapView: View {
                     Text(team.isOn ? "Start a game on the watch or with Game on iPhone. Your teammates appear here when they share too."
                                    : "Turn Team map on in Settings › Team map and use the same team code as your teammates.")
                 } icon: { Image(systemName: "person.3.fill") }
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.footnote).foregroundStyle(Tech.label)
+                    .frame(maxWidth: .infinity, alignment: .leading)      // the plate is as wide in every state
             } else if let s = spot {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Mark this spot").font(.title3.weight(.bold))
+                    Text("Mark this spot").font(.system(size: 18, weight: .heavy)).textCase(.uppercase).tracking(0.5).foregroundStyle(.white)
                     if let d = distance(to: s) {
-                        Text(Self.metres(d)).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).monospacedDigit()
+                        Text(Self.metres(d)).font(Tech.mono(15, .bold)).foregroundStyle(Tech.orange)
                     }
                     Spacer()
                     Button { withAnimation { spot = nil } } label: {
-                        Image(systemName: "xmark").font(.subheadline.weight(.bold))
-                            .frame(width: 30, height: 30).background(.quaternary, in: Circle())
+                        Image(systemName: "xmark").font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                            .frame(width: 32, height: 32).background(Color.white.opacity(0.14), in: ChamferShape(cut: 5))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Cancel")
@@ -247,9 +252,9 @@ struct TeamMapView: View {
                 }
             } else {
                 HStack(spacing: 8) {
-                    Image(systemName: "hand.tap.fill").foregroundStyle(.yellow)
+                    Image(systemName: "hand.tap.fill").foregroundStyle(Tech.orange)
                     Text("Tap the map to mark a spot – your team's watches buzz and show it.")
-                        .font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+                        .font(.footnote.weight(.medium)).foregroundStyle(Tech.label)
                     Spacer(minLength: 0)
                 }
                 HStack(spacing: 8) {
@@ -261,10 +266,10 @@ struct TeamMapView: View {
                 ForEach(team.sentPings.filter { now.timeIntervalSince($0.at) < TeamShare.pingFresh }) { mine in
                   if let k = PingKind(rawValue: mine.kind) {
                     HStack(spacing: 8) {
-                        Image(systemName: k.symbol).foregroundStyle(.white)
-                            .frame(width: 26, height: 26).background(k.color, in: Circle())
+                        Image(systemName: k.symbol).font(.footnote.weight(.bold)).foregroundStyle(.black)
+                            .frame(width: 26, height: 26).background(k.color, in: ChamferShape(cut: 5))
                         (Text("You sent: ") + Text(k.title) + Text(" · \(Self.ago(now.timeIntervalSince(mine.at)))"))
-                            .font(.footnote.weight(.semibold))
+                            .font(.footnote.weight(.semibold)).foregroundStyle(.white)
                         Spacer()
                         Button("Remove", role: .destructive) { team.clearPing(mine.id) }.font(.footnote.weight(.semibold))
                     }
@@ -272,11 +277,13 @@ struct TeamMapView: View {
                 }
             }
         }
-        .padding(16)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white.opacity(0.08)))
-        .shadow(color: .black.opacity(0.35), radius: 16, y: 4)
-        .padding(.horizontal)
+        .padding(.leading, 17).padding(.trailing, 14).padding(.vertical, 14)
+        .background {
+            TechPlate(accent: Tech.orange, cut: 14)
+                .overlay { ChamferShape(cut: 14).stroke(Color.white.opacity(0.14), lineWidth: 1) }
+        }
+        .shadow(color: .black.opacity(0.5), radius: 14, y: 4)
+        .padding(.horizontal, Tech.gutter)
         .padding(.bottom, 4)
     }
 
@@ -460,21 +467,16 @@ private struct CallTile: View {
     var body: some View {
         VStack(spacing: big ? 6 : 4) {
             Image(systemName: kind.symbol)
-                .font(.system(size: big ? 20 : 15, weight: .bold))
-                .frame(width: big ? 40 : 30, height: big ? 40 : 30)
-                .background(.white.opacity(0.22), in: Circle())
+                .font(.system(size: big ? 22 : 17, weight: .bold))
+                .frame(width: big ? 40 : 30, height: big ? 36 : 26)
             Text(kind.title)
-                .font(.system(size: big ? 11 : 12, weight: .bold, design: .rounded))
-                .lineLimit(1).minimumScaleFactor(0.6)
+                .font(.system(size: big ? 11 : 12, weight: .heavy))
+                .lineLimit(1).minimumScaleFactor(0.6)       // not in capitals: five of these share the row, and capitals are wider
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.black)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, big ? 12 : 9)
-        .background(
-            LinearGradient(colors: [kind.color, kind.color.opacity(0.7)], startPoint: .top, endPoint: .bottom),
-            in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-        )
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(.white.opacity(0.25), lineWidth: 1))
+        .padding(.vertical, big ? 12 : 9).padding(.horizontal, 3)
+        .background { TechHero(color: kind.color, cut: 8) }
     }
 }
 

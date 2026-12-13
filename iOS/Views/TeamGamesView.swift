@@ -19,23 +19,22 @@ struct TeamGamesView: View {
                 } description: {
                     Text("Set the same team code as your teammates in ⋯ › Settings › Team map. Then games shared by the team show up here.")
                 }
+                .techBare()
             } else {
-                Section {
+                TechSection(header: Text("From teammates · \(tg.code)"), accent: .blue) {
                     if others.isEmpty {
-                        Text(tg.loading ? tr("Loading…") : tr("No games from teammates yet.")).foregroundStyle(.secondary)
+                        Text(tg.loading ? tr("Loading…") : tr("No games from teammates yet.")).foregroundStyle(Tech.label)
                     }
                     ForEach(others) { g in row(g) }
-                } header: {
-                    Text("From teammates · \(tg.code)")
                 } footer: {
                     Text("Download puts the game in iCloud Drive › \(CloudDrop.folderName ?? "AVM Tracker") › Team games, where AVM Swift, Windows and Linux use it as a teammate (their route, heart rate and dot on your video's map). Then you can also send it anywhere – AirDrop to a computer, Files, mail.")
                 }
-                Section {
-                    if mine.isEmpty { Text("You haven't shared a game yet. Open a game and tap Share with team.").foregroundStyle(.secondary) }
+                TechSection("Shared by you", accent: Tech.orange) {
+                    if mine.isEmpty { Text("You haven't shared a game yet. Open a game and tap Share with team.").foregroundStyle(Tech.label) }
                     ForEach(mine) { g in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(g.name).font(.headline)
-                            Text(subtitle(g)).font(.caption).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(g.name).font(.system(size: 16, weight: .bold)).foregroundStyle(.white)
+                            Text(subtitle(g)).font(Tech.mono(11.5)).textCase(.uppercase).foregroundStyle(Tech.label)
                         }
                         .swipeActions {
                             Button(role: .destructive) {
@@ -43,16 +42,15 @@ struct TeamGamesView: View {
                             } label: { Label("Take off", systemImage: "trash") }
                         }
                     }
-                } header: {
-                    Text("Shared by you")
                 } footer: {
                     Text("Swipe left to take a game off. Shared games come off by themselves after \(Int(TeamGames.keepDays)) days. Everyone with the team code can download them.")
                 }
             }
             if !tg.status.isEmpty && tg.hasCode {
-                Text(tr(tg.status)).font(.footnote).foregroundStyle(.secondary)
+                Text(tr(tg.status)).font(.footnote).foregroundStyle(Tech.label).techBare()
             }
         }
+        .techList()
         .navigationTitle("Team games")
         .refreshable { tg.refresh() }
         .onAppear { tg.refresh() }
@@ -64,10 +62,10 @@ struct TeamGamesView: View {
 
     private func row(_ g: TeamGames.Game) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(g.owner).font(.headline)
-                Text(g.name).font(.subheadline).lineLimit(2)
-                Text(subtitle(g)).font(.caption).foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(g.owner).font(Tech.mono(12, .bold)).textCase(.uppercase).foregroundStyle(Color.blue)
+                Text(g.name).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(2)
+                Text(subtitle(g)).font(Tech.mono(11.5)).textCase(.uppercase).foregroundStyle(Tech.label)
             }
             Spacer()
             if tg.busy.contains(g.id) {
@@ -80,7 +78,7 @@ struct TeamGamesView: View {
                 } label: {
                     Image(systemName: tg.isDownloaded(g) ? "checkmark.circle.fill" : "arrow.down.circle.fill")
                         .font(.title2)
-                        .foregroundStyle(tg.isDownloaded(g) ? .green : .accentColor)
+                        .foregroundStyle(tg.isDownloaded(g) ? Color.green : Tech.orange)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tg.isDownloaded(g) ? Text("Download again") : Text("Download"))
