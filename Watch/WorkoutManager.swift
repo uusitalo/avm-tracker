@@ -30,6 +30,8 @@ final class WorkoutManager: NSObject, ObservableObject {
     // the map gets a light copy (≤ 500 points) every 5 s instead
     private(set) var track: [CLLocationCoordinate2D] = []
     @Published private(set) var mapTrack: [CLLocationCoordinate2D] = []
+    /// (1.35.6) where you are now, for the map's own zoom (the map centres here at the chosen height)
+    @Published private(set) var mapCenter: CLLocationCoordinate2D?
     private var mapTrackAt = Date.distantPast
     @Published private(set) var inRound = false
     @Published private(set) var roundNumber = 0
@@ -290,6 +292,7 @@ final class WorkoutManager: NSObject, ObservableObject {
         track = []
         trackZones = []
         mapTrack = []
+        mapCenter = nil
         mapRuns = []
         mapMarks = []
         mapTrackAt = .distantPast
@@ -853,6 +856,11 @@ final class WorkoutManager: NSObject, ObservableObject {
     private func handleLocation(_ loc: CLLocation) {
         gpsAccuracy = loc.horizontalAccuracy >= 0 ? loc.horizontalAccuracy : nil
         lastFixDate = loc.timestamp
+        if loc.horizontalAccuracy >= 0, loc.horizontalAccuracy <= 65 {
+            // only when you have moved a little, so the map is not redrawn for nothing
+            let moved = mapCenter.map { CLLocation(latitude: $0.latitude, longitude: $0.longitude).distance(from: loc) } ?? .infinity
+            if moved >= 3 { mapCenter = loc.coordinate }
+        }
         guard loc.horizontalAccuracy >= 0, loc.horizontalAccuracy <= 25 else { return }
         if let last = lastTrackFix, loc.distance(from: last) < 4 { return }
         lastTrackFix = loc

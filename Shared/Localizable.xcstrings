@@ -7283,6 +7283,36 @@
           }
         }
       }
+    },
+    "Zoom in" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähennä"
+          }
+        }
+      }
+    },
+    "Zoom out" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loitonna"
+          }
+        }
+      }
+    },
+    "Whole route" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koko reitti"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

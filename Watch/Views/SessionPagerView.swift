@@ -765,6 +765,26 @@ struct MapPage: View {
     @EnvironmentObject private var manager: WorkoutManager
     @ObservedObject private var radar = TeamRadar.shared          // (1.21.1) teammates on the map
     @State private var position: MapCameraPosition = .userLocation(followsHeading: false, fallback: .automatic)
+    /// (1.35.6) zoom with the + and − buttons: how high the camera is, in metres. The last step shows the whole route.
+    @AppStorage("mapZoomStep") private var zoomStep = MapPage.defaultStep
+    static let heights: [Double] = [120, 250, 500, 1000, 2000, 4000, 8000]
+    static let defaultStep = 2
+    private var step: Int { min(max(zoomStep, 0), Self.heights.count) }
+    private var showsAll: Bool { step == Self.heights.count }
+    /// before the first GPS fix: where the map itself put you
+    @State private var seenCenter: CLLocationCoordinate2D?
+    @State private var systemFollow = true
+    private func aim(_ here: CLLocationCoordinate2D? = nil, animated: Bool = true) {
+        let p: MapCameraPosition
+        if showsAll {
+            p = .automatic; systemFollow = false
+        } else if let c = here ?? manager.mapCenter ?? manager.mapTrack.last ?? seenCenter {
+            p = .camera(MapCamera(centerCoordinate: c, distance: Self.heights[step])); systemFollow = false
+        } else {
+            p = .userLocation(followsHeading: false, fallback: .automatic); systemFollow = true
+        }
+        if animated { withAnimation(.easeInOut(duration: 0.3)) { position = p } } else { position = p }
+    }
 
     var body: some View {
         // not draggable, so swiping still moves between pages
@@ -838,13 +858,43 @@ struct MapPage: View {
                 .padding(.top, 2).padding(.leading, 6)
             }
         }
+        .overlay(alignment: .bottomTrailing) {
+            // (1.35.6) zoom: + closer, − further; the furthest step fits the whole route
+            VStack(spacing: 6) {
+                zoomButton("plus", "Zoom in", enabled: step > 0) { zoomStep = step - 1 }
+                zoomButton("minus", "Zoom out", enabled: !showsAll) { zoomStep = step + 1 }
+            }
+            .padding(.trailing, 5).padding(.bottom, 30)
+        }
+        .onAppear { aim(animated: false) }
+        .onChange(of: zoomStep) { _, _ in aim() }
+        .onReceive(manager.$mapCenter) { c in if !showsAll, let c { aim(c) } }      // follow you at the chosen height
+        .onChange(of: manager.mapTrack.count) { _, _ in if !showsAll, manager.mapCenter == nil { aim() } }   // indoor: the path from steps
+        .onMapCameraChange(frequency: .onEnd) { ctx in if systemFollow { seenCenter = ctx.camera.centerCoordinate } }
         .overlay(alignment: .bottom) {
-            Label(gpsText, systemImage: manager.activity.isIndoor ? "building.2.fill" : "location.fill")
+            Label(tr(showsAll ? "Whole route" : gpsText), systemImage: showsAll ? "arrow.up.left.and.arrow.down.right" : (manager.activity.isIndoor ? "building.2.fill" : "location.fill"))
                 .font(.caption2.weight(.semibold))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background { Capsule().fill(.ultraThinMaterial) }
         }
+    }
+
+    private func zoomButton(_ symbol: String, _ label: LocalizedStringKey, enabled: Bool, _ action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            WKInterfaceDevice.current().play(.click)
+        } label: {
+            Image(systemName: symbol).font(.system(size: 17, weight: .heavy))
+                .foregroundStyle(enabled ? Tech.orange : Color.white.opacity(0.3))
+                .frame(width: 38, height: 34)
+                .background { ChamferShape(cut: 7).fill(.black.opacity(0.72)) }
+                .overlay { ChamferShape(cut: 7).stroke(enabled ? Tech.orange.opacity(0.8) : Color.white.opacity(0.2), lineWidth: 1.2) }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(label)
     }
 
     private var gpsText: String {

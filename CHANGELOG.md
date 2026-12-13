@@ -4,6 +4,10 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.6 – 2026-12-13
+
+- **Watch map: zoom.** Two buttons on the right edge of the map – **+** closer, **−** further, in seven steps from about 80 metres across to the whole town. One more press of − shows the *whole route* at once. The map still keeps you in the middle as you move, and the watch remembers the zoom you chose. (The Digital Crown still changes the page, so the zoom is on buttons.)
+
 ## 1.35.5 – 2026-12-13
 
 - **The start count on the iPhone too:** GAME ON in *Start on iPhone* now counts *1 · 2 · 3* and shows the ARM logo – *ARM:ed* – as the round starts, like on the watch. Tap during the count to cancel. Turn it off in Settings › Game on iPhone › *Start countdown*.
