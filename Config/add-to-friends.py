@@ -2,7 +2,7 @@
 """(1.35.2) Puts an uploaded build into the TestFlight "Friends" group (the public link) and sends it to
 Apple's beta review – what you used to do by hand in App Store Connect.
 
-  python3 Config/add-to-friends.py <build number> [version]
+  python3 Config/add-to-friends.py <build number> [version] [IOS|TV_OS]
 
 Waits (up to an hour) until Apple has processed the build, sets its "What to Test" text from the
 newest CHANGELOG.md entry, adds it to Friends and submits it for beta review.
@@ -84,9 +84,11 @@ def main():
         sys.exit(__doc__)
     build_no = sys.argv[1]
     version = sys.argv[2] if len(sys.argv) > 2 else None
+    want = sys.argv[3] if len(sys.argv) > 3 else "IOS"          # (1.35.5) TV_OS = the AVM Live build
+    label = "AVM Live build" if want == "TV_OS" else "build"
 
     # 1. wait for the build to be processed
-    print(f"▶ Friends: waiting for Apple to process build {build_no}…", flush=True)
+    print(f"▶ Friends: waiting for Apple to process {label} {build_no}…", flush=True)
     build = None
     for _ in range(120):
         q = f"/builds?filter[app]={APP_ID}&filter[version]={build_no}&include=preReleaseVersion&limit=10"
@@ -96,7 +98,7 @@ def main():
                         and i["id"] == b["relationships"]["preReleaseVersion"]["data"]["id"]), None)
             plat = pre["attributes"].get("platform") if pre else "IOS"
             ver = pre["attributes"].get("version") if pre else None
-            if plat == "IOS" and (version is None or ver == version):
+            if plat == want and (version is None or ver == version):
                 build = b
         if build and build["attributes"]["processingState"] == "VALID":
             break
@@ -106,7 +108,7 @@ def main():
     else:
         sys.exit(f"✗ Friends: build {build_no} was not processed within an hour – run this again later.")
     bid = build["id"]
-    print(f"  build {build_no} is processed.", flush=True)
+    print(f"  {label} {build_no} is processed.", flush=True)
 
     # 2. export compliance (the Info.plists already say no non-exempt encryption; this is only a fallback)
     if build["attributes"].get("usesNonExemptEncryption") is None:
@@ -159,7 +161,7 @@ def main():
             if "404" not in str(e) or attempt == 19:
                 raise
             time.sleep(30)
-    print(f"✓ Build {build_no} added to {GROUP}.")
+    print(f"✓ {label[0].upper() + label[1:]} {build_no} added to {GROUP}.")
 
 if __name__ == "__main__":
     main()

@@ -51,6 +51,9 @@ struct SessionPagerView: View {
             // `defaults write <bundle id> demoArmStep 2` freezes the start countdown at that step (4 = ARM:ed)
             let demo = UserDefaults.standard.integer(forKey: "demoArmStep")
             if demo > 0 { ArmCountdown.shared.step = demo }
+            // `demoStop 3` shows the hold-to-end countdown at that number
+            let stop = UserDefaults.standard.integer(forKey: "demoStop")
+            if stop > 0 { StopCountdown.shared.title = "End & save"; StopCountdown.shared.cancellable = true; StopCountdown.shared.count = stop }
             #endif
         }
         .onDisappear { CameraRemote.shared.end(); CameraRemote.shared.alert = nil }
@@ -266,7 +269,7 @@ struct MainActionButton: View {
     var body: some View {
         Button {
             guard !heldLong() else { return }
-            if startsRound { ArmCountdown.shared.run { manager.toggleRound() } } else { manager.mark(quick, by: "quick") }
+            if startsRound { ArmCountdown.shared.run(ready: { manager.canToggleRound }) { manager.toggleRound() } } else { manager.mark(quick, by: "quick") }
         } label: {
             label
                 .font(techLook ? Tech.mono(15, .heavy) : .system(size: 15, weight: .semibold, design: .rounded))
@@ -347,7 +350,7 @@ struct RoundToggleButton: View {
         // (1.35.0) the technical look: a solid green (start) or red (end) plate with fine lines
         Button {
             // (1.35.4) starting counts 1 · 2 · 3 · ARM:ed first; ending is immediate
-            if manager.inRound { manager.toggleRound() } else { ArmCountdown.shared.run { manager.toggleRound() } }
+            if manager.inRound { manager.toggleRound() } else { ArmCountdown.shared.run(ready: { manager.canToggleRound }) { manager.toggleRound() } }
         } label: {
             label
                 .padding(.vertical, 7)
@@ -974,7 +977,7 @@ struct RoundTimerSheet: View {
             Text("minutes").font(.footnote).foregroundStyle(.secondary)
             Button {
                 let m = Int(minutes)
-                if manager.inRound { manager.setRoundTimer(minutes: m) } else { ArmCountdown.shared.run { manager.setRoundTimer(minutes: m) } }
+                if manager.inRound { manager.setRoundTimer(minutes: m) } else { ArmCountdown.shared.run(ready: { manager.canToggleRound }) { manager.setRoundTimer(minutes: m) } }
                 dismiss()
             } label: { Label(manager.inRound ? "Start timer" : "GAME ON + timer", systemImage: "timer").frame(maxWidth: .infinity) }
                 .buttonBorderShape(.capsule)

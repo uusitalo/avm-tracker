@@ -7243,6 +7243,46 @@
           }
         }
       }
+    },
+    "Rest" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lepo"
+          }
+        }
+      }
+    },
+    "Zone %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alue %lld"
+          }
+        }
+      }
+    },
+    "%lld played" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pelattu"
+          }
+        }
+      }
+    },
+    "GAME ON counts 1 · 2 · 3 and then shows ARM:ed as the round starts. Tap during the count to cancel." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PELI KÄY laskee 1 · 2 · 3 ja näyttää sitten ARM:ed, kun erä alkaa. Peru napauttamalla laskennan aikana."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

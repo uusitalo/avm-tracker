@@ -390,7 +390,7 @@ struct StopCountdownOverlay: View {
     var body: some View {
         if let n = stop.count {
             ZStack {
-                Rectangle().fill(.ultraThinMaterial).ignoresSafeArea()
+                Color.black.ignoresSafeArea()
                 VStack(spacing: 2) {
                     Text(tr(stop.title)).font(Tech.mono(13, .heavy)).textCase(.uppercase).foregroundStyle(.secondary)
                     Text("\(n)")
@@ -399,9 +399,13 @@ struct StopCountdownOverlay: View {
                         .foregroundStyle(.red)
                         .contentTransition(.numericText(countsDown: true))
                     if stop.cancellable {
-                        Button("Cancel") { stop.cancel() }
-                            .secondaryGlassButton()
-                            .buttonBorderShape(.capsule)
+                        Button { stop.cancel() } label: {
+                            Text("Cancel").font(Tech.mono(13, .heavy)).textCase(.uppercase)
+                                .padding(.horizontal, 18).padding(.vertical, 8)
+                                .background { ChamferShape(cut: 7).fill(Color.white.opacity(0.10)) }
+                                .overlay { ChamferShape(cut: 7).stroke(Color.white.opacity(0.35), lineWidth: 1) }
+                        }
+                        .buttonStyle(.plain)
                     } else {
                         Text("Let go to cancel").font(.caption2).foregroundStyle(.secondary)
                     }
@@ -423,15 +427,23 @@ final class ArmCountdown: ObservableObject {
     @Published var step: Int?
     private var task: Task<Void, Never>?
 
-    @MainActor func run(then start: @escaping () -> Void) {
+    /// `ready` says whether a round can start right now (1.35.5): if it cannot – the session is still starting –
+    /// nothing is counted, so the screen never says ARM:ed without a round.
+    @MainActor func run(ready: @escaping () -> Bool = { true }, then start: @escaping () -> Void) {
         guard WatchSettings.startCountdown else { start(); return }
         guard step == nil else { return }          // already counting
+        guard ready() else { WKInterfaceDevice.current().play(.failure); return }
         task = Task { @MainActor in
             for n in 1...3 {
                 withAnimation(.easeOut(duration: 0.15)) { self.step = n }
                 WKInterfaceDevice.current().play(.click)
                 try? await Task.sleep(nanoseconds: 800_000_000)
                 if Task.isCancelled { return }
+            }
+            guard ready() else {                     // the session ended or stopped during the count
+                self.step = nil; self.task = nil
+                WKInterfaceDevice.current().play(.failure)
+                return
             }
             start()                                  // the round starts exactly when the screen says ARM:ed
             withAnimation(.spring(duration: 0.3)) { self.step = 4 }
@@ -535,7 +547,7 @@ struct DoubleTapHighlight: ViewModifier {
                 if action == "big" {
                     if manager.activity.isAirsoft && !manager.inRound {
                         if WatchSettings.startCountdown {
-                            ArmCountdown.shared.run { manager.toggleRound() }      // (1.35.4) 1 · 2 · 3 · ARM:ed
+                            ArmCountdown.shared.run(ready: { manager.canToggleRound }) { manager.toggleRound() }      // (1.35.4) 1 · 2 · 3 · ARM:ed
                         } else {
                             manager.toggleRound()
                             show("play.fill", .green)

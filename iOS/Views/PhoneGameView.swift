@@ -20,6 +20,10 @@ struct PhoneGameView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background { TechBackground() }
             .environment(\.colorScheme, .dark)
+            #if DEBUG
+            // for screenshots: `defaults write <bundle id> demoArmStep 2` freezes the start count at that step (4 = ARM:ed)
+            .onAppear { let d = UserDefaults.standard.integer(forKey: "demoArmStep"); if d > 0 { PhoneArmCountdown.shared.step = d } }
+            #endif
             .navigationTitle(game.running ? game.name : "Game on iPhone")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -33,6 +37,7 @@ struct PhoneGameView: View {
                 Button("End and save", role: .destructive) { game.end(); dismiss() }
             }
         }
+        .overlay { PhoneArmCountdownOverlay() }
         .tint(Tech.orange)
         .interactiveDismissDisabled(game.running)
     }
@@ -95,7 +100,11 @@ struct PhoneGameView: View {
                 }
                 Text(tr(sensor.status)).font(.footnote).foregroundStyle(Tech.label).frame(maxWidth: .infinity, alignment: .trailing)
 
-                Button { game.roundCall(start: !game.inRound) } label: {
+                Button {
+                    // (1.35.5) GAME ON counts 1 · 2 · 3 · ARM:ed like the watch; GAME OVER is immediate
+                    if game.inRound { game.roundCall(start: false) }
+                    else { PhoneArmCountdown.shared.run { game.roundCall(start: true) } }
+                } label: {
                     VStack(spacing: 4) {
                         Text(game.inRound ? "GAME OVER" : "GAME ON").font(.system(size: 34, weight: .heavy)).tracking(1)
                         if game.inRound, let rs = game.roundStart {
@@ -147,7 +156,7 @@ struct PhoneGameView: View {
         }
     }
 
-    private func markButton(_ type: String, _ title: String, _ icon: String, _ color: Color) -> some View {
+    private func markButton(_ type: String, _ title: LocalizedStringKey, _ icon: String, _ color: Color) -> some View {
         Button { game.mark(type) } label: {
             HStack(spacing: 10) {
                 Image(systemName: icon).font(.system(size: 22, weight: .bold)).foregroundStyle(color).frame(width: 30)
@@ -234,5 +243,92 @@ struct HeartSensorView: View {
             .onAppear { if sensor.rememberedName != nil && sensor.connectedName == nil { sensor.connect() } }
         }
         .tint(Tech.orange)
+    }
+}
+
+// MARK: - start countdown (1.35.5)
+
+/// The watch's start count on the iPhone: GAME ON counts 1, 2, 3 big on the screen, then shows the ARM logo ("ARM:ed")
+/// as the round begins. A tap during the count cancels it. Settings › Game on iPhone › Start countdown turns it off.
+final class PhoneArmCountdown: ObservableObject {
+    static let shared = PhoneArmCountdown()
+    static let key = "phoneStartCountdown"
+    static var isOn: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+    /// 1, 2, 3 while counting; 4 = armed (the round has started)
+    @Published var step: Int?
+    private var task: Task<Void, Never>?
+
+    @MainActor func run(then start: @escaping () -> Void) {
+        guard Self.isOn else { start(); return }
+        guard step == nil else { return }          // already counting
+        task = Task { @MainActor in
+            for n in 1...3 {
+                withAnimation(.easeOut(duration: 0.15)) { self.step = n }
+                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                try? await Task.sleep(nanoseconds: 800_000_000)
+                if Task.isCancelled { return }
+            }
+            start()                                  // the round starts exactly when the screen says ARM:ed
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            withAnimation(.spring(duration: 0.3)) { self.step = 4 }
+            try? await Task.sleep(nanoseconds: 1_300_000_000)
+            withAnimation(.easeIn(duration: 0.25)) { self.step = nil }
+            self.task = nil
+        }
+    }
+
+    @MainActor func cancel() {
+        guard let s = step, s < 4 else { return }   // once armed the round is on
+        task?.cancel()
+        task = nil
+        step = nil
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    }
+}
+
+struct PhoneArmCountdownOverlay: View {
+    @ObservedObject private var arm = PhoneArmCountdown.shared
+    private let cyan = Color(red: 0, green: 1, blue: 1)
+
+    var body: some View {
+        if let step = arm.step {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                if step < 4 {
+                    VStack(spacing: 18) {
+                        Text("GAME ON").font(Tech.mono(22, .heavy)).tracking(2).foregroundStyle(Tech.label)
+                        Text(verbatim: "\(step)")
+                            .font(Tech.mono(260, .heavy)).foregroundStyle(Tech.orange)
+                            .minimumScaleFactor(0.4).lineLimit(1)
+                            .shadow(color: Tech.orange.opacity(0.45), radius: 26)
+                            .contentTransition(.numericText())
+                            .id(step).transition(.scale(scale: 1.35).combined(with: .opacity))
+                        HStack(spacing: 10) {
+                            ForEach(1...3, id: \.self) { i in
+                                ChamferShape(cut: 5).fill(i <= step ? Tech.orange : Color.white.opacity(0.16))
+                                    .frame(width: 64, height: 14)
+                            }
+                        }
+                        Text("Tap to cancel").font(.system(size: 17, weight: .semibold)).foregroundStyle(Tech.label).padding(.top, 14)
+                    }
+                    .padding(24)
+                } else {
+                    VStack(spacing: 20) {
+                        HStack(alignment: .center, spacing: 8) {
+                            Image("ARMLogo").resizable().scaledToFit().frame(width: 230)
+                            Text(verbatim: ":ed").font(.system(size: 64, weight: .heavy)).foregroundStyle(cyan)
+                                .shadow(color: cyan.opacity(0.7), radius: 12)
+                        }
+                        Text("GAME ON").font(Tech.mono(26, .heavy)).tracking(2).foregroundStyle(.green)
+                    }
+                    .transition(.scale(scale: 0.8).combined(with: .opacity))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Armed. Game on.")
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { arm.cancel() }
+            .transition(.opacity)
+        }
     }
 }

@@ -33,7 +33,7 @@ struct StatsView: View {
         List {
             TechSection {
                 Picker("Period", selection: $period) {
-                    ForEach(Period.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Period.allCases) { Text(tr($0.rawValue)).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 Toggle("Airsoft only", isOn: $airsoftOnly)

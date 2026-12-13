@@ -113,6 +113,7 @@ struct PhoneSettingsView: View {
     @AppStorage(PhoneSettings.Keys.gpxHz) private var gpxHz = 10
     @AppStorage(PhoneSettings.Keys.iCloudDrop) private var iCloudDrop = true
     @AppStorage(WatchTheme.key) private var watchTheme = WatchTheme.fallback.rawValue
+    @AppStorage(PhoneArmCountdown.key) private var phoneStartCountdown = true     // (1.35.5)
     @AppStorage(AppLanguage.key) private var language = AppLanguage.system.rawValue   // (1.25.0)
     @AppStorage(TeamShare.Keys.on) private var teamOn = false              // (1.21.0)
     @AppStorage(TeamShare.Keys.code) private var teamCode = ""
@@ -253,6 +254,13 @@ struct PhoneSettingsView: View {
                     }
                 } footer: {
                     Text("While a game is recording, your position goes to iCloud every few seconds under the team code, and your teammates appear on the watch's Team page (swipe down from the map). Everyone uses the same code. Needs mobile data and iCloud on the iPhone. Your position is taken off when the game ends. Check the game's rules: some games don't allow live positions. Show me on AVM Live: people watching the team code on an Apple TV also see your heart rate, shots, hits, kills, round and the kuulaportti.fi game you are at. Share every game with the team: each finished game's package goes to the team's list (⋯ › Team games), where teammates can download it for their video editor; you can also share games one by one from the game's page.")
+                }
+
+                // (1.35.5) the 1 · 2 · 3 · ARM:ed count when a round is started on the iPhone
+                TechSection("Game on iPhone") {
+                    Toggle("Start countdown", isOn: $phoneStartCountdown)
+                } footer: {
+                    Text("GAME ON counts 1 · 2 · 3 and then shows ARM:ed as the round starts. Tap during the count to cancel.")
                 }
 
                 TechSection("iPhone compass") {

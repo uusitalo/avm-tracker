@@ -114,10 +114,16 @@ if [ $OK = 1 ]; then
   echo "Done. Apple emails you when the build is processed; then it is in TestFlight for your development group."
   [ "$B" != "$BUILD" ] && echo "(Uploaded as build $B; the project still says $BUILD.)"
   # (1.35.2) the iPhone + Watch build also goes to the Friends group (public link) and Apple's beta review by itself
-  if [ "$WHAT" != "2" ] && [ -n "$KEYFILE" ] && [ -n "$ISSUER" ]; then
+  if [ -n "$KEYFILE" ] && [ -n "$ISSUER" ]; then
     echo; echo "Adding it to Friends (public link). This waits until Apple has processed the build (5–30 min) –"
     echo "keep this window open."
-    python3 Config/add-to-friends.py "$B" "$VER" || echo "Add it by hand: App Store Connect › TestFlight › Friends › Builds › +"
+    if [ "$WHAT" != "2" ]; then
+      python3 Config/add-to-friends.py "$B" "$VER" || echo "Add it by hand: App Store Connect › TestFlight › Friends › Builds › +"
+    fi
+    # (1.35.5) the Apple TV build goes to Friends too
+    if [ "$WHAT" != "1" ]; then
+      python3 Config/add-to-friends.py "$B" "$VER" TV_OS || echo "Add AVM Live by hand: App Store Connect › TestFlight › Friends › Builds › +"
+    fi
   else
     echo "For the public link: App Store Connect › TestFlight › Friends › Builds › + (Apple reviews it)."
   fi

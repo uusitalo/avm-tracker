@@ -79,7 +79,7 @@ struct LiveView: View {
                 Text("bpm").font(Tech.mono(15, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(HRZones.name(live.zone)).font(Tech.mono(14, .bold)).textCase(.uppercase).foregroundStyle(color)
+                    Text(zoneLabel(live.zone)).font(Tech.mono(14, .bold)).textCase(.uppercase).foregroundStyle(color)
                     if let t = live.bpmTime {
                         Text("\(Int(max(0, now.timeIntervalSince(t)))) s ago").font(.caption).foregroundStyle(Tech.label)
                     }
@@ -125,7 +125,7 @@ struct LiveView: View {
     private func statGrid(_ now: Date) -> some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
             tile("flag.checkered", live.inRound ? "Round \(live.round)" : (live.round > 0 ? "Between rounds" : "No round yet"),
-                 live.inRound ? (live.roundStart.map { Fmt.duration(now.timeIntervalSince($0)) } ?? "--") : "\(live.round) played",
+                 live.inRound ? (live.roundStart.map { Fmt.duration(now.timeIntervalSince($0)) } ?? "--") : String(localized: "\(live.round) played"),
                  live.inRound ? .green : Tech.label)
             tile("scope", "Wrist shots", live.inRound ? "\(live.roundShots) / \(live.shots)" : "\(live.shots)", .red)
             tile("flame.fill", "Energy", "\(Int(live.kcal)) kcal", .orange)
@@ -284,11 +284,11 @@ struct LiveView: View {
         }
     }
 
-    private func tile(_ icon: String, _ title: String, _ value: String, _ color: Color) -> some View {
+    private func tile(_ icon: String, _ title: LocalizedStringKey, _ value: String, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 5) {
                 Image(systemName: icon).font(.system(size: 12, weight: .bold)).foregroundStyle(color).frame(height: 15)
-                Text(title).font(Tech.mono(11, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)   // as before: not looked up
+                Text(title).font(Tech.mono(11, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             Text(tr(value)).font(Tech.mono(19, .bold)).foregroundStyle(.white)

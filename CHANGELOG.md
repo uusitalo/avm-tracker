@@ -4,6 +4,14 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.5 – 2026-12-13
+
+- **The start count on the iPhone too:** GAME ON in *Start on iPhone* now counts *1 · 2 · 3* and shows the ARM logo – *ARM:ed* – as the round starts, like on the watch. Tap during the count to cancel. Turn it off in Settings › Game on iPhone › *Start countdown*.
+- **Watch: no false ARM:ed.** If you pressed GAME ON in the first second of a session, before the watch was really recording, the count ran and showed ARM:ed although no round started. Now the watch gives a short "no" buzz instead; press again a moment later.
+- **Watch: the hold-to-end countdown** has a plain black background and an angled Cancel button, like the start count.
+- **Finnish on the iPhone:** the mark buttons in the iPhone game (Kohokohta, Tappo, Osuma, Muistiinpano), the Live page's tile titles, the period picker in Statistics and the heart-rate zone names (Lepo, Alue 1…) are now translated.
+- **Behind the scenes:** the upload script now also puts the Apple TV build in the Friends group and sends it to Apple's beta review.
+
 ## 1.35.4 – 2026-12-13
 
 - **GAME ON counts you in:** starting a round now counts *1 · 2 · 3* big on the watch and then shows the ARM logo – *ARM:ed* – as the round starts. Tap during the count to cancel. Turn it off in the watch's Settings › Game › *Start countdown*.

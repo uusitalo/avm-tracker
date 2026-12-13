@@ -346,7 +346,7 @@ struct ZoneBarRow: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Text(HRZones.name(zone)).font(Tech.mono(12, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
+            Text(zoneLabel(zone)).font(Tech.mono(12, .semibold)).textCase(.uppercase).foregroundStyle(Tech.label)
                 .lineLimit(1).minimumScaleFactor(0.7)
                 .frame(width: 58, alignment: .leading)
             GeometryReader { geo in
@@ -568,3 +568,6 @@ struct TechGrid: View {
         .allowsHitTesting(false)
     }
 }
+
+/// (1.35.5) A heart-rate zone's name, looked up in the string catalog ("Rest", "Zone 3").
+func zoneLabel(_ zone: Int) -> LocalizedStringKey { zone == 0 ? "Rest" : "Zone \(zone)" }

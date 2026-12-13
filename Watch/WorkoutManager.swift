@@ -421,6 +421,9 @@ final class WorkoutManager: NSObject, ObservableObject {
 
     func toggleRound() { toggleRound(timer: true) }
 
+    /// (1.35.5) A round can only start once the session is really running (a second or so after the start).
+    var canToggleRound: Bool { phase == .running || phase == .paused }
+
     /// "Game on" / "Game over" (Finnish: "Peli käy" / "Peli ohi").
     private func toggleRound(timer: Bool) {
         sensors.noteTouch()          // (1.18.1) a tap jolts the watch: not a wrist shot
