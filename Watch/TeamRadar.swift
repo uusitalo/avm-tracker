@@ -54,6 +54,18 @@ final class TeamRadar: ObservableObject {
     @Published var alert: Ping?
     private var seenPings: Set<String> = []
 
+    #if DEBUG
+    /// Demo teammates for the simulator: defaults write … demoRadar -int 1
+    func demo() {
+        mates = [Mate(name: "Aki", side: "blue", east: 40, north: 70, age: 2, heading: nil, lat: nil, lon: nil),
+                 Mate(name: "Mira", side: "blue", east: -120, north: 30, age: 4, heading: nil, lat: nil, lon: nil),
+                 Mate(name: "Tom", side: "blue", east: 60, north: -310, age: 3, heading: nil, lat: nil, lon: nil)]
+        heading = 20
+        received = Date()
+        off = false
+    }
+    #endif
+
     func receive(_ m: [String: Any]) {
         let rows = (m["mates"] as? [[Any]]) ?? []
         let list: [Mate] = rows.compactMap { r in

@@ -382,13 +382,71 @@ final class StopCountdown: ObservableObject {
         task = nil
         count = nil
     }
+
+    // (1.36.2) "End & save?" after holding the big button: the hold alone ends nothing.
+    @Published var asking = false
+    @Published var armed = false            // touches count only after a second, so the finger that held cannot answer
+    private var onYes: (() -> Void)?
+    private var askTask: Task<Void, Never>?
+
+    /// Asks before ending. No answer in 12 seconds: the recording goes on.
+    @MainActor func ask(then action: @escaping () -> Void) {
+        askTask?.cancel()
+        onYes = action
+        armed = false
+        asking = true
+        WKInterfaceDevice.current().play(.notification)
+        askTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_000_000_000)
+            if Task.isCancelled { return }
+            self.armed = true
+            try? await Task.sleep(nanoseconds: 11_000_000_000)
+            if Task.isCancelled { return }
+            self.asking = false
+            self.onYes = nil
+        }
+    }
+
+    @MainActor func answer(_ yes: Bool) {
+        askTask?.cancel()
+        askTask = nil
+        let action = onYes
+        onYes = nil
+        asking = false
+        if yes { action?() }
+    }
 }
 
 struct StopCountdownOverlay: View {
     @ObservedObject private var stop = StopCountdown.shared
 
     var body: some View {
-        if let n = stop.count {
+        if stop.asking {
+            // (1.36.2) the question after a hold: End & save is its own, smaller button at the top; Keep recording is the big one
+            ZStack {
+                Color.black.ignoresSafeArea()
+                VStack(spacing: 8) {
+                    Text("End & save?").font(Tech.mono(14, .heavy)).textCase(.uppercase).foregroundStyle(.red)
+                    Button { stop.answer(true) } label: {
+                        Label("End & save", systemImage: "stop.fill").font(Tech.mono(13, .heavy)).textCase(.uppercase)
+                            .frame(maxWidth: .infinity).padding(.vertical, 9)
+                            .background { ChamferShape(cut: 7).fill(Color.red.opacity(0.30)) }
+                            .overlay { ChamferShape(cut: 7).stroke(Color.red, lineWidth: 1) }
+                    }
+                    .buttonStyle(.plain)
+                    Button { stop.answer(false) } label: {
+                        Text("Keep recording").font(Tech.mono(14, .heavy)).textCase(.uppercase)
+                            .frame(maxWidth: .infinity).padding(.vertical, 18)
+                            .background { ChamferShape(cut: 8).fill(Color.white.opacity(0.12)) }
+                            .overlay { ChamferShape(cut: 8).stroke(Color.white.opacity(0.45), lineWidth: 1) }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 8)
+            }
+            .allowsHitTesting(stop.armed)
+            .transition(.opacity)
+        } else if let n = stop.count {
             ZStack {
                 Color.black.ignoresSafeArea()
                 VStack(spacing: 2) {

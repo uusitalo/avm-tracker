@@ -189,7 +189,8 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
                     .num("steps", data.numberOfSteps.doubleValue, 0)
                     .num("dist", data.distance?.doubleValue, 1)
                     .num("cad", data.currentCadence?.doubleValue, 3)
-                    .num("pace", data.currentPace?.doubleValue, 3))
+                    .num("pace", data.currentPace?.doubleValue, 3)
+                    .num("floors", data.floorsAscended?.doubleValue, 0))     // (1.36.0)
             }
         }
 

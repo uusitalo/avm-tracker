@@ -143,7 +143,7 @@ public struct LocSample: Equatable {
 
 public struct AltSample: Equatable { public var t: Double; public var rel: Double; public var p: Double? }
 public struct HeadingSample: Equatable { public var t: Double; public var mag: Double; public var tru: Double?; public var acc: Double? }
-public struct PedSample: Equatable { public var t: Double; public var steps: Double; public var dist: Double?; public var cad: Double?; public var pace: Double? }
+public struct PedSample: Equatable { public var t: Double; public var steps: Double; public var dist: Double?; public var cad: Double?; public var pace: Double?; public var floors: Double? = nil }
 /// Wrist motion, 10 windows a second: `rms` = sharp kicks (high-passed), `act` = body movement (g).
 public struct MotionWindow: Equatable { public var t: Double; public var hz: Double; public var rms: [Double]; public var act: [Double]? }
 public struct RecoilEvent: Equatable { public var t: Double; public var g: Double }
@@ -234,6 +234,7 @@ public struct Session {
     public var casts: [CastEvent] = []           // (1.14.0) fishing
     public var reels: [ReelSpell] = []
     public var stats: [StatSample] = []
+    public var health: [HealthReading] = []      // (1.36.0) what Health measured besides heart rate (`hx` lines)
     public var phoneMotion: [PhoneMotion] = []
     public var phoneHeadings: [HeadingSample] = []
     public var phoneLocations: [LocSample] = []
@@ -327,6 +328,9 @@ private struct RawLine: Decodable {
     var dist: Double?
     var cad: Double?
     var pace: Double?
+    var floors: Double?         // (1.36.0) ped
+    var m: String?              // (1.36.0) hx: the meter
+    var val: Double?            // (1.36.0) hx: its value
     var hz: Double?
     var rms: [Double]?
     var g: Double?
@@ -412,7 +416,10 @@ public extension Session {
                 s.headings.append(HeadingSample(t: t, mag: mag, tru: r.tru, acc: r.acc))
             case "ped":
                 guard let t = r.t, let steps = r.steps else { return }
-                s.pedometer.append(PedSample(t: t, steps: steps, dist: r.dist, cad: r.cad, pace: r.pace))
+                s.pedometer.append(PedSample(t: t, steps: steps, dist: r.dist, cad: r.cad, pace: r.pace, floors: r.floors))
+            case "hx":
+                guard let t = r.t, let m = r.m, let v = r.val, v.isFinite else { return }
+                s.health.append(HealthReading(t: t, e: max(t, r.e ?? t), m: m, v: v, src: r.src ?? "hk"))
             case "mot":
                 guard let t = r.t, let rms = r.rms else { return }
                 s.motion.append(MotionWindow(t: t, hz: r.hz ?? 10, rms: rms, act: r.act))
@@ -529,6 +536,9 @@ public extension Session {
         s.altitudes.sort { $0.t < $1.t }
         s.headings.sort { $0.t < $1.t }
         s.pedometer.sort { $0.t < $1.t }
+        // (1.36.0) the same reading can be in the log twice (read again from Health on the iPhone): keep one
+        var seenHealth = Set<String>()
+        s.health = s.health.sorted { $0.t < $1.t }.filter { seenHealth.insert("\($0.m)|\(Int64(($0.t * 10).rounded()))").inserted }
         s.repairMotionClock()
         s.motion.sort { $0.t < $1.t }
         s.recoils.sort { $0.t < $1.t }

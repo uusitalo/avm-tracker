@@ -68,6 +68,13 @@ final class CameraLink: NSObject, ObservableObject {
         didSet { UserDefaults.standard.set(followWatch, forKey: "camFollowWatch") }
     }
 
+    // (1.36.1) the default camera: the one of mine that is listed first, here and on the watch
+    @Published private(set) var defaultID: String? = UserDefaults.standard.string(forKey: "camDefault")
+    /// Look for my saved cameras as soon as the app opens, so they connect without visiting the Cameras page.
+    @Published var autoFind = UserDefaults.standard.object(forKey: "camAutoFind") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(autoFind, forKey: "camAutoFind") }
+    }
+
     private var central: CBCentralManager?
     private var seq: UInt16 = UInt16.random(in: 1...30000)
     private let location = CLLocationManager()
@@ -114,7 +121,7 @@ final class CameraLink: NSObject, ObservableObject {
 
     // MARK: scanning
 
-    func start() {
+    func start(quiet: Bool = false) {
         #if DEBUG
         // demo list for the simulator (no Bluetooth there): defaults write … demoCameras -int 1
         if UserDefaults.standard.integer(forKey: "demoCameras") > 0, cameras.isEmpty {
@@ -126,6 +133,7 @@ final class CameraLink: NSObject, ObservableObject {
             let helmet = fake("OsmoAction5Pro-3F2A", .dji, -52, state: "ready", mine: true, nick: "Helmet")
             helmet.model = "Osmo Action 5 Pro"; helmet.battery = 84; helmet.video = "4K 60 · RockSteady"; helmet.remainingSeconds = 5400
             let gone = fake("OsmoAction4-22D8", .dji, -88); gone.quiet = true
+            defaultID = helmet.id.uuidString          // (not saved: the demo list is new every time)
             cameras = [helmet, fake("GoPro 4471", .gopro, -70, state: "saved", mine: true, nick: "Gun"),
                        fake("OsmoAction5Pro-91C4", .dji, -46), fake("OsmoAction5Pro-7B10", .dji, -63),
                        fake("OsmoAction5Pro-C0D2", .dji, -71), fake("GoPro 8830", .gopro, -79), gone]
@@ -134,10 +142,20 @@ final class CameraLink: NSObject, ObservableObject {
         }
         #endif
         if central == nil {
-            central = CBCentralManager(delegate: self, queue: nil, options: [CBCentralManagerOptionShowPowerAlertKey: true])
+            // (opened by itself: no "turn Bluetooth on" pop-up from iOS)
+            central = CBCentralManager(delegate: self, queue: nil, options: [CBCentralManagerOptionShowPowerAlertKey: !quiet])
         } else if central?.state == .poweredOn {
             scan()
         }
+    }
+
+    /// (1.36.1) The app came to the front: look for my saved cameras, so the default one connects by itself.
+    func appOpened() {
+        guard autoFind, !known.isEmpty, !scanning else { return }
+        // everything of mine is connected already (or being connected): nothing to look for
+        let mine = cameras.filter(\.mine)
+        if !mine.isEmpty, mine.allSatisfy(\.busy), mine.count >= known.count { return }
+        start(quiet: true)
     }
 
     func scan() {
@@ -176,6 +194,7 @@ final class CameraLink: NSObject, ObservableObject {
         guard let c = central else { return }
         let nicks = UserDefaults.standard.dictionary(forKey: nickKey) as? [String: String] ?? [:]
         let names = UserDefaults.standard.dictionary(forKey: nameKey) as? [String: String] ?? [:]
+        pickDefault()
         let missing = known.keys.compactMap(UUID.init).filter { id in !cameras.contains { $0.id == id } }
         for p in c.retrievePeripherals(withIdentifiers: missing) {
             let key = p.identifier.uuidString
@@ -219,6 +238,7 @@ final class CameraLink: NSObject, ObservableObject {
         needsSort = false
         let sorted = cameras.sorted { a, b in
             if a.mine != b.mine { return a.mine }
+            if isDefault(a) != isDefault(b) { return isDefault(a) }      // (1.36.1) the default one on top
             if a.busy != b.busy { return a.busy }
             if a.quiet != b.quiet { return !a.quiet }
             if a.sortRSSI != b.sortRSSI { return a.sortRSSI > b.sortRSSI }
@@ -237,11 +257,37 @@ final class CameraLink: NSObject, ObservableObject {
         UserDefaults.standard.set(d, forKey: nickKey)
     }
 
+    // MARK: the default camera (1.36.1)
+
+    func isDefault(_ cam: Camera) -> Bool { cam.mine && cam.id.uuidString == defaultID }
+
+    /// Make one of my cameras the default: first in the list here and on the watch.
+    func makeDefault(_ cam: Camera) {
+        guard cam.mine else { return }
+        setDefault(cam.id.uuidString)
+        say("\(cam.title): now the default camera")
+        sortCameras()
+    }
+
+    private func setDefault(_ id: String?) {
+        defaultID = id
+        UserDefaults.standard.set(id, forKey: "camDefault")
+    }
+
+    /// With one saved camera it is the default by itself; a default that was forgotten is dropped.
+    private func pickDefault() {
+        let k = known
+        if let d = defaultID, k[d] == nil { setDefault(nil) }
+        if defaultID == nil, k.count == 1 { setDefault(k.keys.first) }
+    }
+
     /// Not my camera after all: disconnect, and never connect to it by itself again.
     func forgetCamera(_ cam: Camera) {
         var k = known
         k[cam.id.uuidString] = nil
         UserDefaults.standard.set(k, forKey: knownKey)
+        if defaultID == cam.id.uuidString { setDefault(nil) }
+        pickDefault()
         rename(cam, to: "")
         cam.mine = false
         say("\(cam.name): forgotten – it will not connect by itself any more")
@@ -390,6 +436,7 @@ final class CameraLink: NSObject, ObservableObject {
         n[cam.id.uuidString] = cam.name
         UserDefaults.standard.set(n, forKey: nameKey)
         cam.mine = true                              // (1.35.8)
+        if defaultID == nil { setDefault(cam.id.uuidString) }      // (1.36.1) the first camera saved is the default
         sortCameras()
     }
 

@@ -127,7 +127,7 @@ The Highlight marker also puts a HiLight on GoPros (Settings › Highlight → c
 - **iPhone compass** card on top. It starts with the watch. Put the phone **upright in a chest pouch** (screen in or out, either works). Walk normally at the start so it learns its forward direction. If it asks, move the phone in a figure 8 to calibrate the compass.
 - Sessions arrive by themselves. Tap one for the map, chart, rounds and markers.
 - **Export for the video editor** (share sheet / AirDrop):
-  - **Apple Health style export.zip** – AirDrop it to the Mac: AVM Swift picks up `export.zip` in Downloads by itself (heart rate, route, steps, energy). Works with the Windows/Linux and Python apps too, like a normal Health export.
+  - **Apple Health style export.zip** – AirDrop it to the Mac: AVM Swift picks up `export.zip` in Downloads by itself (heart rate, route, steps, energy; from 1.36.0 also floors, effort, noise level, blood oxygen, heart-rate variability and running speed for the editor's *Health meters*). Works with the Windows/Linux and Python apps too, like a normal Health export.
   - **GPX with heart rate** – for AVM's “Choose GPX” (it reads the heart rate from the GPX), and other tools.
   - **AVM package (.zip)** – everything (see FORMAT.md), including facing direction, markers, rounds and wrist shots for a future AVM import.
 - **Statistics** (chart button): totals, kills and hits, records, fields and months over all your games.

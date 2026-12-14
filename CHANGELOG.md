@@ -4,6 +4,48 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.36.2 – 2026-12-14
+
+- **A long press can no longer end the whole recording by accident.** On 13.12. a game was ended and saved 13 minutes in, and the next two hours were not recorded – so no heart rate for most of the videos. Holding the big button for five seconds ended the whole game when no round was running, and a sleeve or a glove resting on the screen can hold a button too.
+  - Now the hold only **asks**: *End & save?* with two buttons, **Keep recording** (the big one) and **End & save**. Only a separate tap on *End & save* ends the game. The question ignores touches for the first second, so the finger (or sleeve) that held cannot answer it, and with no answer in 12 seconds the recording simply goes on.
+  - Ending a **round** by holding works as before. So does the *End* button on the Controls page (tap, 5-second count with Cancel).
+- **The watch buzzes three times when a game ends**, so an end you did not mean is felt on the wrist.
+- **The log now says what ended a game**: the hold, the End button, or watchOS itself (for example when another workout is started on the watch). Next time a game ends by surprise, the reason can be read from the file.
+- Tip: the *Lock* button on the Controls page (water lock) turns the touch screen off for the whole game – turn the crown to unlock.
+- In Finnish too.
+- Build 89.
+
+## 1.36.1 – 2026-12-14
+
+- **Your own camera is the default.** A camera you connect once has been saved under *My cameras* since 1.35.8. Now:
+  - **The app looks for your saved cameras as soon as it opens** and connects them by itself – no need to go to the Action cameras page. On/off: Action cameras › *Connect my cameras when the app opens* (on to start with). It makes no "turn Bluetooth on" pop-up when Bluetooth is off.
+  - **The first camera you save is the default**, marked *DEFAULT*: always first in the list, on the iPhone and on the watch. With several cameras of your own, change it from a camera's ⋯ › *Make this the default*.
+  - **Other people's cameras stay out of the way.** Once you have a camera of your own, the others nearby are behind one row, *Show other cameras nearby (5)*, instead of filling the page.
+- **The easy way to save yours:** at home, with only your own camera on, open Action cameras, press *This is my camera – connect* and allow it on the camera. From then on it is found by itself at the field, however many of the same model are around.
+- In Finnish too.
+- Build 88.
+
+## 1.36.0 – 2026-12-14
+
+- **More health data for the video's Health meters.** A game now carries everything the Watch measured, not only heart rate, steps, energy and distance:
+  - **Floors climbed** – counted by the Watch's step sensor during the game (on a watch without it: from the barometer, one floor for every 3 m gained).
+  - **Effort (MET), noise level, blood oxygen, heart-rate variability and breathing rate** – read from Apple Health when the game ends. The Watch decides itself when it measures these: effort comes all through a game; noise level needs *Environmental Sound Measurements* on (Watch › Settings › Noise); blood oxygen and heart-rate variability are taken now and then, mostly when your arm is still (a reading from up to an hour before the game counts too); breathing rate only while you sleep, so a game hardly ever has it.
+  - **Running speed and stride length** – from the tracker's own GPS and step rhythm, whenever you run (140+ steps a minute and 6.5+ km/h).
+  - **Running power, ground contact time and vertical oscillation** – the Watch makes these only in a workout recorded as an *Outdoor Run*. A game is saved as a hike, so these stay empty; if Health has them for the time of the game, they are taken along.
+  - **Temperature and humidity** – taken along when the workout itself carries a weather note (Apple's Workout app writes one; for games imported from Health this now comes through).
+- **The Watch asks once more for Health access** when the next game starts, for the new readings. Anything you leave off is just left out.
+- **iPhone:** a game's *Refresh heart rate from Health* now also brings the readings above that reached Health after the game ended, and *Import from Health* takes them along for older workouts.
+- **Export:** the readings are in `apple_health_export/export.xml` as the same records Apple's own export uses, so the video editors show them without an update, and in a new `health.csv`. The log has a new `hx` line and `floors` in the `ped` line (FORMAT.md).
+- Elevation was already there (the route's height), as were steps, energy and distance. If a video shows *no data* for those, the game's export has not been loaded into it.
+- Build 87.
+
+## 1.35.9 – 2026-12-14
+
+- **Watch Team radar: zoom.** **+** and **−** on the left of the radar change its range in steps: 50, 100, 200, 400, 800 m, 1.6 km and 5 km. The range is shown top right with an *AUTO* lamp: lit, the radar picks the range that fits everyone, as before; tap it to switch between that and holding the range shown. The watch remembers your choice.
+- **Teammates outside the range** are shown as a hollow dot on the rim, in their direction.
+- **Bigger radar on small watches.** With three teammates listed, the radar used to shrink to a thumbnail on a 40 mm watch. Now the radar gets the room and the list shows as many names as fit under it – nearest first.
+- The range label, which was hidden under the yellow call button, is now visible.
+
 ## 1.35.8 – 2026-12-14
 
 - **Finding your own camera in a crowd.** When many people have the same camera, the list used to be a row of look-alike names. Now:

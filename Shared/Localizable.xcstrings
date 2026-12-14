@@ -7563,6 +7563,106 @@
           }
         }
       }
+    },
+    "AUTO" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AUTO"
+          }
+        }
+      }
+    },
+    "Radar range" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutkan kantama"
+          }
+        }
+      }
+    },
+    "DEFAULT" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OLETUS"
+          }
+        }
+      }
+    },
+    "Make this the default" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aseta oletukseksi"
+          }
+        }
+      }
+    },
+    "Hide other cameras" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Piilota muut kamerat"
+          }
+        }
+      }
+    },
+    "Show other cameras nearby (%lld)" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä muut lähellä olevat kamerat (%lld)"
+          }
+        }
+      }
+    },
+    "Connect my cameras when the app opens" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistä omat kamerat, kun sovellus avataan"
+          }
+        }
+      }
+    },
+    "A camera you have connected once is saved under My cameras. With this on, the app looks for them every time it opens, and they connect by themselves – no need to come to this page. The first one you save is the default: it is listed first, here and on the watch." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerran yhdistetty kamera tallentuu kohtaan Omat kamerat. Kun tämä on päällä, sovellus etsii ne aina avautuessaan ja ne yhdistyvät itsestään – tälle sivulle ei tarvitse tulla. Ensimmäinen tallentamasi kamera on oletus: se näkyy listassa ensimmäisenä, täällä ja kellossa."
+          }
+        }
+      }
+    },
+    "End & save?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lopeta ja tallenna?"
+          }
+        }
+      }
+    },
+    "Hold five seconds, then confirm, to end and save" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pidä viisi sekuntia ja vahvista lopettaaksesi ja tallentaaksesi"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

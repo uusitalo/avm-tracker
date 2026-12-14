@@ -23,6 +23,7 @@ struct AVMTrackerApp: App {
                     if phase == .active {
                         KuulaportiService.shared.processPending()
                         GameLiveActivity.shared.update(from: LiveSession.shared)   // (1.33.0) iOS starts it only now
+                        CameraLink.shared.appOpened()                              // (1.36.1) my saved cameras connect by themselves
                     }
                 }
         }

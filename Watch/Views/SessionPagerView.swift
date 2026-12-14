@@ -52,8 +52,11 @@ struct SessionPagerView: View {
             let demo = UserDefaults.standard.integer(forKey: "demoArmStep")
             if demo > 0 { ArmCountdown.shared.step = demo }
             // `demoStop 3` shows the hold-to-end countdown at that number
-            let stop = UserDefaults.standard.integer(forKey: "demoStop")
+            if UserDefaults.standard.integer(forKey: "demoRadar") > 0 { TeamRadar.shared.demo() }
+        let stop = UserDefaults.standard.integer(forKey: "demoStop")
             if stop > 0 { StopCountdown.shared.title = "End & save"; StopCountdown.shared.cancellable = true; StopCountdown.shared.count = stop }
+            // `demoAsk 1` shows the "End & save?" question of a hold (1.36.2), as a long press cannot be made in the simulator
+            if UserDefaults.standard.integer(forKey: "demoAsk") > 0 { StopCountdown.shared.ask { manager.end(by: "hold") } }
             #endif
         }
         .onDisappear { CameraRemote.shared.end(); CameraRemote.shared.alert = nil }
@@ -309,9 +312,11 @@ struct MainActionButton: View {
             StopCountdown.shared.count = nil
             pressing = false
             lastRelease = Date()
-            if manager.inRound { manager.toggleRound() } else { manager.end() }
+            // (1.36.2) a hold alone never ends the whole game – a sleeve or a glove resting on the screen can hold too.
+            // It asks, and only a separate tap on End & save ends it.
+            if manager.inRound { manager.toggleRound() } else { StopCountdown.shared.ask { manager.end(by: "hold") } }
         }
-        .accessibilityHint(manager.inRound ? "Hold five seconds to end the round" : "Hold five seconds to end and save")
+        .accessibilityHint(manager.inRound ? "Hold five seconds to end the round" : "Hold five seconds, then confirm, to end and save")
     }
 
     @ViewBuilder private var label: some View {
@@ -960,7 +965,7 @@ struct ControlsPage: View {
                         if manager.phase == .paused { manager.resume() } else { manager.pause() }
                     }
                     RoundControl(title: "End", icon: "xmark", color: .red) {
-                        StopCountdown.shared.run(title: "End & save") { manager.end() }
+                        StopCountdown.shared.run(title: "End & save") { manager.end(by: "end-button") }
                     }
                     RoundControl(title: "Lock", icon: "drop.fill", color: .cyan) {
                         WKInterfaceDevice.current().enableWaterLock()
@@ -999,7 +1004,7 @@ struct ControlsPage: View {
         }
         .sheet(isPresented: $showTimer) { RoundTimerSheet() }
         .confirmationDialog("End and save this session?", isPresented: $confirmEnd, titleVisibility: .visible) {
-            Button("End & save", role: .destructive) { manager.end() }
+            Button("End & save", role: .destructive) { manager.end(by: "dialog") }
             Button("Keep recording", role: .cancel) {}
         }
     }

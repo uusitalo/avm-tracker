@@ -22,7 +22,7 @@ reads all of this and can be dropped into AVM Swift as is.
 | `loc` | GPS fix, every one (≈1 s) | `lat`, `lon`, `alt` (m), `ha`/`va` accuracy (m, negative = invalid), `spd` (m/s), `sa`, `crs` course (°, negative = unknown), `ca` |
 | `alt` | barometer | `rel` height change since start (m, ±0.1 m), `p` pressure (kPa) |
 | `hdg` | watch compass, ≤2/s | `mag`, `tru` (°), `acc` (°) |
-| `ped` | steps | `steps` (total), `dist` (m), `cad` (steps/s), `pace` (s/m) |
+| `ped` | steps | `steps` (total), `dist` (m), `cad` (steps/s), `pace` (s/m), (1.36.0) `floors` (floors climbed, total) |
 | `mot` | wrist motion intensity | `t` first window, `hz` (10), `rms` [g] – sharp kicks, 10 values = 1 s; `act` [g] (1.5.0) – body movement (steps, running, diving down), 10 values = 1 s |
 | `bat` | (1.17.0) the watch's battery, every 5 minutes | `level` 0…1 |
 | `cast` | (1.14.0) fishing: a cast | `g` peak body movement; `by` manual (added by hand) / undo (takes the newest cast away) |
@@ -35,8 +35,9 @@ reads all of this and can be dropped into AVM Swift as is.
 | `mark` | marker | `type` hit / kill / highlight / note, `by` button / quick (double tap) / health |
 | `round` | “Game on” / “Game over” (Finnish: “Peli käy” / “Peli ohi”) | `state` start / end, `n` round number |
 | `round` (1.10.0 additions) | undo and results | `state` also `cancel-start` (that round never started), `cancel-end` (that round goes on), `result` with `result` won / lost / draw (empty = cleared); `start` carries `team` |
-| `state` | session state | `state` paused / running / recovered / sync-open / sync-close / gps-error, (1.19.0) mic-on / mic-failed with `gun`, `mode`, `gunDB`, and kick-not-heard (a kick with no shot sound: a bump), `note` |
+| `state` | session state | `state` paused / running / recovered / sync-open / sync-close / gps-error, (1.19.0) mic-on / mic-failed with `gun`, `mode`, `gunDB`, and kick-not-heard (a kick with no shot sound: a bump), `note`; (1.36.2) end-by with `note` hold / end-button / dialog / system (watchOS ended the workout, not the app) – what ended the game, written just before `end` |
 | `stat` | totals every 30 s | `kcal` active energy, `dist` Health distance (m) |
+| `hx` (1.36.0) | a health reading besides heart rate, read from Apple Health when the game ends (and again by *Refresh heart rate from Health* on the iPhone, so the same reading can be there twice: keep one) | `t` start, `e` end, `m` meter, `val` value, `src`: `hk` (Health) or `workout` (the workout's own weather note). Meters and units: `spo2` blood oxygen (%), `resp` breathing rate (/min), `hrv` heart-rate variability SDNN (ms), `noise` noise level (dB, A-weighted), `effort` (MET = kcal/hr·kg), `power` running power (W), `runSpeed` (m/s), `stride` (m), `gct` ground contact time (ms), `vosc` vertical oscillation (cm), `temp` (°C), `hum` (%). `spo2` and `hrv` can be from up to an hour before the start, `resp` from 15 minutes before. Unknown meters: ignore |
 | `end` | last line | `kcal`, `dist`, `workout` (Health workout UUID), `recovered` true = closed after a crash |
 
 Heart rate: when lines for the same reading come from several places, the
@@ -92,9 +93,10 @@ say when the page was on screen.
 - `heading.csv` – facing direction 5×/s with its source (phone, gps, watch)
 - `rounds.csv` has `team`, `result`, `kills`, `hits` columns from 1.10.0
 - `markers.csv`, `rounds.csv`, `wrist_shots.csv`, `motion.csv`
+- `health.csv` (1.36.0): every health reading besides heart rate – `time_utc, unix, end_unix, meter, value, unit, source`. The `hx` meters, plus `floors` (source `ped` = the step sensor, `baro` = every 3 m gained on the barometer) and, when Health has none, `runSpeed` and `stride` worked out from GPS speed and step rhythm while running (source `calc`: 140+ steps/min and 6.5+ km/h)
 - `actions.csv` (1.5.0): moments found without GPS – `kind` sprint (150+ steps/min for 3 s+), push (hard body movement 2 s+), shots (3+ wrist shots, gaps under 5 s), effort (heart rate up 15+ bpm in 30 s), quiet (still for 30 s+ during a round: cut it); `score` 0–1, `in_game`
 - `indoor_path.csv` (1.5.0, indoor games or no GPS): `x_m`, `y_m` metres from the start along steps × facing direction, `floor` from the barometer (≈3 m a level), `heading`. Indoors the iPhone's gyro frame is used as it is, so the path's shape is right but its turn is arbitrary – the video editor rotates it onto the floor plan
 - `teammate_<n>_<name>.gpx` (1.22.0, Team map on): each teammate's path, about every 4 s – the video editor adds them as friends on the map
 - `teammates.csv` (1.22.0): every teammate position (`time_utc, unix, id, name, side, lat, lon, heading`)
 - `summary.json`
-- `apple_health_export/` – `export.xml` + `workout-routes/route_….gpx` in the same layout as iPhone's “Export All Health Data” (heart rate, steps, energy, distance, the workout with its markers and rounds as events)
+- `apple_health_export/` – `export.xml` + `workout-routes/route_….gpx` in the same layout as iPhone's “Export All Health Data” (heart rate, steps, energy, distance, the workout with its markers and rounds as events; (1.36.0) the `health.csv` readings as Health's own record types – FlightsClimbed, OxygenSaturation, RespiratoryRate, HeartRateVariabilitySDNN, EnvironmentalAudioExposure, PhysicalEffort, RunningPower, RunningSpeed, RunningStrideLength, RunningGroundContactTime, RunningVerticalOscillation – and the weather as the workout's `HKWeatherTemperature` / `HKWeatherHumidity`)

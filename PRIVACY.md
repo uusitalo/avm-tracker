@@ -13,7 +13,7 @@ What the app uses, and where it stays:
 
 | What | Why | Where it goes |
 |---|---|---|
-| Health (heart rate, workouts, distance, energy) | Read during a recording; the workout and route are saved to Apple Health | Your watch, iPhone and Apple Health |
+| Health (heart rate, workouts, distance, energy; from 1.36.0 also the Watch's other readings during a game: effort, noise level, blood oxygen, heart-rate variability, breathing rate, running readings) | Read during a recording; the workout and route are saved to Apple Health | Your watch, iPhone and Apple Health |
 | Location (GPS) | Your route during a recording | Your watch and iPhone; to your DJI camera (its own GPS track) if you switch that on |
 | Motion and fitness | Steps, height changes, wrist shots, casts | Your devices |
 | Microphone (watch) | Listens for the crack of your own shots during a game – **nothing is recorded or saved**, only the time and loudness of each shot | Your devices |

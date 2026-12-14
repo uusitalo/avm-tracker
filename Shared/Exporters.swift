@@ -301,6 +301,16 @@ public enum Exporter {
     }
 
     /// Fishing: casts, reeling spells, fish and bites, in time order.
+    /// (1.36.0) Every health-meter reading besides heart rate: floors, blood oxygen, effort, noise level…
+    public static func healthCSV(_ s: Session, readings: [HealthReading]? = nil) -> String {
+        var o = "time_utc,unix,end_unix,meter,value,unit,source\n"
+        for r in readings ?? s.healthReadings() {
+            let unit = HealthMeter.byKey[r.m]?.unit ?? ""
+            o += "\(iso(r.t)),\(JSONLine.number(r.t, 3)),\(JSONLine.number(r.e, 3)),\(r.m),\(JSONLine.number(r.v, 3)),\(unit),\(r.src)\n"
+        }
+        return o
+    }
+
     public static func fishingCSV(_ s: Session) -> String {
         var rows: [(Double, String)] = []
         for c in s.casts { rows.append((c.t, "\(iso(c.t)),\(n(c.t, 2)),cast,,\(n(c.g, 2)),")) }
@@ -461,9 +471,25 @@ public enum Exporter {
             }
             prevStat = st
         }
+        // (1.36.0) the other health meters, as the records Apple's own export has for them: floors climbed, blood
+        // oxygen, breathing rate, heart-rate variability, noise level, effort and the running readings
+        let readings = s.healthReadings()
+        for r in readings {
+            guard let m = HealthMeter.byKey[r.m], let type = m.healthType else { continue }
+            let v = r.v * m.exportScale
+            guard v.isFinite, !m.counted || v > 0 else { continue }
+            o += " <Record type=\"\(type)\" sourceName=\"\(source)\" sourceVersion=\"\(xml(appVersion))\" device=\"\(device)\" unit=\"\(xml(m.exportUnit))\" creationDate=\"\(healthDate(r.e, tz))\" startDate=\"\(healthDate(r.t, tz))\" endDate=\"\(healthDate(r.e, tz))\" value=\"\(n(v, m.counted ? 0 : 3))\"/>\n"
+        }
         let minutes = s.duration / 60
         o += " <Workout workoutActivityType=\"\(healthActivityType(s.header.activity))\" duration=\"\(n(minutes, 6))\" durationUnit=\"min\" sourceName=\"\(source)\" sourceVersion=\"\(xml(appVersion))\" device=\"\(device)\" creationDate=\"\(end)\" startDate=\"\(start)\" endDate=\"\(end)\">\n"
         o += "  <MetadataEntry key=\"HKIndoorWorkout\" value=\"0\"/>\n"
+        // (1.36.0) the weather the workout noted, written the way Health's export does ("11.3 degC", "8800 %")
+        if let w = readings.first(where: { $0.m == "temp" }) {
+            o += "  <MetadataEntry key=\"HKWeatherTemperature\" value=\"\(n(w.v, 1)) degC\"/>\n"
+        }
+        if let w = readings.first(where: { $0.m == "hum" }) {
+            o += "  <MetadataEntry key=\"HKWeatherHumidity\" value=\"\(n(w.v * 100, 0)) %\"/>\n"
+        }
         for m in s.markers {
             o += "  <WorkoutEvent type=\"HKWorkoutEventTypeMarker\" date=\"\(healthDate(m.t, tz))\" duration=\"0\" durationUnit=\"min\"/>\n"
         }
@@ -573,6 +599,9 @@ public enum Exporter {
         try write("wrist_shots.csv", wristShotsCSV(s))
         if options.includeMotion && !s.motion.isEmpty { try write("motion.csv", motionCSV(s)) }
         if !heading.points.isEmpty { try write("heading.csv", headingCSV(heading)) }
+        // (1.36.0) the health meters besides heart rate
+        let health = s.healthReadings()
+        if !health.isEmpty { try write("health.csv", healthCSV(s, readings: health)) }
         // (1.5.0) action moments (sprints, pushes, shot bursts, heart-rate spikes, quiet spells) and the indoor step path
         // (1.14.0) fishing: every cast and reeling spell
         if !s.casts.isEmpty || !s.reels.isEmpty { try write("fishing.csv", fishingCSV(s)) }

@@ -14,14 +14,15 @@ final class HealthImporter {
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
 
     func authorize() async throws {
-        let read: Set<HKObjectType> = [
+        let basic: Set<HKObjectType> = [
             HKObjectType.workoutType(),
             HKSeriesType.workoutRoute(),
             HKQuantityType(.heartRate),
             HKQuantityType(.activeEnergyBurned),
             HKQuantityType(.distanceWalkingRunning),
         ]
-        try await store.requestAuthorization(toShare: [], read: read)
+        // (1.36.0) and the other readings of a game: blood oxygen, effort, noise level…
+        try await store.requestAuthorization(toShare: [], read: basic.union(HealthExtrasReader.readTypes))
     }
 
     // MARK: Workouts
@@ -126,6 +127,9 @@ final class HealthImporter {
                 break
             }
         }
+        // (1.36.0) everything else Health measured during the workout, and the weather the workout noted
+        for l in await extras(from: start, to: end) { lines.append(l.text) }
+        for l in HealthExtrasReader.weather(of: w) { lines.append(l.text) }
         let kcal = w.statistics(for: HKQuantityType(.activeEnergyBurned))?.sumQuantity()?.doubleValue(for: .kilocalorie())
         let dist = w.statistics(for: HKQuantityType(.distanceWalkingRunning))?.sumQuantity()?.doubleValue(for: .meter())
         lines.append(JSONLine("end", t: end.timeIntervalSince1970).num("kcal", kcal, 1).num("dist", dist, 1)
@@ -142,11 +146,14 @@ final class HealthImporter {
         let s = try Session.load(from: item.url)
         let hr = try await heartRate(from: Date(timeIntervalSince1970: s.startTime),
                                      to: Date(timeIntervalSince1970: s.endTime))
-        guard !hr.isEmpty else { return 0 }
-        let text = hr.map {
+        // (1.36.0) and the other readings of that time (blood oxygen, effort, noise level…): the ones that reached
+        // Health after the game ended come along here
+        let more = await extras(from: Date(timeIntervalSince1970: s.startTime), to: Date(timeIntervalSince1970: s.endTime))
+        guard !hr.isEmpty || !more.isEmpty else { return 0 }
+        let text = (hr.map {
             JSONLine("hr", t: $0.start.timeIntervalSince1970)
                 .num("e", $0.end.timeIntervalSince1970, 3).num("bpm", $0.bpm, 1).str("src", "series").text
-        }.joined(separator: "\n") + "\n"
+        } + more.map(\.text)).joined(separator: "\n") + "\n"
         let handle = try FileHandle(forWritingTo: item.url)
         defer { try? handle.close() }
         try handle.seekToEnd()
@@ -155,6 +162,13 @@ final class HealthImporter {
     }
 
     // MARK: Queries
+
+    /// (1.36.0) Health's other readings in a span, as `hx` log lines.
+    func extras(from: Date, to: Date) async -> [JSONLine] {
+        await withCheckedContinuation { cont in
+            HealthExtrasReader.read(store, from: from, to: to) { cont.resume(returning: $0) }
+        }
+    }
 
     struct HRValue { var start: Date; var end: Date; var bpm: Double }
 

@@ -8,18 +8,40 @@ struct TeamPage: View {
     @ObservedObject private var radar = TeamRadar.shared
     @State private var picking = false               // (1.33.0) the ping picker
     @State private var sentKind: PingKind?
+    /// (1.35.9) the radar's range, chosen with + / −; -1 = by itself, to fit everyone
+    @AppStorage("radarRangeStep") private var rangeStep = -1
+    private var auto: Bool { rangeStep < 0 || rangeStep >= RadarView.scales.count }
+    private var autoStep: Int { RadarView.autoStep(mates: radar.mates, pings: radar.pings) }
+    private var step: Int { auto ? autoStep : rangeStep }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: isVisible ? 1 : 3600)) { ctx in
             let since = radar.received.map { ctx.date.timeIntervalSince($0) }
+            GeometryReader { geo in
+            // (1.35.9) the radar comes first: on a small watch the list of names used to squeeze it
+            // to a thumbnail. Now the list gets what is left – three names, two or one.
+            // Small watch: the radar and one name. Bigger: room for two or three names too.
+            let side = geo.size.height < 160
+                ? min(geo.size.width, geo.size.height - 24)
+                : max(min(geo.size.width, geo.size.height - 62), min(geo.size.width, geo.size.height - 22) * 0.85)
             VStack(spacing: 4) {
                 if radar.received == nil || radar.off {
                     empty
                 } else {
-                    RadarView(mates: radar.mates, heading: radar.heading, stale: (since ?? 0) > 15, pings: radar.pings)
+                    RadarView(mates: radar.mates, heading: radar.heading, stale: (since ?? 0) > 15, pings: radar.pings,
+                              range: RadarView.scales[step])
+                        .frame(width: max(60, side), height: max(60, side))
+                        // the buttons sit in the corners beside the round radar, not on it
                         .frame(maxWidth: .infinity)
-                        .aspectRatio(1, contentMode: .fit)
                         .overlay(alignment: .bottomTrailing) { pingButton }
+                        // (1.35.9) zoom: + closer, − further, and the range with its AUTO lamp
+                        .overlay(alignment: .topLeading) {
+                            zoomButton("plus", "Zoom in", enabled: step > 0) { rangeStep = step - 1 }
+                        }
+                        .overlay(alignment: .bottomLeading) {
+                            zoomButton("minus", "Zoom out", enabled: step < RadarView.scales.count - 1) { rangeStep = step + 1 }
+                        }
+                        .overlay(alignment: .topTrailing) { rangeChip.padding(.trailing, 7) }      // clear of the page dots
                         .overlay(alignment: .top) {
                             if let k = sentKind {
                                 Label("Sent", systemImage: k.symbol)
@@ -34,6 +56,8 @@ struct TeamPage: View {
                         }
                     footer(since: since ?? 0)
                 }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
             .padding(.horizontal, 4)
         }
@@ -50,13 +74,53 @@ struct TeamPage: View {
     private var pingButton: some View {
         Button { picking = true } label: {
             Image(systemName: "dot.radiowaves.left.and.right")
-                .font(.system(size: 15, weight: .bold))
-                .frame(width: 34, height: 34)
+                .font(.system(size: 14, weight: .bold))
+                .frame(width: 32, height: 32)
                 .background(Circle().fill(Color.yellow))
                 .foregroundStyle(.black)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Ping team")
+    }
+
+    private func zoomButton(_ symbol: String, _ label: LocalizedStringKey, enabled: Bool, _ action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            WKInterfaceDevice.current().play(.click)
+        } label: {
+            Image(systemName: symbol).font(.system(size: 16, weight: .heavy))
+                .foregroundStyle(enabled ? Tech.orange : Color.white.opacity(0.3))
+                .frame(width: 30, height: 28)
+                .background { ChamferShape(cut: 6).fill(.black.opacity(0.72)) }
+                .overlay { ChamferShape(cut: 6).stroke(enabled ? Tech.orange.opacity(0.8) : Color.white.opacity(0.2), lineWidth: 1.2) }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(label)
+    }
+
+    /// The range of the outer ring. AUTO lit = the radar picks it to fit everyone; tap to switch
+    /// between that and holding the range shown.
+    private var rangeChip: some View {
+        Button {
+            rangeStep = auto ? autoStep : -1
+            WKInterfaceDevice.current().play(.click)
+        } label: {
+            VStack(spacing: 0) {
+                Text("AUTO").font(Tech.mono(8.5, .heavy)).foregroundStyle(auto ? Color.green : Color.white.opacity(0.3))
+                Text(verbatim: RadarView.label(RadarView.scales[step])).font(Tech.mono(10.5, .bold))
+                    .foregroundStyle(auto ? Color.white : Tech.orange)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(width: 40, height: 28)
+            .background { ChamferShape(cut: 6).fill(.black.opacity(0.72)) }
+            .overlay { ChamferShape(cut: 6).stroke((auto ? Color.green : Tech.orange).opacity(0.7), lineWidth: 1.2) }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Radar range")
+        .accessibilityValue(Text(verbatim: RadarView.label(RadarView.scales[step])) + Text(auto ? " · AUTO" : ""))
     }
 
     private var empty: some View {
@@ -74,20 +138,30 @@ struct TeamPage: View {
             Text(since > 15 ? "No update for \(Int(since)) s" : "No teammates yet")
                 .font(.caption2).foregroundStyle(.secondary)
         } else {
-            VStack(alignment: .leading, spacing: 1) {
-                ForEach(radar.mates.prefix(3)) { m in
-                    HStack(spacing: 4) {
-                        Circle().fill((Team(rawValue: m.side) ?? .none).mateColor).frame(width: 6, height: 6)
-                        Text(m.name).lineLimit(1)
-                        Spacer(minLength: 2)
-                        Text(Self.where_(m, heading: radar.heading)).monospacedDigit().foregroundStyle(.secondary)
-                    }
-                    .font(.caption2)
-                    .opacity(m.age > 30 ? 0.45 : 1)
+            // as many names as fit under the radar, nearest first
+            ViewThatFits(in: .vertical) {
+                mateRows(3, since: since)
+                mateRows(2, since: since)
+                mateRows(1, since: since)
+                mateRows(1, since: 0)
+            }
+        }
+    }
+
+    private func mateRows(_ n: Int, since: Double) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            ForEach(radar.mates.sorted { $0.distance < $1.distance }.prefix(n)) { m in
+                HStack(spacing: 4) {
+                    Circle().fill((Team(rawValue: m.side) ?? .none).mateColor).frame(width: 6, height: 6)
+                    Text(m.name).lineLimit(1)
+                    Spacer(minLength: 2)
+                    Text(Self.where_(m, heading: radar.heading)).monospacedDigit().foregroundStyle(.secondary)
                 }
-                if since > 15 {
-                    Text("No update for \(Int(since)) s").font(.system(size: 10)).foregroundStyle(.orange)
-                }
+                .font(.caption2)
+                .opacity(m.age > 30 ? 0.45 : 1)
+            }
+            if since > 15 {
+                Text("No update for \(Int(since)) s").font(.system(size: 10)).foregroundStyle(.orange)
             }
         }
     }
@@ -114,12 +188,22 @@ struct RadarView: View {
     let heading: Double?
     let stale: Bool
     var pings: [TeamRadar.Ping] = []      // (1.33.0)
+    /// (1.35.9) the outer ring, metres – chosen by the page (by itself or with + / −)
+    var range: Double = 400
 
-    private static let scales: [Double] = [50, 100, 200, 400, 800, 1600, 5000]
+    static let scales: [Double] = [50, 100, 200, 400, 800, 1600, 5000]
+
+    /// The smallest range that fits every teammate and call.
+    static func autoStep(mates: [TeamRadar.Mate], pings: [TeamRadar.Ping]) -> Int {
+        let far = max(mates.map(\.distance).max() ?? 0, pings.map(\.distance).max() ?? 0)
+        return scales.firstIndex { $0 >= far * 1.1 } ?? scales.count - 1
+    }
+
+    static func label(_ range: Double) -> String {
+        range >= 1000 ? String(format: "%g km", range / 1000) : "\(Int(range)) m"
+    }
 
     var body: some View {
-        let far = max(mates.map(\.distance).max() ?? 0, pings.map(\.distance).max() ?? 0)
-        let range = Self.scales.first { $0 >= far * 1.1 } ?? Self.scales.last!
         Canvas { ctx, size in
             let r = min(size.width, size.height) / 2 - 2
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -150,8 +234,14 @@ struct RadarView: View {
                 let col = (Team(rawValue: m.side) ?? .none).mateColor
                 let faded = stale || m.age > 30
                 let dot = CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10)
-                ctx.fill(Path(ellipseIn: dot), with: .color(col.opacity(faded ? 0.4 : 1)))
-                ctx.stroke(Path(ellipseIn: dot), with: .color(.black.opacity(0.6)), lineWidth: 1)
+                if m.distance > range {
+                    // (1.35.9) further than the ring (zoomed in): a hollow dot on the rim, in their direction
+                    ctx.fill(Path(ellipseIn: dot), with: .color(.black))
+                    ctx.stroke(Path(ellipseIn: dot), with: .color(col.opacity(faded ? 0.4 : 1)), lineWidth: 2)
+                } else {
+                    ctx.fill(Path(ellipseIn: dot), with: .color(col.opacity(faded ? 0.4 : 1)))
+                    ctx.stroke(Path(ellipseIn: dot), with: .color(.black.opacity(0.6)), lineWidth: 1)
+                }
                 ctx.draw(Text(String(m.name.prefix(1)).uppercased())
                             .font(.system(size: 9, weight: .bold)).foregroundColor(.white.opacity(faded ? 0.5 : 1)),
                          at: CGPoint(x: p.x, y: p.y - 11))
@@ -169,10 +259,7 @@ struct RadarView: View {
                 img.shading = .color(.white.opacity(fade))
                 ctx.draw(img, in: CGRect(x: pt.x - 6, y: pt.y - 6, width: 12, height: 12))
             }
-            // range label
-            let label = range >= 1000 ? String(format: "%.0f km", range / 1000) : "\(Int(range)) m"
-            ctx.draw(Text(tr(label)).font(.system(size: 9)).foregroundColor(.secondary),
-                     at: CGPoint(x: c.x + r * 0.72, y: c.y + r * 0.86))
+            // (1.35.9) the range is on the page's AUTO chip now (here it was hidden under the call button)
         }
     }
 }

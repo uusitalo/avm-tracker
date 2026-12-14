@@ -172,13 +172,15 @@ final class WorkoutManager: NSObject, ObservableObject {
 
     private func requestAuthorization() async {
         let share: Set<HKSampleType> = [HKObjectType.workoutType(), HKSeriesType.workoutRoute()]
-        let read: Set<HKObjectType> = [
+        let basic: Set<HKObjectType> = [
             HKQuantityType(.heartRate),
             HKQuantityType(.activeEnergyBurned),
             HKQuantityType(.distanceWalkingRunning),
             HKObjectType.workoutType(),
             HKSeriesType.workoutRoute(),
         ]
+        // (1.36.0) what else the Watch measures during a game: blood oxygen, effort, noise level…
+        let read: Set<HKObjectType> = basic.union(HealthExtrasReader.readTypes)
         do {
             try await healthStore.requestAuthorization(toShare: share, read: read)
         } catch {
@@ -549,9 +551,12 @@ final class WorkoutManager: NSObject, ObservableObject {
 
     // MARK: End
 
-    func end() {
+    /// `by` (1.36.2): what asked for the end ("hold", "end-button"…) – written in the log, so a game that ended by
+    /// surprise can be explained afterwards.
+    func end(by: String = "app") {
         guard session != nil, phase == .running || phase == .paused else { return }
         if inRound { toggleRound() }
+        writer?.write(JSONLine("state", t: Date().timeIntervalSince1970).str("state", "end-by").str("note", by))
         phase = .ending
         sensors.stop()
         if let id = sessionID { PhoneLink.shared.sendCommand("stop", id: id, name: sessionName) }
@@ -595,7 +600,12 @@ final class WorkoutManager: NSObject, ObservableObject {
                 }
                 self.finishRoute(workout: workout) {
                     self.fetchFinalHeartRate(from: start, to: endDate) {
-                        DispatchQueue.main.async { self.closeLog(endDate: endDate, workout: workout) }
+                        // (1.36.0) and everything else Health measured during the game, for the video's health meters
+                        HealthExtrasReader.read(self.healthStore, from: start, to: endDate, timeout: 8) { lines in
+                            for l in lines { self.writer?.write(l) }
+                            if let workout { for l in HealthExtrasReader.weather(of: workout) { self.writer?.write(l) } }
+                            self.closeLog(endDate: endDate, workout: workout)
+                        }
                     }
                 }
             }
@@ -663,6 +673,8 @@ final class WorkoutManager: NSObject, ObservableObject {
         UserDefaults.standard.removeObject(forKey: WatchSettings.Keys.activeSession)
         phase = .summary
         WKInterfaceDevice.current().play(.success)
+        // (1.36.2) and two more, so a game that ended without you meaning it is felt on the wrist
+        for i in 1...2 { DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 0.9) { WKInterfaceDevice.current().play(.stop) } }
         WidgetBridge.update { $0.recording = false; $0.inRound = false; $0.roundStart = nil }
 
         let id = sessionID, name = sessionName
@@ -1018,6 +1030,10 @@ extension WorkoutManager: HKWorkoutSessionDelegate {
                 self.writer?.write(JSONLine("state", t: date.timeIntervalSince1970).str("state", "paused"))
                 if self.phase != .ending { self.phase = .paused }
             case .ended:
+                // (1.36.2) ended without this app's own End: watchOS did it (another workout was started, or the system closed it)
+                if self.phase != .ending {
+                    self.writer?.write(JSONLine("state", t: date.timeIntervalSince1970).str("state", "end-by").str("note", "system"))
+                }
                 if self.sensors.isRunning { self.sensors.stop() }
                 self.phase = .ending
                 self.finish(endDate: date)

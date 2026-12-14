@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.35.8"
-    CURRENT_PROJECT_VERSION: "85"
+    MARKETING_VERSION: "1.36.2"
+    CURRENT_PROJECT_VERSION: "89"
 targets:
   AVMTracker:
     type: application
@@ -24,7 +24,7 @@ targets:
         INFOPLIST_FILE: Config/iOS-Info.plist
         CODE_SIGN_ENTITLEMENTS: Config/AVMTracker.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: AVM Tracker
-        INFOPLIST_KEY_NSHealthShareUsageDescription: AVM Tracker reads heart rate, energy, distance and workout routes to show them on your airsoft videos.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: AVM Tracker reads heart rate, energy, distance, workout routes and the other readings your Watch takes during a game (such as effort, noise level and blood oxygen) to show them on your airsoft videos.
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: AVM Tracker saves your games as workouts with their routes in Health.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: AVM Tracker records the iPhone's GPS and compass during a game so the video can show which way you faced.
         INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: Allow Always so the Apple Watch can start the iPhone compass recording when a game starts, without opening the app.
@@ -78,7 +78,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Config/AVMTrackerWatch.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: AVM Tracker
         INFOPLIST_KEY_WKCompanionAppBundleIdentifier: fi.osku.avmtracker
-        INFOPLIST_KEY_NSHealthShareUsageDescription: AVM Tracker reads heart rate, energy, distance and workout routes to show them on your airsoft videos.
+        INFOPLIST_KEY_NSHealthShareUsageDescription: AVM Tracker reads heart rate, energy, distance, workout routes and the other readings your Watch takes during a game (such as effort, noise level and blood oxygen) to show them on your airsoft videos.
         INFOPLIST_KEY_NSHealthUpdateUsageDescription: AVM Tracker saves your games as workouts with their routes in Health.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: AVM Tracker records your GPS route during a game so it can be drawn on your videos.
         INFOPLIST_KEY_NSMotionUsageDescription: AVM Tracker uses wrist motion and steps to find shots (recoil), cadence and activity during a game.

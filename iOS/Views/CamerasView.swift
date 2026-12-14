@@ -36,9 +36,12 @@ struct CamerasView: View {
             let mine = link.cameras.filter(\.mine)
             let others = link.cameras.filter { !$0.mine }
             ForEach(mine) { cam in
-                CameraRow(cam: cam, header: cam.id == mine.first?.id ? Text("My cameras") : nil)
+                CameraRow(cam: cam, header: cam.id == mine.first?.id ? Text("My cameras") : nil,
+                          isDefault: link.isDefault(cam), canBeDefault: mine.count > 1)
             }
-            ForEach(showAll ? others : Array(others.prefix(Self.shortList))) { cam in
+            // (1.36.1) once a camera of mine is saved, other people's cameras stay out of the way until asked for
+            let short = mine.isEmpty ? Self.shortList : 0
+            ForEach(showAll ? others : Array(others.prefix(short))) { cam in
                 CameraRow(cam: cam,
                           header: cam.id == others.first?.id ? Text(mine.isEmpty ? "Cameras nearby – nearest first" : "Other cameras nearby – nearest first") : nil,
                           first: cam.id == others.first?.id, crowd: others.count > 1,
@@ -46,16 +49,23 @@ struct CamerasView: View {
             }
             if !others.isEmpty {
                 Section {
-                    if others.count > Self.shortList {
+                    if others.count > short {
                         Button { withAnimation { showAll.toggle() } } label: {
-                            Label(showAll ? "Show only the nearest" : "Show all \(others.count) cameras", systemImage: showAll ? "chevron.up" : "chevron.down")
-                                .font(.footnote.weight(.semibold))
+                            if mine.isEmpty {
+                                Label(showAll ? "Show only the nearest" : "Show all \(others.count) cameras", systemImage: showAll ? "chevron.up" : "chevron.down")
+                                    .font(.footnote.weight(.semibold))
+                            } else {
+                                Label(showAll ? "Hide other cameras" : "Show other cameras nearby (\(others.count))", systemImage: showAll ? "chevron.up" : "chevron.down")
+                                    .font(.footnote.weight(.semibold))
+                            }
                         }
                     }
-                    Label {
-                        Text("Many cameras around? Hold the phone right against your own camera and press Look for cameras – yours comes to the top with full bars. Still not sure: turn your camera off, and the one that goes grey is yours. Once connected it is kept under My cameras and connects by itself.")
-                    } icon: { Image(systemName: "dot.radiowaves.left.and.right").foregroundStyle(Tech.orange) }
-                        .font(.footnote).foregroundStyle(Tech.label)
+                    if mine.isEmpty || showAll {
+                        Label {
+                            Text("Many cameras around? Hold the phone right against your own camera and press Look for cameras – yours comes to the top with full bars. Still not sure: turn your camera off, and the one that goes grey is yours. Once connected it is kept under My cameras and connects by itself.")
+                        } icon: { Image(systemName: "dot.radiowaves.left.and.right").foregroundStyle(Tech.orange) }
+                            .font(.footnote).foregroundStyle(Tech.label)
+                    }
                 }
                 .techBare()
             }
@@ -74,6 +84,12 @@ struct CamerasView: View {
                     }
                     .techBare()
                 }
+            }
+
+            TechSection {
+                Toggle("Connect my cameras when the app opens", isOn: $link.autoFind)
+            } footer: {
+                Text("A camera you have connected once is saved under My cameras. With this on, the app looks for them every time it opens, and they connect by themselves – no need to come to this page. The first one you save is the default: it is listed first, here and on the watch.")
             }
 
             TechSection {
@@ -123,6 +139,9 @@ private struct CameraRow: View {
     var first = false
     var crowd = false
     var clear = false
+    /// (1.36.1) my default camera, and whether there are several of mine to choose the default from
+    var isDefault = false
+    var canBeDefault = false
     private var closest: Bool { first && crowd && !cam.quiet }
     private let link = CameraLink.shared
     @State private var askFar = false
@@ -155,6 +174,11 @@ private struct CameraRow: View {
                             .padding(.horizontal, 5).padding(.vertical, 2)
                             .background(clear ? Tech.orange : Tech.label, in: ChamferShape(cut: 3))
                     }
+                    if isDefault {
+                        Text("DEFAULT").font(Tech.mono(10, .heavy)).foregroundStyle(.black)
+                            .padding(.horizontal, 5).padding(.vertical, 2)
+                            .background(Tech.orange, in: ChamferShape(cut: 3))
+                    }
                     HStack(spacing: 6) {
                         if cam.mine { Image(systemName: "star.fill").font(.system(size: 11, weight: .bold)).foregroundStyle(Tech.orange) }
                         // the end of the name is what tells two of the same model apart: never cut it off
@@ -176,6 +200,9 @@ private struct CameraRow: View {
                 if !cam.isReady, cam.state != "saved" { SignalBars(level: cam.quiet ? 0 : bars) }
                 if cam.mine {
                     Menu {
+                        if canBeDefault && !isDefault {
+                            Button { link.makeDefault(cam) } label: { Label("Make this the default", systemImage: "star.circle") }
+                        }
                         Button { draft = cam.nick; renaming = true } label: { Label("Rename", systemImage: "pencil") }
                         Button(role: .destructive) { link.forgetCamera(cam) } label: { Label("Not my camera – forget it", systemImage: "trash") }
                     } label: {
