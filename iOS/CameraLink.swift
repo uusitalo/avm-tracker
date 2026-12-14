@@ -16,7 +16,16 @@ final class CameraLink: NSObject, ObservableObject {
         let brand: Brand
         @Published var name: String
         @Published var rssi: Int = 0
-        @Published var state = "found"              // found, connecting, pairing, ready, failed, disconnected
+        @Published var state = "found"              // saved, found, connecting, pairing, ready, failed, disconnected
+        // (1.35.8) telling my own camera from everyone else's
+        @Published var mine = false                 // connected from this phone before
+        @Published var nick = ""                    // my own name for it
+        @Published var quiet = false                // not heard for a while during a search (off, or gone)
+        @Published var sortRSSI = -100              // the signal the list is ordered by – moves in 5 dB steps, so rows do not jump
+        var smooth: Double?
+        var seen = Date.distantPast
+        /// My own name for it, or the name the camera gives itself.
+        var title: String { nick.isEmpty ? name : nick }
         @Published var model = ""
         @Published var recording = false
         @Published var recordSeconds = 0
@@ -43,6 +52,8 @@ final class CameraLink: NSObject, ObservableObject {
 
         init(id: UUID, brand: Brand, name: String) { self.id = id; self.brand = brand; self.name = name }
         var isReady: Bool { state == "ready" }
+        /// Being connected, or connected.
+        var busy: Bool { state == "connecting" || state == "pairing" || state == "ready" }
     }
 
     @Published private(set) var cameras: [Camera] = []
@@ -64,6 +75,12 @@ final class CameraLink: NSObject, ObservableObject {
     private var gpsTimer: Timer?
     private var keepAliveTimer: Timer?
     private let knownKey = "camKnown"                 // [peripheral uuid: brand] connected before (DJI: no pairing pop-up)
+    private let nickKey = "camNicks"                  // (1.35.8) [peripheral uuid: my name for it]
+    private let nameKey = "camNames"                  // (1.35.8) [peripheral uuid: the name the camera gave itself]
+    private var known: [String: String] { UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String] ?? [:] }
+    private var scanID = 0
+    private var scanTimer: Timer?
+    private var needsSort = false
     /// A made-up "MAC address" this phone gives itself towards DJI cameras (kept, so the camera remembers the pairing).
     private lazy var myMAC: [UInt8] = {
         if let d = UserDefaults.standard.data(forKey: "camMAC"), d.count == 6 { return [UInt8](d) }
@@ -98,6 +115,24 @@ final class CameraLink: NSObject, ObservableObject {
     // MARK: scanning
 
     func start() {
+        #if DEBUG
+        // demo list for the simulator (no Bluetooth there): defaults write … demoCameras -int 1
+        if UserDefaults.standard.integer(forKey: "demoCameras") > 0, cameras.isEmpty {
+            func fake(_ name: String, _ brand: Brand, _ rssi: Int, state: String = "found", mine: Bool = false, nick: String = "") -> Camera {
+                let c = Camera(id: UUID(), brand: brand, name: name)
+                c.rssi = rssi; c.sortRSSI = rssi; c.state = state; c.mine = mine; c.nick = nick; c.seen = Date()
+                return c
+            }
+            let helmet = fake("OsmoAction5Pro-3F2A", .dji, -52, state: "ready", mine: true, nick: "Helmet")
+            helmet.model = "Osmo Action 5 Pro"; helmet.battery = 84; helmet.video = "4K 60 · RockSteady"; helmet.remainingSeconds = 5400
+            let gone = fake("OsmoAction4-22D8", .dji, -88); gone.quiet = true
+            cameras = [helmet, fake("GoPro 4471", .gopro, -70, state: "saved", mine: true, nick: "Gun"),
+                       fake("OsmoAction5Pro-91C4", .dji, -46), fake("OsmoAction5Pro-7B10", .dji, -63),
+                       fake("OsmoAction5Pro-C0D2", .dji, -71), fake("GoPro 8830", .gopro, -79), gone]
+            bluetooth = "on"
+            return
+        }
+        #endif
         if central == nil {
             central = CBCentralManager(delegate: self, queue: nil, options: [CBCentralManagerOptionShowPowerAlertKey: true])
         } else if central?.state == .poweredOn {
@@ -107,17 +142,112 @@ final class CameraLink: NSObject, ObservableObject {
 
     func scan() {
         guard let c = central, c.state == .poweredOn else { return }
+        loadSaved()
+        // (1.35.8) a fresh list: other people's cameras from the last search go, the ones still here come back at once
+        cameras.removeAll { !$0.mine && !$0.busy }
+        for cam in cameras { cam.quiet = false; cam.seen = Date() }
         scanning = true
+        scanID += 1
+        let id = scanID
         say("Scanning for DJI and GoPro cameras…")
-        c.scanForPeripherals(withServices: nil, options: [CBCentralManagerScanOptionAllowDuplicatesKey: false])
-        DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in self?.stopScan() }
+        // (1.35.8) every advert, not just the first: the signal strength stays live, so the nearest camera can be told
+        c.scanForPeripherals(withServices: nil, options: [CBCentralManagerScanOptionAllowDuplicatesKey: true])
+        scanTimer?.invalidate()
+        scanTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.scanTick() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
+            guard let self, self.scanID == id else { return }
+            self.stopScan()
+        }
     }
 
     func stopScan() {
         guard scanning else { return }
         central?.stopScan()
         scanning = false
+        scanTimer?.invalidate(); scanTimer = nil
+        sortCameras()
         say("Scan stopped")
+    }
+
+    // MARK: whose camera is it (1.35.8)
+
+    /// My cameras (connected from this phone before) are listed even before they are heard.
+    private func loadSaved() {
+        guard let c = central else { return }
+        let nicks = UserDefaults.standard.dictionary(forKey: nickKey) as? [String: String] ?? [:]
+        let names = UserDefaults.standard.dictionary(forKey: nameKey) as? [String: String] ?? [:]
+        let missing = known.keys.compactMap(UUID.init).filter { id in !cameras.contains { $0.id == id } }
+        for p in c.retrievePeripherals(withIdentifiers: missing) {
+            let key = p.identifier.uuidString
+            let brand = Brand(rawValue: known[key] ?? "") ?? .dji
+            let cam = Camera(id: p.identifier, brand: brand, name: names[key] ?? p.name ?? (brand == .dji ? "DJI camera" : "GoPro"))
+            cam.peripheral = p
+            cam.state = "saved"
+            cam.mine = true
+            cam.nick = nicks[key] ?? ""
+            p.delegate = self
+            cameras.append(cam)
+        }
+        sortCameras()
+    }
+
+    /// A camera was heard: its signal, smoothed.
+    private func heard(_ cam: Camera, _ rssi: Int) {
+        guard rssi < 0 else { return }               // 127 = no reading
+        cam.seen = Date()
+        if cam.quiet { cam.quiet = false; needsSort = true }
+        let s = cam.smooth.map { $0 * 0.7 + Double(rssi) * 0.3 } ?? Double(rssi)
+        cam.smooth = s
+        let r = Int(s.rounded())
+        if abs(r - cam.rssi) >= 2 { cam.rssi = r }
+        if abs(r - cam.sortRSSI) >= 5 { cam.sortRSSI = r; needsSort = true }
+    }
+
+    /// Once a second during a search: which cameras went silent, and the order.
+    private func scanTick() {
+        let now = Date()
+        for cam in cameras {
+            // (a camera being connected is not advertising: that is not "gone")
+            let q = !cam.busy && now.timeIntervalSince(cam.seen) > 8
+            if cam.quiet != q { cam.quiet = q; needsSort = true }
+        }
+        if needsSort { sortCameras() }
+    }
+
+    /// Mine first, then the strongest signal first; the ones that went silent last.
+    private func sortCameras() {
+        needsSort = false
+        let sorted = cameras.sorted { a, b in
+            if a.mine != b.mine { return a.mine }
+            if a.busy != b.busy { return a.busy }
+            if a.quiet != b.quiet { return !a.quiet }
+            if a.sortRSSI != b.sortRSSI { return a.sortRSSI > b.sortRSSI }
+            return a.id.uuidString < b.id.uuidString
+        }
+        // (the page also shows whose they are and which is nearest: redraw even when the order stays)
+        if sorted.map(\.id) != cameras.map(\.id) { cameras = sorted } else { objectWillChange.send() }
+    }
+
+    /// My own name for a camera ("Helmet", "Gun").
+    func rename(_ cam: Camera, to name: String) {
+        let n = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24))
+        cam.nick = n
+        var d = UserDefaults.standard.dictionary(forKey: nickKey) as? [String: String] ?? [:]
+        d[cam.id.uuidString] = n.isEmpty ? nil : n
+        UserDefaults.standard.set(d, forKey: nickKey)
+    }
+
+    /// Not my camera after all: disconnect, and never connect to it by itself again.
+    func forgetCamera(_ cam: Camera) {
+        var k = known
+        k[cam.id.uuidString] = nil
+        UserDefaults.standard.set(k, forKey: knownKey)
+        rename(cam, to: "")
+        cam.mine = false
+        say("\(cam.name): forgotten – it will not connect by itself any more")
+        if cam.busy { disconnect(cam) }
+        if cam.state == "saved" { cameras.removeAll { $0.id == cam.id } }
+        sortCameras()
     }
 
     private func camera(_ p: CBPeripheral) -> Camera? { cameras.first { $0.id == p.identifier } }
@@ -134,6 +264,8 @@ final class CameraLink: NSObject, ObservableObject {
     func disconnect(_ cam: Camera) {
         guard let p = cam.peripheral else { return }
         central?.cancelPeripheralConnection(p)
+        // (1.35.8) cancelled before Bluetooth had connected: nothing else says so
+        if cam.state == "connecting" { cam.state = "disconnected"; say("\(cam.name): connecting cancelled") }
     }
 
     private func nextSeq() -> UInt16 { seq = seq &+ 1; if seq == 0 { seq = 1 }; return seq }
@@ -159,7 +291,7 @@ final class CameraLink: NSObject, ObservableObject {
 
     /// DJI: the four-step connection (DJI's docs): our request → camera's reply → camera's own request → our answer.
     private func djiHandshake(_ cam: Camera) {
-        let known = (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String])?[cam.id.uuidString] != nil
+        let known = self.known[cam.id.uuidString] != nil
         let code = UInt16.random(in: 0...9999)
         cam.pairingCode = known ? nil : String(format: "%04d", code)
         cam.state = "pairing"
@@ -251,9 +383,14 @@ final class CameraLink: NSObject, ObservableObject {
     }
 
     private func remember(_ cam: Camera) {
-        var k = UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String] ?? [:]
+        var k = known
         k[cam.id.uuidString] = cam.brand.rawValue
         UserDefaults.standard.set(k, forKey: knownKey)
+        var n = UserDefaults.standard.dictionary(forKey: nameKey) as? [String: String] ?? [:]
+        n[cam.id.uuidString] = cam.name
+        UserDefaults.standard.set(n, forKey: nameKey)
+        cam.mine = true                              // (1.35.8)
+        sortCameras()
     }
 
     /// Forget a DJI pairing (the next connect asks the camera again).
@@ -261,6 +398,8 @@ final class CameraLink: NSObject, ObservableObject {
         var k = UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String] ?? [:]
         k[cam.id.uuidString] = nil
         UserDefaults.standard.set(k, forKey: knownKey)
+        cam.mine = false
+        sortCameras()
         say("\(cam.name): pairing forgotten on this phone")
     }
 
@@ -371,18 +510,31 @@ extension CameraLink: CBCentralManagerDelegate, CBPeripheralDelegate {
         if services.contains(CBUUID(string: OpenGoPro.service)) || name.lowercased().hasPrefix("gopro") { brand = .gopro }
         guard let brand else { return }
         if let cam = camera(p) {
-            cam.rssi = rssi.intValue
-            if !name.isEmpty { cam.name = name }
+            heard(cam, rssi.intValue)
+            if !name.isEmpty, cam.name != name { cam.name = name }
+            // (1.35.8) one of mine, listed before it was heard: now it is here
+            if cam.state == "saved" {
+                cam.peripheral = p
+                p.delegate = self
+                cam.state = "found"
+                say("Found \(cam.name) (mine, \(rssi) dBm)")
+                connect(cam)
+            }
             return
         }
         let cam = Camera(id: p.identifier, brand: brand, name: name.isEmpty ? (brand == .dji ? "DJI camera" : "GoPro") : name)
         cam.peripheral = p
-        cam.rssi = rssi.intValue
+        heard(cam, rssi.intValue)
+        cam.rssi = cam.smooth.map { Int($0.rounded()) } ?? -100
+        cam.sortRSSI = cam.rssi
+        cam.mine = known[p.identifier.uuidString] != nil
+        cam.nick = (UserDefaults.standard.dictionary(forKey: nickKey) as? [String: String])?[p.identifier.uuidString] ?? ""
         p.delegate = self
         cameras.append(cam)
+        needsSort = true
         say("Found \(cam.name) (\(brand == .dji ? "DJI" : "GoPro"), \(rssi) dBm)")
         // connect by itself to a camera connected before
-        if (UserDefaults.standard.dictionary(forKey: knownKey) as? [String: String])?[p.identifier.uuidString] != nil { connect(cam) }
+        if cam.mine { connect(cam) }
     }
 
     func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) {

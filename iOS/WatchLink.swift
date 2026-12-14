@@ -59,9 +59,9 @@ final class WatchLink: NSObject, WCSessionDelegate {
         let link = CameraLink.shared
         let ready = link.cameras.filter(\.isReady)
         return ["ready": ready.count,
-                "known": link.cameras.count,
+                "known": link.cameras.filter { $0.mine || $0.isReady }.count,      // (1.35.8) mine, not everyone's nearby
                 "rec": optimisticRecording ?? ready.contains { $0.recording },
-                "names": ready.map(\.name),
+                "names": ready.map(\.title),
                 "bt": link.bluetooth,
                 // (1.19.3) the lowest battery and the shortest video time left among them, and any too hot
                 "bat": ready.compactMap(\.battery).min() ?? -1,

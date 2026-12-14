@@ -4,6 +4,25 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.35.8 – 2026-12-14
+
+- **Finding your own camera in a crowd.** When many people have the same camera, the list used to be a row of look-alike names. Now:
+  - **Nearest first, with signal bars.** The list is ordered by signal strength and updates live. Hold the phone right against your own camera and it comes to the top with full bars and a *NEAREST* tag.
+  - **My cameras.** A camera you have connected once is kept in its own group at the top with a star, and connects by itself as before. It is listed there even before it is found (*Not found yet – is it on?*).
+  - **Your own names.** Give a camera a name – *Helmet*, *Gun* – from the ⋯ button. The camera's own name stays visible underneath.
+  - **Off = grey.** A camera that stops answering during a search goes grey (*No signal now*). Not sure which one is yours? Turn yours off and see which row goes grey.
+  - **A question before a likely mistake.** Connecting to a camera with a weak signal, or to one that is not the nearest, first asks *Is this really your camera?*
+  - **DJI code check.** While waiting for the camera, the app now says plainly: your camera's screen shows this code – if your camera shows nothing, it is someone else's, so cancel. There is now a *Cancel* button while connecting.
+  - **Not my camera – forget it** (⋯ button) for a camera connected by mistake, so the phone never connects to it by itself again.
+  - **Shorter list.** Only the three nearest of other people's cameras are shown; *Show all* opens the rest. Each new search starts with a fresh list.
+- **The watch's camera count** now counts your own cameras, not every camera nearby.
+- The Bluetooth log on the cameras page is closed by default; tap it to open.
+
+## 1.35.7 – 2026-12-14
+
+- **iPhone Team map: zoom buttons.** **+** and **−** on the right edge of the map – each press shows half or twice as much. Pinching with two fingers still works too.
+- **Team map keeps your zoom.** The map now keeps following you at the zoom you chose, with the buttons or by pinching. Before, a pinch stopped the map from following you, and when it came back to you after 20 seconds it forgot your zoom. The map's own location arrow still gives Apple's normal following.
+
 ## 1.35.6 – 2026-12-13
 
 - **Watch map: zoom.** Two buttons on the right edge of the map – **+** closer, **−** further, in seven steps from about 80 metres across to the whole town. One more press of − shows the *whole route* at once. The map still keeps you in the middle as you move, and the watch remembers the zoom you chose. (The Digital Crown still changes the page, so the zoom is on buttons.)

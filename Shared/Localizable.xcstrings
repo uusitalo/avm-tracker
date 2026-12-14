@@ -7313,6 +7313,256 @@
           }
         }
       }
+    },
+    "My cameras" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omat kamerat"
+          }
+        }
+      }
+    },
+    "Cameras nearby – nearest first" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähellä olevat kamerat – lähin ensin"
+          }
+        }
+      }
+    },
+    "Other cameras nearby – nearest first" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muut lähellä olevat kamerat – lähin ensin"
+          }
+        }
+      }
+    },
+    "Show only the nearest" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä vain lähimmät"
+          }
+        }
+      }
+    },
+    "Show all %lld cameras" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä kaikki %lld kameraa"
+          }
+        }
+      }
+    },
+    "Many cameras around? Hold the phone right against your own camera and press Look for cameras – yours comes to the top with full bars. Still not sure: turn your camera off, and the one that goes grey is yours. Once connected it is kept under My cameras and connects by itself." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paljon kameroita ympärillä? Pidä puhelinta aivan oman kamerasi vieressä ja paina Etsi kameroita – omasi nousee ylimmäksi täysillä palkeilla. Etkö vieläkään ole varma: sammuta kamerasi, ja harmaaksi muuttuva rivi on sinun. Kun kamera on kerran yhdistetty, se pysyy kohdassa Omat kamerat ja yhdistyy itsestään."
+          }
+        }
+      }
+    },
+    "NEAREST" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LÄHIN"
+          }
+        }
+      }
+    },
+    "Right here" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aivan vieressä"
+          }
+        }
+      }
+    },
+    "Further away" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kauempana"
+          }
+        }
+      }
+    },
+    "Far away" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaukana"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä uudelleen"
+          }
+        }
+      }
+    },
+    "Not my camera – forget it" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei minun kamerani – unohda"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää"
+          }
+        }
+      }
+    },
+    "Your camera's screen now asks to allow the remote and shows code %@. Nothing on your camera's screen? Then this is someone else's camera – cancel." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamerasi näyttö kysyy nyt, sallitaanko kaukosäädin, ja näyttää koodin %@. Eikö kamerasi näytöllä näy mitään? Silloin tämä on jonkun muun kamera – peruuta."
+          }
+        }
+      }
+    },
+    "This is my camera – connect" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä on kamerani – yhdistä"
+          }
+        }
+      }
+    },
+    "Is this really your camera?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onko tämä varmasti sinun kamerasi?"
+          }
+        }
+      }
+    },
+    "Connect anyway" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yhdistä silti"
+          }
+        }
+      }
+    },
+    "Its signal is weak or another camera is nearer, so it may be someone else's. Hold the phone against your own camera and look again – yours comes to the top." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sen signaali on heikko tai jokin toinen kamera on lähempänä, joten se voi olla jonkun muun. Pidä puhelinta oman kamerasi vieressä ja etsi uudelleen – omasi nousee ylimmäksi."
+          }
+        }
+      }
+    },
+    "Name this camera" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimeä kamera"
+          }
+        }
+      }
+    },
+    "Helmet, gun, chest…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kypärä, ase, rinta…"
+          }
+        }
+      }
+    },
+    "Your own name for it. Leave it empty to use the camera's own name." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oma nimesi kameralle. Jätä tyhjäksi, niin käytetään kameran omaa nimeä."
+          }
+        }
+      }
+    },
+    "No signal now – off or gone" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei signaalia – pois päältä tai poissa"
+          }
+        }
+      }
+    },
+    "Not found yet – is it on?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä löytynyt – onko se päällä?"
+          }
+        }
+      }
+    },
+    "Signal" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signaali"
+          }
+        }
+      }
+    },
+    "Near" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähellä"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

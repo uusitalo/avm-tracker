@@ -18,6 +18,14 @@ struct TeamMapView: View {
     /// after `backToMe` seconds it follows me again
     @State private var lookedAway: Date?
     private static let backToMe: TimeInterval = 20
+    /// (1.35.7) the height I chose with + / − or by pinching: the map follows me at it.
+    /// nil = Apple's own following (the location arrow), at Apple's own zoom
+    @State private var followHeight: Double?
+    @State private var followedAt: CLLocationCoordinate2D?
+    /// the camera right now and when fingers last moved it – kept outside the view's state so
+    /// a moving map does not redraw the page on every frame
+    @State private var cam = CameraBox()
+    private static let heights: ClosedRange<Double> = 80...3_000_000
 
     var body: some View {
         NavigationStack {
@@ -51,18 +59,28 @@ struct TeamMapView: View {
                         }
                     }
                     .mapStyle(.hybrid(elevation: .flat, pointsOfInterest: .excludingAll))
+                    .onMapCameraChange(frequency: .continuous) { ctx in
+                        cam.camera = ctx.camera
+                        if position.positionedByUser { cam.touched = Date() }
+                    }
                     .onMapCameraChange(frequency: .onEnd) { ctx in
+                        cam.camera = ctx.camera
                         // moved by hand: away from me (only zoomed in or out = still on me)
                         guard position.positionedByUser else { return }
-                        let c = ctx.region.center
-                        if let me = team.myLocation,
-                           CLLocation(latitude: c.latitude, longitude: c.longitude)
-                               .distance(from: CLLocation(latitude: me.latitude, longitude: me.longitude)) < 60 {
+                        // (1.35.7) a pinch chooses the zoom, like the buttons do
+                        followHeight = min(max(ctx.camera.distance, Self.heights.lowerBound), Self.heights.upperBound)
+                        let c = ctx.camera.centerCoordinate
+                        if let me = team.myLocation, Self.gap(c, me) < max(60, ctx.camera.distance * 0.12) {
                             lookedAway = nil
                         } else {
                             lookedAway = Date()
                         }
                     }
+                    .onChange(of: position.followsUserLocation) { _, on in
+                        // the map's own location arrow: Apple's following, at Apple's zoom
+                        if on { followHeight = nil; lookedAway = nil; followedAt = nil }
+                    }
+                    .onReceive(team.$myLocation) { me in follow(me) }
                     .mapControls {
                         MapUserLocationButton()
                         MapCompass()
@@ -75,6 +93,7 @@ struct TeamMapView: View {
                     }
                 }
                 .overlay(alignment: .top) { topBar(ctx.date) }
+                .overlay(alignment: .trailing) { zoomButtons }
                 .safeAreaInset(edge: .bottom) { panel(ctx.date) }
             }
             .navigationTitle("Team map")
@@ -105,7 +124,13 @@ struct TeamMapView: View {
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 if let t = lookedAway, spot == nil, Date().timeIntervalSince(t) > Self.backToMe {
                     lookedAway = nil
-                    withAnimation(.easeInOut(duration: 0.8)) { position = .userLocation(followsHeading: false, fallback: .automatic) }
+                    if let h = followHeight, let me = team.myLocation {
+                        // (1.35.7) back to me at the zoom I chose
+                        followedAt = me
+                        withAnimation(.easeInOut(duration: 0.8)) { position = camera(at: me, height: h) }
+                    } else {
+                        withAnimation(.easeInOut(duration: 0.8)) { position = .userLocation(followsHeading: false, fallback: .automatic) }
+                    }
                 }
             }
         }
@@ -287,6 +312,62 @@ struct TeamMapView: View {
         .padding(.bottom, 4)
     }
 
+    // MARK: zoom (1.35.7)
+
+    private var zoomButtons: some View {
+        VStack(spacing: 8) {
+            zoomButton("plus", "Zoom in") { zoom(0.5) }
+            zoomButton("minus", "Zoom out") { zoom(2) }
+        }
+        .padding(.trailing, 8)
+    }
+
+    private func zoomButton(_ symbol: String, _ label: LocalizedStringKey, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 19, weight: .heavy)).foregroundStyle(.white)
+                .frame(width: 46, height: 46)
+                .background(Color.black.opacity(0.74), in: ChamferShape(cut: 8))
+                .overlay { ChamferShape(cut: 8).stroke(Tech.orange.opacity(0.85), lineWidth: 1.5) }
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(label)
+    }
+
+    private func camera(at c: CLLocationCoordinate2D, height: Double) -> MapCameraPosition {
+        .camera(MapCamera(centerCoordinate: c, distance: height,
+                          heading: cam.camera?.heading ?? 0, pitch: cam.camera?.pitch ?? 0))
+    }
+
+    /// Closer (0.5) or further (2). On me while the map follows me, else around what I am looking at.
+    private func zoom(_ factor: Double) {
+        // presses in a row count from the height just asked for, not from a half-finished animation
+        let from = (Date().timeIntervalSince(cam.zoomed) < 0.5 ? followHeight : nil) ?? cam.camera?.distance ?? 600
+        let h = min(max(from * factor, Self.heights.lowerBound), Self.heights.upperBound)
+        let onMe = lookedAway == nil
+        guard let c = (onMe ? team.myLocation : nil) ?? cam.camera?.centerCoordinate ?? team.myLocation else { return }
+        cam.zoomed = Date()
+        followHeight = h
+        if onMe { followedAt = team.myLocation } else { lookedAway = Date() }
+        withAnimation(.easeInOut(duration: 0.25)) { position = camera(at: c, height: h) }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+
+    /// Keep me in the middle at the zoom I chose – not while fingers are on the map, and not
+    /// while I am looking at something else.
+    private func follow(_ me: CLLocationCoordinate2D?) {
+        guard let h = followHeight, lookedAway == nil, let me, !position.followsUserLocation,
+              Date().timeIntervalSince(cam.touched) > 1.2 else { return }
+        if !position.positionedByUser, let f = followedAt, Self.gap(f, me) < 4 { return }
+        followedAt = me
+        withAnimation(.easeInOut(duration: 0.6)) { position = camera(at: me, height: h) }
+    }
+
+    static func gap(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D) -> Double {
+        CLLocation(latitude: a.latitude, longitude: a.longitude).distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude))
+    }
+
     // MARK: helpers
 
     private func send(_ k: PingKind, at s: CLLocationCoordinate2D?) {
@@ -323,6 +404,13 @@ struct TeamMapView: View {
         default: return .green
         }
     }
+}
+
+/// (1.35.7) The map's camera as it moves, and when it was last touched or zoomed.
+private final class CameraBox {
+    var camera: MapCamera?
+    var touched = Date.distantPast
+    var zoomed = Date.distantPast
 }
 
 // MARK: - Map markers
