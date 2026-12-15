@@ -183,3 +183,51 @@ final class LogMergeTests: XCTestCase {
         XCTAssertEqual(String(decoding: merged, as: UTF8.self), "{\"k\":\"head\"}\n{\"k\":\"end\"}\n{\"k\":\"x\"}\n")
     }
 }
+
+// (1.36.3) The clock that turns the sensors' own time stamps into clock time.
+final class SensorClockTests: XCTestCase {
+
+    func testSteadyReadingsLandWithinTenMilliseconds() {
+        var c = SensorClock()
+        let off = 1_797_170_000.0
+        var worst = 0.0
+        for i in 0..<6000 {
+            let ts = 240_000 + Double(i) * 0.01
+            c.note(ts: ts, now: ts + off + 0.005 + Double((i * 7919) % 36) / 1000)
+            if i > 100 { worst = max(worst, abs(c.unix(ts) - (ts + off))) }
+        }
+        XCTAssertLessThan(worst, 0.01)
+    }
+
+    func testASensorCountingFromAnotherYearIsHandled() {
+        var c = SensorClock()
+        let off = 978_307_200.0
+        var ts = 818_860_000.0
+        for i in 0..<120 { ts += 1; c.note(ts: ts, now: ts + off + 0.05 + Double((i * 37) % 350) / 1000) }
+        XCTAssertEqual(c.unix(ts), ts + off, accuracy: 0.1)
+    }
+
+    func testAClockThatStoppedForAnHourIsSetAnew() {
+        var c = SensorClock()
+        var off = 1_000_000.0, ts = 5000.0, moved = 0.0
+        for i in 0..<3000 {
+            if i == 1000 { off += 3600 }
+            ts += 0.01
+            if case .moved(let by) = c.note(ts: ts, now: ts + off + 0.01) { moved = by }
+        }
+        XCTAssertEqual(moved, 3600, accuracy: 0.1)
+        XCTAssertEqual(c.unix(ts), ts + off, accuracy: 0.05)
+    }
+
+    func testALateBurstDoesNotMoveTheClock() {
+        var c = SensorClock()
+        let off = 1_000_000.0
+        var ts = 5000.0, changes = 0
+        for _ in 0..<1000 { ts += 0.01; c.note(ts: ts, now: ts + off + 0.01) }
+        let burst = ts + 30 + off
+        for _ in 0..<3000 { ts += 0.01; if c.note(ts: ts, now: burst) != .none { changes += 1 } }
+        for _ in 0..<1000 { ts += 0.01; if c.note(ts: ts, now: ts + off + 0.01) != .none { changes += 1 } }
+        XCTAssertEqual(changes, 0)
+        XCTAssertEqual(c.unix(ts), ts + off, accuracy: 0.02)
+    }
+}

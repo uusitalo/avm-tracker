@@ -101,8 +101,26 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
     private var locationStarted = 0.0
     private var lastHeadingLog = 0.0
     private var routeBatch: [CLLocation] = []
-    /// Converts CoreMotion timestamps (seconds since boot) to Unix time.
-    private let bootOffset = Date().timeIntervalSince1970 - ProcessInfo.processInfo.systemUptime
+    /// (1.36.3) The sensors' own time stamps are turned into clock time by measuring the gap from the readings
+    /// themselves, all through the game (see SensorClock). Before, the gap was worked out once when the app opened;
+    /// on real watches it had gone two hours wrong by game time, so wrist shots and motion were written too early.
+    private var motionClock = SensorClock()     // motion queue
+    private var altClock = SensorClock()        // sensor queue
+    /// What the old way would have used – only written to the log, to show how far off it was.
+    private let launchOffset = Date().timeIntervalSince1970 - ProcessInfo.processInfo.systemUptime
+
+    /// Writes a line when a sensor's clock is set for the first time or set anew by a second or more.
+    private func logClock(_ change: SensorClock.Change, _ clock: SensorClock, sensor: String, now: Double) {
+        switch change {
+        case .none: return
+        case .first:
+            writer?.write(JSONLine("state", t: now).str("state", "sensor-clock").str("note", sensor)
+                .num("old", (clock.offset ?? 0) - launchOffset, 1))
+        case .moved(let by):
+            guard abs(by) >= 1 else { return }
+            writer?.write(JSONLine("state", t: now).str("state", "sensor-clock").str("note", sensor).num("by", by, 1))
+        }
+    }
 
     private(set) var isRunning = false
     private(set) var motionMode = "off"
@@ -127,18 +145,6 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
         }
     }
 
-    /// (1.8.2) The 800 Hz batched accelerometer's timestamps are not seconds since boot like the others: they can be
-    /// seconds since 2001. Use whichever reading lands near now (this put wrist shots 26 years in the future before).
-    private func batchedUnix(_ ts: TimeInterval) -> Double {
-        let now = Date().timeIntervalSince1970
-        let sinceBoot = bootOffset + ts
-        if abs(sinceBoot - now) < 3600 { return sinceBoot }
-        let since2001 = ts + Date.timeIntervalBetween1970AndReferenceDate
-        if abs(since2001 - now) < 3600 { return since2001 }
-        if ts > 1_000_000_000 && abs(ts - now) < 3600 { return ts }
-        return sinceBoot
-    }
-
     // MARK: Start / stop
 
     func start(options: Options, stepsSince: Date) {
@@ -149,6 +155,9 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
         // Indoors: only a rough fix (for the game's name), then GPS goes off to save battery.
         indoor = options.indoor
         locationStarted = Date().timeIntervalSince1970
+        // (1.36.3) every game measures the sensors' clocks afresh
+        motionQueue.addOperation { [weak self] in self?.motionClock = SensorClock() }
+        sensorQueue.addOperation { [weak self] in self?.altClock = SensorClock() }
         locationManager.activityType = .fitness
         if indoor {
             locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
@@ -170,7 +179,11 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
         if CMAltimeter.isRelativeAltitudeAvailable() {
             altimeter.startRelativeAltitudeUpdates(to: sensorQueue) { [weak self] data, _ in
                 guard let self, let data else { return }
-                let t = self.bootOffset + data.timestamp
+                // (1.36.3) this sensor counts from another year than the wrist sensor; its clock is measured by itself
+                let now = Date().timeIntervalSince1970
+                let change = self.altClock.note(ts: data.timestamp, now: now)
+                self.logClock(change, self.altClock, sensor: "alt", now: now)
+                let t = self.altClock.unix(data.timestamp)
                 self.writer?.write(JSONLine("alt", t: t)
                     .num("rel", data.relativeAltitude.doubleValue, 2)
                     .num("p", data.pressure.doubleValue, 3))
@@ -269,9 +282,16 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
             motionMode = "batched800"
             manager.startAccelerometerUpdates { [weak self] batch, _ in
                 guard let self, let batch else { return }
+                let now = Date().timeIntervalSince1970      // when the batch arrived, before it waits in the queue
                 self.motionQueue.addOperation {
+                    // (1.36.3) the newest reading of the batch arrived with the least delay: it sets the clock.
+                    // The detector itself runs on the sensor's own stamps; what it finds is turned into clock time.
+                    if let last = batch.last {
+                        let change = self.motionClock.note(ts: last.timestamp, now: now)
+                        self.logClock(change, self.motionClock, sensor: "motion", now: now)
+                    }
                     for d in batch {
-                        det.process(t: self.batchedUnix(d.timestamp), x: d.acceleration.x, y: d.acceleration.y, z: d.acceleration.z)
+                        det.process(t: d.timestamp, x: d.acceleration.x, y: d.acceleration.y, z: d.acceleration.z)
                     }
                 }
             }
@@ -281,27 +301,34 @@ final class SensorHub: NSObject, CLLocationManagerDelegate {
             motionManager.accelerometerUpdateInterval = 1.0 / 100.0
             motionManager.startAccelerometerUpdates(to: motionQueue) { [weak self] d, _ in
                 guard let self, let d else { return }
-                det.process(t: self.bootOffset + d.timestamp, x: d.acceleration.x, y: d.acceleration.y, z: d.acceleration.z)
+                let now = Date().timeIntervalSince1970
+                let change = self.motionClock.note(ts: d.timestamp, now: now)
+                self.logClock(change, self.motionClock, sensor: "motion", now: now)
+                det.process(t: d.timestamp, x: d.acceleration.x, y: d.acceleration.y, z: d.acceleration.z)
             }
         }
     }
 
     private func makeDetector(hz: Double, sensitivity: Int) -> RecoilDetector {
         let det = RecoilDetector(config: .forRate(hz, sensitivity: sensitivity))
-        det.onBody = { [weak self] t, rms, x, y, z in
-            self?.fishing?.process(t: t, rms: rms, x: x, y: y, z: z)
-            self?.onBodyWindow?(rms, x, y, z)
+        // (1.36.3) the detector works in the sensor's own time; each thing it reports is turned into clock time here
+        det.onBody = { [weak self] ts, rms, x, y, z in
+            guard let self else { return }
+            self.fishing?.process(t: self.motionClock.unix(ts), rms: rms, x: x, y: y, z: z)
+            self.onBodyWindow?(rms, x, y, z)
         }
-        det.onRecoil = { [weak self] t, g in
+        det.onRecoil = { [weak self] ts, g in
             guard let self else { return }
             if self.fishingMode { return }          // (a cast is not a shot)
+            let t = self.motionClock.unix(ts)
             // (1.18.1) held back a second: a tap on the screen jolts the watch like a shot, and is then left out
             // (1.19.0) and paired with the microphone's sound of the shot
             self.fusion.addKick(t: t, g: g)
         }
-        det.onWindow = { [weak self] t, rms, act in
+        det.onWindow = { [weak self] ts, rms, act in
             // runs on motionQueue: ten 0.1 s windows per log line
             guard let self else { return }
+            let t = self.motionClock.unix(ts)
             self.releaseRecoils(before: t - 1.0)
             if self.motionRMS.isEmpty { self.motionRMSStart = t; self.motionAct.removeAll(keepingCapacity: true) }
             self.motionRMS.append(rms)

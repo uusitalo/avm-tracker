@@ -4,6 +4,18 @@ Every change bumps `MARKETING_VERSION` (and `CURRENT_PROJECT_VERSION`) in the
 project and gets an entry here. The version shows in both apps (watch: start
 screen and Settings; iPhone: top left of the list and Settings).
 
+## 1.36.3 – 2026-12-15
+
+- **Wrist shots, wrist motion and altitude are now written at the right time.** On the game day 13.12. the watch wrote every wrist shot about 2 h 22 min too early (on a teammate's watch 2 h 3 min), so the shots never lined up with the videos. Altitude was stamped 26 years off.
+  - Why: the wrist sensor and the barometer keep time with clocks of their own. The watch worked out the gap to the real clock once, when the app opened, and trusted it from then on. By game time that gap was wrong. The barometer's clock also counts from a different year than the wrist sensor's.
+  - Now the watch **measures the gap from the readings themselves, all through the game**, separately for the wrist sensor and the barometer. If a sensor's clock falls behind in the middle of a game, the gap is set anew within a few seconds.
+  - Heart rate, GPS, steps, rounds and marks were never affected – they use the normal clock.
+- This also mends two things that depend on the shot's time: leaving out the jolt of a **tap on the screen** (not counted as a shot), and pairing a wrist kick with the **sound of the shot** when the microphone is on.
+- The log says when a sensor's clock was set (`sensor-clock`), and how far off the old way would have been – so the next game's file shows whether this was the whole story.
+- Games recorded before this version keep their wrong shot times in the file. AVM Swift 1.7.178 leaves such shots out instead of counting them in the wrong clips.
+- Nothing new to see on screen.
+- Build 90.
+
 ## 1.36.2 – 2026-12-14
 
 - **A long press can no longer end the whole recording by accident.** On 13.12. a game was ended and saved 13 minutes in, and the next two hours were not recorded – so no heart rate for most of the videos. Holding the big button for five seconds ended the whole game when no round was running, and a sleeve or a glove resting on the screen can hold a button too.
